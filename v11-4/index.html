@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.1)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.2)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -94,7 +94,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 @media(max-width:740px){.main-menu-screen{align-items:flex-start}.main-menu-content{grid-template-columns:1fr;gap:10px;max-width:530px;margin:clamp(14px,5vh,50px) auto}.main-menu-story{min-height:auto;padding:17px}.main-menu-story .crest{font-size:38px;display:inline}.main-menu-story h1{font-size:32px;margin:4px 0}.main-menu-story p{font-size:12px;margin:5px 0}.main-menu-config{padding:14px}.main-menu-config h2{font-size:21px;margin-bottom:10px}.main-lobby-panel{min-height:170px;padding:12px}.lobby-option{min-height:68px}.lobby-cta{padding:12px}.lobby-bottom button{padding:9px}.main-tabs button{min-height:48px}}
 
 
-/* V11.4.1: more visible shop and unobstructed treaty, saves and injury overlays */
+/* V11.4.2: more visible shop and unobstructed treaty, saves and injury overlays */
 #hireBtn{background:linear-gradient(140deg,#ffe5a0,#f8be5e);color:#32230b;border:2px solid #fff3cd;box-shadow:0 4px 14px #110d0770;font-size:15px;min-height:44px}
 #territoryBtn{border:2px solid #dfb56e;color:#ffe8b6;min-height:44px}
 .save-indicator{position:fixed;z-index:24;top:calc(6px + env(safe-area-inset-top));right:8px;font-size:11px;background:#10293bdc;color:#bcead3;padding:6px 9px;border-radius:9px;pointer-events:none}
@@ -110,13 +110,13 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.4.1</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.4.2</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.4.1</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.4.2</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.1: automatic, local, private saves. No backend and no account required.
+// V11.4.2: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -338,7 +338,7 @@ function restoreSavedGame(entry=null){
  if(!saved||!saved.g||!['setup','battle'].includes(saved.g.phase)||!['duel','triple','quad'].includes(saved.gameMode))return false;
  try{
   clearTimeout(saveTimer);gameHasOpened=false;gameMode=saved.gameMode;difficulty=saved.difficulty||'medium';
-  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};
+  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];
   for(const side of activeSides())for(const k of ['berserk','catapult','necromancer','mole']){if(g.remaining?.[side]&&g.remaining[side][k]===undefined)g.remaining[side][k]=g.phase==='setup'?Math.max(0,STOCK[k]-troops(side).filter(u=>u.kind===k).length):0;}
   currentMatchId=saved.id||makeMatchId();selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
   const repaired=repairGoalState();
@@ -632,7 +632,7 @@ function makeGame(){
    goalHistory[side]=[...targets[side]];
    previous[side]=[...targets[side]];
  }
- return {diplomacy:{rulers:randomRulers(),relations:{'blue:red':'neutral','blue:green':'neutral','red:green':'neutral','blue:yellow':'neutral','red:yellow':'neutral','green:yellow':'neutral'},covert:{blue:false,red:false,green:false,yellow:false},covertUntil:{blue:0,red:0,green:0,yellow:0},covertTargets:{blue:[],red:[],green:[],yellow:[]},secretAlliances:{},pendingOffers:{},pendingUltimatums:{},aggressions:{},truceUntil:{},peacePromises:{},violations:{},reputation:{blue:0,red:0,green:0,yellow:0},pairTrust:{},demilitarized:[],pendingDMZ:{},armyDirectives:{},ultimatumRound:{blue:0,red:0,green:0,yellow:0},lastUltimatumTo:{},publicReactions:{},campaignTargets:{red:null,green:null,yellow:null},dialogueMemory:{red:[],green:[],yellow:[]},phraseCycle:{},intrigueTargets:{red:null,green:null,yellow:null},intrigueLog:[],messages:[],unread:{red:0,green:0,yellow:0,public:0},lastInitiative:{red:0,green:0,yellow:0},incidents:[],recentReplies:{red:[],green:[],yellow:[]},trust:{red:0,green:0,blue:0,yellow:0},lastPublicRound:0},pendingUltimatum:null,history:[],deaths:[],deathSummaryShown:false,relocations:[],pendingHire:null,usedHire:{blue:[],red:[],green:[],yellow:[]},cells,cities,tents,units:[],gold:{blue:START_GOLD,red:START_GOLD,green:START_GOLD,yellow:START_GOLD},remaining:{blue:{...STOCK},red:{...STOCK},green:{...STOCK},yellow:{...STOCK}},phase:'setup',turn:'blue',actors:{blue:[],red:[],green:[],yellow:[]},round:1,nextId:1,log:[],winner:null,goals:targets,goalHistory,objectiveProgress,goalDecided:[],goalContinuation:false,goalFinished:false,captureCounts:{blue:{cities:0,tents:0},red:{cities:0,tents:0},green:{cities:0,tents:0},yellow:{cities:0,tents:0}}};
+ return {diplomacy:{rulers:randomRulers(),relations:{'blue:red':'neutral','blue:green':'neutral','red:green':'neutral','blue:yellow':'neutral','red:yellow':'neutral','green:yellow':'neutral'},covert:{blue:false,red:false,green:false,yellow:false},covertUntil:{blue:0,red:0,green:0,yellow:0},covertTargets:{blue:[],red:[],green:[],yellow:[]},secretAlliances:{},pendingOffers:{},pendingUltimatums:{},aggressions:{},truceUntil:{},peacePromises:{},violations:{},reputation:{blue:0,red:0,green:0,yellow:0},pairTrust:{},demilitarized:[],pendingDMZ:{},armyDirectives:{},ultimatumRound:{blue:0,red:0,green:0,yellow:0},lastUltimatumTo:{},publicReactions:{},campaignTargets:{red:null,green:null,yellow:null},dialogueMemory:{red:[],green:[],yellow:[]},phraseCycle:{},intrigueTargets:{red:null,green:null,yellow:null},intrigueLog:[],messages:[],unread:{red:0,green:0,yellow:0,public:0},lastInitiative:{red:0,green:0,yellow:0},incidents:[],recentReplies:{red:[],green:[],yellow:[]},trust:{red:0,green:0,blue:0,yellow:0},lastPublicRound:0},pendingUltimatum:null,pendingCatapult:[],history:[],deaths:[],deathSummaryShown:false,relocations:[],pendingHire:null,usedHire:{blue:[],red:[],green:[],yellow:[]},cells,cities,tents,units:[],gold:{blue:START_GOLD,red:START_GOLD,green:START_GOLD,yellow:START_GOLD},remaining:{blue:{...STOCK},red:{...STOCK},green:{...STOCK},yellow:{...STOCK}},phase:'setup',turn:'blue',actors:{blue:[],red:[],green:[],yellow:[]},round:1,nextId:1,log:[],winner:null,goals:targets,goalHistory,objectiveProgress,goalDecided:[],goalContinuation:false,goalFinished:false,captureCounts:{blue:{cities:0,tents:0},red:{cities:0,tents:0},green:{cities:0,tents:0},yellow:{cities:0,tents:0}}};
  }
   // A single source of truth for terrain rules. Ground units, including the
   // airplane when parked, never appear on water. Only the waterman can occupy
@@ -683,18 +683,23 @@ function allianceAlert(side){
  const alert=g.diplomacy.allianceAlerts?.[side];
  return alert&&alert.until>=g.round&&relationship(side,alert.other)==='neutral'?alert:null;
 }
+function allianceExitCommand(t){
+ const v=String(t).toLowerCase().trim();
+ return !/не\s+(?:хочу|буду|собираюсь|надо|нужно|выход|покид|разрыв|разор|расторг)|(?:разорви|покинь|выйди|расторгни).*(?:красн|зел[её]н|ж[её]лт)/.test(v)&&!/[?]/.test(v)&&!/(?:можно ли|как (?:мне|нам)|что если)/.test(v)&&/(?:покин|выйти|выход|выхож|выходим|выйдем|разор|разрыв|расторг|прекрат|прекращ|отказ.*от).*(?:союз|альянс|пакт)|(?:союз|альянс|пакт).*(?:расторгнут|прекращ[её]н|разорван)/.test(v);
+}
 function leaveAlliance(side){
  if(g.phase!=='battle'||g.turn!=='blue'||g.winner||aiRunning||sabLocked('blue')||!activeSides().includes(side)||side==='blue'||!isAlly('blue',side))return false;
  const d=g.diplomacy,secret=secretAlly('blue',side);
  setRelationship('blue',side,'neutral');clearIncursionPair('blue',side);
  changeTrust('blue',side,-2,'Добровольный выход из союза');
  delete d.pendingOffers[side];
+ d.lastInitiative[side]=g.round;
  d.allianceAlerts||={};d.allianceAlerts[side]={other:'blue',until:g.round+2};
  updateArmyDirective('blue',side,'neutral');
  if(d.intrigueTargets?.[side]==='blue')d.intrigueTargets[side]=null;
  postMessage('blue',side,'Мы выходим из союза. Это не объявление войны.','alliance_exit');
  if(!secret)postMessage('system','public','📣 Синие вышли из союза с государством «'+nameSide(side)+'». Отношения нейтральные.','alliance_exit');
- postMessage(side,'blue',voiceReply(side,'Ваше решение принято. Но резкая перемена вызывает подозрения. Наш штаб усилит наблюдение за общей границей. Мы не начинаем войну первыми только из-за выхода из союза.','выход из союза'),'alliance_exit');
+ postMessage(side,'blue','Ваш выход из союза принят. Мы больше не союзники. Ваши намерения вызывают подозрения, поэтому усиливаем наблюдение за границей. Пока сохраняем нейтралитет.','alliance_exit');
  log('🤝 Союз с '+nameSide(side)+' прекращён. Бывший союзник насторожен.');
  return true;
 }
@@ -730,6 +735,14 @@ function updateDiplomacyBadge(){
  const dock=$('dipDockBtn');if(dock){dock.textContent=unread?'💬'+unread:'💬';dock.classList.toggle('dip-unread',unread>0);}
 }
 
+function playerDeclareWar(side){
+ if(g.phase!=='battle'||g.turn!=='blue'||g.winner||aiRunning||sabLocked('blue')||!activeSides().includes(side)||side==='blue')return false;
+ if(relationship('blue',side)==='war'){toast('Война уже объявлена.');return false;}
+ const truce=truceActive('blue',side);
+ if(!confirm(truce?'Действует отдельное перемирие. Нарушить его и объявить войну? Доверие и репутация ухудшатся.':'Объявить войну государству «'+nameSide(side)+'»?'))return false;
+ if(truce){noteTreatyBreach('blue',side);delete g.diplomacy.truceUntil[pair('blue',side)];}
+ return declareWar('blue',side);
+}
 function declareWar(a,b,announcer=true){
  if(truceActive(a,b)){if(a==='blue')toast('🕊️ Действует мирный договор: объявить войну пока нельзя.');return false;}
  noteTreatyBreach(a,b);
@@ -1233,6 +1246,36 @@ function catapultTargets(u){
  }
  return out;
 }
+function scheduleCatapult(u,o){
+ g.pendingCatapult||=[];
+ if(g.pendingCatapult.some(p=>p.unitId===u.id))return false;
+ g.pendingCatapult.push({unitId:u.id,side:u.side,x:o.x,y:o.y,impactRound:g.round+1});
+ u.cd=3;u.recovery=3;u.acted=true;u.moved=true;
+ log('🎯 '+nameSide(u.side)+': катапульта отметила X-зону. Удар в круге '+(g.round+1)+'.');
+ return true;
+}
+function resolveCatapults(){
+ g.pendingCatapult||=[];
+ const due=g.pendingCatapult.filter(p=>p.impactRound<=g.round);
+ g.pendingCatapult=g.pendingCatapult.filter(p=>p.impactRound>g.round);
+ for(const p of due){
+  const prior=shieldVolley;
+  shieldVolley={spent:new Set(),guards:g.units.filter(q=>q.kind==='shield'&&q.shield>0&&!q.boarded&&!q.buried).map(q=>({id:q.id,side:q.side,x:q.x,y:q.y,unit:q}))};
+  const source=g.units.find(u=>u.id===p.unitId)||{side:p.side,x:p.x,y:p.y};
+  let hits=0;
+  try{
+   for(const [x,y] of catapultBlast(p.x,p.y)){
+    const v=occ(x,y);
+    if(!v||v.side===p.side||isAlly(p.side,v.side)||truceActive(p.side,v.side)||demilitarizedHere(p.side,x,y))continue;
+    registerSecretAttack(source,{x,y,type:'melee'});
+    damage(v,{ranged:true,artillery:true});hits++;
+   }
+  }finally{shieldVolley=prior;}
+  log('💥 '+nameSide(p.side)+': катапульта — попадание в отмеченную зону, целей '+hits+'.');
+ }
+ if(due.length)refreshPaint();
+ return due.length;
+}
 function moleWalk(u){
  const out=[];
  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])for(let k=1;k<=4;k++){
@@ -1352,12 +1395,11 @@ function useActionImpl(u,o){
   if(!u||u.side!==g.turn||g.winner||!actionable(u,o)||dmzForbidden(u.side,o,u))return false;
   if(!allowsAction(u,o)){if(u.side==='blue')toast('Союзника атаковать нельзя; для скрытого вторжения нужен лимит 2 бойца. Объяви войну публично.');return false;}
   if(!noteActor(u))return false;
-  if(o.type==='catapultshot'){for(const [x,y] of catapultBlast(o.x,o.y)){const v=occ(x,y);if(v&&v.side!==u.side&&!isAlly(u.side,v.side)&&!truceActive(u.side,v.side))registerSecretAttack(u,{x,y,type:'melee'});}}else if(o.type==='berserkjump'){for(const id of o.victims||[]){const v=g.units.find(z=>z.id===id);if(v)registerSecretAttack(u,{x:v.x,y:v.y,type:'melee'});}registerSecretAttack(u,{x:o.x,y:o.y,type:'move'});}else registerSecretAttack(u,o);
+  if(o.type==='catapultshot'){/* Incursions are registered at actual impact, not at targeting. */}else if(o.type==='berserkjump'){for(const id of o.victims||[]){const v=g.units.find(z=>z.id===id);if(v)registerSecretAttack(u,{x:v.x,y:v.y,type:'melee'});}registerSecretAttack(u,{x:o.x,y:o.y,type:'move'});}else registerSecretAttack(u,o);
   const from={x:u.x,y:u.y};
   if(o.type==='catapultshot'){
-   for(const [x,y] of catapultBlast(o.x,o.y)){const v=occ(x,y);if(v&&v.side!==u.side&&!isAlly(u.side,v.side)&&!truceActive(u.side,v.side))damage(v,{ranged:true,artillery:true});}
-   u.cd=3;u.recovery=3;u.acted=true;u.moved=true;
-   aiTrace={from,to:{x:o.x,y:o.y},type:'catapultshot',side:u.side};return true;
+   if(!scheduleCatapult(u,o))return false;
+   aiTrace={from,to:{x:o.x,y:o.y},type:'catapultshot',side:u.side};saveGameNow();return true;
   }
   if(o.type==='resurrect')return resurrectUnit(u,o);
   if(o.type==='burrow'){u.buried=true;u.buriedUntil=g.round+3;u.acted=false;log('⛏️ Крот ушёл под землю на 3 круга.');return true;}
@@ -1564,6 +1606,7 @@ function summonCount(u){
 }
  function processTurnStart(side){
   g.turn=side; g.actors[side]=[];g.usedHire[side]=[];expireRaised();
+  if(side==='blue')resolveCatapults();
   for(const u of [...troops(side)]){
     if(!g.units.includes(u))continue;
     u.moved=false;u.acted=false;u.berserkChain=false;u.shipSteps=0;u.stunnedThisTurn=false;u.waitReason='';
@@ -2066,7 +2109,7 @@ function updateRecruitQueue(){
   const el=$('abilityPanel');const u=activeBlueUnit();
   if(g.phase!=='battle'||g.turn!=='blue'||g.winner||!u){el.classList.remove('show');el.innerHTML='';return;}
   el.classList.add('show');const t=TYPES[u.kind],b=aura(u),ab=abilities(u),moves=walkOptions(u);
-  const actionDesc={shield:'Щит защищает бойца и соседей от двух отдельных дальних атак. После второй атаки два полных круга без защиты, затем 2/2. Щитоносец может двигаться. Авиация и ближний бой обходят щит.',catapult:'Катапульта: центр X-удара до 6 клеток, до пяти целей, крайние точки до 7. После выстрела три полных круга неподвижна.',necromancer:'Некромант: выбери свободную клетку с погибшим не более 3 кругов назад. Возвращает одного бойца на 5 кругов, бесплатно по лимиту активаций. Перезарядка 4 круга; ходить можно.',mole:u.buried?'Крот под землёй: 1–4 клетки по прямой, через горы и лес, но не воду. До выхода '+Math.max(0,u.buriedUntil-g.round)+' кр. Выход уничтожает бойца сверху, даже своего.':'Крот: диагональный ход. Можно зарыться на 3 круга, затем выйти и двигаться. Перезарядка входа 3 круга.',berserk:'Берсерк: движение по прямой на 1 клетку (с генералом 2). Перепрыгивает через врага на свободную клетку и уничтожает его; первый прыжок только по прямой, следующие — в любом из восьми направлений. Можно продолжать цепочку, пока есть прыжки. Выбор другого бойца или конец хода завершает цепочку.',spearman:'Копьеносец: шаг по прямой или прыжок на 4 клетки и 1 в сторону. Под аурой генерала длинный прыжок — на 5 клеток и 1 в сторону.',saboteur:'Три диагональных шага, четвёртый — в любом направлении. Все четыре шага подряд. После убийства отдыхает два круга.',waterman:'По суше ходит на 1 клетку, из воды прыгает на 2 клетки также на берег по горизонтали и вертикали; на воде защищён от дальнего боя. Может брать корабль на абордаж.',ship1:'Малый корабль: 4 шага за круг в любую сторону, стрельба по прямой до 4 клеток: на второй три траектории, на четвёртой до пяти, перезарядка 4 круга.',ship2:'Двухместный корабль: 3 диагональных шага за круг, 2 клетки корпуса, 2 пассажира, диагональный выстрел до 3 клеток, перезарядка 3 круга.',ship3:'Большой корабль: 3 клетки корпуса, 3 пассажира, ход до 3 клеток от средней клетки по прямой; стреляет только с борта, перезарядка 4 круга.',archer:'Прицеливание в квадрате 7 × 7 (до 3 клеток в любую сторону). Горы перекрывают стрелы.',artillery:'Выбери центр залпа на расстоянии до 3 клеток. Удар плюсом из 5 клеток.',musketeer:'Залп по линии до 4 клеток, поражает до 2 врагов.',darkknight:'Оглушает врагов в радиусе двух клеток. Можно сперва пойти, потом топнуть.',standard:'Начинает подготовку к призыву рыцарей.',airplane:u.flight>0?'Самолёт в воздухе: лети на зелёную клетку (до 10 клеток за действие), оставшееся время полёта указано над ним.':'После взлёта управляй самолётом сразу. Он летает 3 круга, на 4-м садится и перезаряжается 3 круга.'};
+  const actionDesc={shield:'Щит защищает бойца и соседей от двух отдельных дальних атак. После второй атаки два полных круга без защиты, затем 2/2. Щитоносец может двигаться. Авиация и ближний бой обходят щит.',catapult:'Катапульта: отметь центр X-зоны до 6 клеток. Красная зона взрывается в начале следующего круга, перед ходом синих. До 5 целей, крайние точки до 7. Три круга неподвижна.',necromancer:'Некромант: выбери свободную клетку с погибшим не более 3 кругов назад. Возвращает одного бойца на 5 кругов, бесплатно по лимиту активаций. Перезарядка 4 круга; ходить можно.',mole:u.buried?'Крот под землёй: 1–4 клетки по прямой, через горы и лес, но не воду. До выхода '+Math.max(0,u.buriedUntil-g.round)+' кр. Выход уничтожает бойца сверху, даже своего.':'Крот: диагональный ход. Можно зарыться на 3 круга, затем выйти и двигаться. Перезарядка входа 3 круга.',berserk:'Берсерк: движение по прямой на 1 клетку (с генералом 2). Перепрыгивает через врага на свободную клетку и уничтожает его; первый прыжок только по прямой, следующие — в любом из восьми направлений. Можно продолжать цепочку, пока есть прыжки. Выбор другого бойца или конец хода завершает цепочку.',spearman:'Копьеносец: шаг по прямой или прыжок на 4 клетки и 1 в сторону. Под аурой генерала длинный прыжок — на 5 клеток и 1 в сторону.',saboteur:'Три диагональных шага, четвёртый — в любом направлении. Все четыре шага подряд. После убийства отдыхает два круга.',waterman:'По суше ходит на 1 клетку, из воды прыгает на 2 клетки также на берег по горизонтали и вертикали; на воде защищён от дальнего боя. Может брать корабль на абордаж.',ship1:'Малый корабль: 4 шага за круг в любую сторону, стрельба по прямой до 4 клеток: на второй три траектории, на четвёртой до пяти, перезарядка 4 круга.',ship2:'Двухместный корабль: 3 диагональных шага за круг, 2 клетки корпуса, 2 пассажира, диагональный выстрел до 3 клеток, перезарядка 3 круга.',ship3:'Большой корабль: 3 клетки корпуса, 3 пассажира, ход до 3 клеток от средней клетки по прямой; стреляет только с борта, перезарядка 4 круга.',archer:'Прицеливание в квадрате 7 × 7 (до 3 клеток в любую сторону). Горы перекрывают стрелы.',artillery:'Выбери центр залпа на расстоянии до 3 клеток. Удар плюсом из 5 клеток.',musketeer:'Залп по линии до 4 клеток, поражает до 2 врагов.',darkknight:'Оглушает врагов в радиусе двух клеток. Можно сперва пойти, потом топнуть.',standard:'Начинает подготовку к призыву рыцарей.',airplane:u.flight>0?'Самолёт в воздухе: лети на зелёную клетку (до 10 клеток за действие), оставшееся время полёта указано над ним.':'После взлёта управляй самолётом сразу. Он летает 3 круга, на 4-м садится и перезаряжается 3 круга.'};
   let state=u.kind==='shield'?(u.shield>0?'🛡️ Щит '+u.shield+'/2':'🛡️ Восстановление: '+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)+' полных кр. до готовности') :u.kind==='berserk'&&u.berserkChain?'⚔️ Цепочка прыжков продолжается':u.kind==='saboteur'&&u.sabSteps>0?'🥷 Шаг '+u.sabSteps+'/4 — осталось '+(4-u.sabSteps):u.waitReason?'⏸ '+u.waitReason:u.cd>0?'⏳ Перезарядка выстрела: '+u.cd+' круга':!actorAvailable(u)?'🎯 Лимит активных бойцов исчерпан':u.stun>0?'⚡ Оглушение: '+u.stun:u.skip>0?'⏸ Пропуск хода: '+u.skip:(ab.length?'Способность готова':'Способность недоступна');
   let power=selfPower(u),shotOpts=ab.filter(o=>['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));
   el.innerHTML='<div class="ab-title">'+ICONS[u.kind]+' '+t.name+'</div>'+(b.move?'<div style="color:#8fdbff;font-weight:700;padding:5px 0">🎖️ Генерал рядом: +1 клетка движения'+(b.shot?' и +1 дальности выстрела':'')+'</div>':'')+'<div class="ab-info">'+(actionDesc[u.kind]||'Выбери подсвеченную зелёную клетку для перемещения.')+'</div>'+
@@ -2285,6 +2328,10 @@ function updateRecruitQueue(){
     if(q.terrain==='forest'){ ctx.fillStyle='#7ab684'; ctx.fillRect(x+2,y+2,P-4,P-4); ctx.fillStyle='#1f5d35'; ctx.font='23px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('♣',x+P/2,y+P/2); }
     if(q.terrain==='mountain'){ ctx.fillStyle='#8d96a0'; ctx.fillRect(x+2,y+2,P-4,P-4); ctx.fillStyle='#f0f5f8'; ctx.font='22px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('▲',x+P/2,y+P/2); }
     ctx.strokeStyle='#35516a26'; ctx.lineWidth=1; ctx.strokeRect(x+.5,y+.5,P,P);
+   }
+   for(const p of g.pendingCatapult||[])for(const [bx,by] of catapultBlast(p.x,p.y)){
+    const x=bx*P,y=by*P;ctx.fillStyle='rgba(228,28,45,.55)';ctx.fillRect(x+1,y+1,P-2,P-2);ctx.strokeStyle='#ff303d';ctx.lineWidth=3;ctx.strokeRect(x+2,y+2,P-4,P-4);
+    if(bx===p.x&&by===p.y){ctx.font='bold '+Math.max(10,P*.35)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#fff4f4';ctx.fillText('💥 '+Math.max(0,p.impactRound-g.round),x+P/2,y+2);}
    }
    // region outlines, including the actual irregular state borders.
    for(const q of g.cells){const x=q.x*P,y=q.y*P;
@@ -2782,8 +2829,7 @@ function botAnswer(side,text,{publicMessage=false}={}){
  } else if(betrayalThird&&!publicMessage){
    const result=trySecretIntrigue(side,raw,lower);kind=result.kind;ans=result.text;
  } else if(breakAlliance&&relation==='alliance'){
-   changeTrust('blue',side,-3,'Досрочный разрыв союза');setRelationship('blue',side,'neutral');kind='break';
-   ans=`Союз расторгнут по вашему требованию. Наши армии снова самостоятельны. ${secret?'Сведения о прежнем тайном соглашении останутся закрытыми.':''}`;
+   kind='chat';ans='Если вы действительно хотите прекратить наш союз, нажмите «Покинуть союз» в этом окне. До этого договор остаётся в силе.';
  } else if(accept&&existingOffer && !publicMessage){
    delete g.diplomacy.pendingOffers[side];
    if(existingOffer.type==='alliance'){
@@ -2983,12 +3029,13 @@ function showDiplomacy(){
   '<div class="dip-tabs">'+(gameMode==='quad'?[['red','🔴 Красные'],['green','🟢 Зелёные'],['yellow','🟡 Жёлтые'],['public','📣 Публично']]:gameMode==='duel'?[['red','🔴 Красные'],['public','📣 Публично']]:[['red','🔴 Красные'],['green','🟢 Зелёные'],['public','📣 Публично']]).map(([id,n])=>'<button class="btn '+(channel===id?'pri':'sec')+'" data-diptab="'+id+'">'+n+badge(id)+'</button>').join('')+'</div>';
  const info=priv?'<div class="dip-relation">👑 <b>'+escapeHtml(rulerOf(channel).title)+'</b> · '+escapeHtml(rulerOf(channel).agenda?.title||'')+'<div>Отношения: <b>'+(state==='war'?'⚔️ Война':state==='alliance'?(secretAlly('blue',channel)?'🤫 Тайный союз':'🤝 Открытый союз'):'🕊️ Нейтралитет')+'</b> · Силы: 🔵 '+botPower('blue')+' / '+EM[channel]+' '+botPower(channel)+' · Доверие: '+dipTrust('blue',channel)+' · Активных DMZ: '+dmzActiveTiles().filter(z=>z.a===channel||z.b===channel).length+'</div></div>':
    '<div class="dip-relation">📣 Общие заявления видны всем государствам. Личные переговоры остаются закрытыми.</div>';
+ const exitControls=priv?'<div style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap">'+(state==='alliance'?'<button class="btn sec" id="dipLeaveTop">🚪 Покинуть союз</button>':'')+(state!=='war'?'<button class="btn sec" id="dipWarPrivate">⚔️ '+(truceActive('blue',channel)?'Нарушить перемирие и объявить войну':'Объявить войну')+'</button>':'')+(truceActive('blue',channel)?'<span class="tiny">Перемирие до конца круга '+g.diplomacy.truceUntil[pair('blue',channel)]+'</span>':'')+'</div>':'';
  const connectivity='<div class="dip-connection" id="dipAiState">'+aiModeName()+'</div>'+
   '<details class="dip-advanced"><summary>⚙️ Настроить онлайн-ИИ</summary><p class="tiny">Онлайн-нейросеть не встроена в HTML. Нужен запущенный защищённый сервер с API-ключом. Пока он не подключён, отвечает локальный алгоритм.</p><div class="dip-connect-row"><input id="aiGatewayField" placeholder="https://your-server.example/diplomacy"><button class="btn sec" id="saveGateway">Сохранить</button><button class="btn sec" id="checkGateway">Проверить</button></div></details>';
  const chat='<div class="dip-chat" id="dipMessages" role="log">'+(ms.length?ms.map(m=>'<div class="dip-msg '+(m.from==='blue'?'player':channel==='public'?'public':'')+'"><small>'+escapeHtml(m.from==='system'?'📣 Событие':EM[m.from]||'📣')+' · круг '+m.round+'</small>'+escapeHtml(m.text)+'</div>').join(''):'<p class="tiny">Пока тихо. Напиши предложение или подожди инициативы другого правителя.</p>')+'</div>';
  const actions=priv?'<label class="tiny">Тип предложения: <select id="dipClaimKind"><option value="territory">🏰 Передать мне клетки</option><option value="dmz_mutual">🕊️ Общая DMZ: без войск обеих сторон</option><option value="dmz_target">🛡️ DMZ: запрет войск собеседнику</option><option value="dmz_self">🤝 DMZ: вывести мои войска</option></select></label><button class="btn sec" id="dipUlt" '+(g.diplomacy.ultimatumRound.blue===g.round?'disabled title="Уже отправлен ультиматум в этом круге"':'')+'>🏰 '+(g.diplomacy.ultimatumRound.blue===g.round?'Предложение использовано':'Выбрать клетки / DMZ')+'</button>'+(state==='alliance'?'<button class="btn sec" id="dipLeave" '+(g.turn!=='blue'||g.phase!=='battle'||g.winner||aiRunning?'disabled':'')+'>🚪 Покинуть союз</button>':'')+(state==='alliance'&&secretAlly('blue',channel)?'<button class="btn sec" id="dipReveal">📣 Обсудить огласку союза</button>':''):
  '<label class="tiny">Кому: <select id="warTarget"><option value="red">Красным</option><option value="green">Зелёным</option><option value="yellow">Жёлтым</option></select></label><button class="btn sec" id="dipWar">⚔️ Объявить войну</button>';
- $('modalInner').innerHTML=top+info+connectivity+chat+(priv?'<p class="tiny" style="margin:3px 0">💡 Можно обсуждать тайные союзы и интриги: «Разорви союз с зелёными — помогу тебе занять область». Правитель может отказать или даже раскрыть разговор.</p>':'')+'<div class="dip-compose"><textarea id="dipInput" placeholder="Напиши предложение, аргумент или вопрос правителю..."></textarea><button class="btn pri" id="dipSend">➤ Отправить</button></div><div class="dip-actions">'+actions+'<button class="btn sec" id="dipClose">← Карта</button></div>';
+ $('modalInner').innerHTML=top+info+exitControls+connectivity+chat+(priv?'<p class="tiny" style="margin:3px 0">💡 Можно обсуждать тайные союзы и интриги: «Разорви союз с зелёными — помогу тебе занять область». Правитель может отказать или даже раскрыть разговор.</p>':'')+'<div class="dip-compose"><textarea id="dipInput" placeholder="Напиши предложение, аргумент или вопрос правителю..."></textarea><button class="btn pri" id="dipSend">➤ Отправить</button></div><div class="dip-actions">'+actions+'<button class="btn sec" id="dipClose">← Карта</button></div>';
  $('modal').classList.add('show');
  const pane=$('dipMessages');pane.scrollTop=pane.scrollHeight;
  $('modalInner').querySelectorAll('[data-diptab]').forEach(el=>el.onclick=()=>{dipChannel=el.dataset.diptab;showDiplomacy();});
@@ -3008,6 +3055,13 @@ function showDiplomacy(){
  };
  async function sendMessage(t){
   if(!t.trim())return;
+  if(priv&&allianceExitCommand(t)){
+   if(isAlly('blue',channel)){
+    if(!leaveAlliance(channel)){toast('Покинуть союз можно в свой ход, завершив текущие действия.');return;}
+    saveGameNow();render();showDiplomacy();toast('Союз прекращён.');return;
+   }
+   postMessage('blue',channel,t,'chat');postMessage(channel,'blue','Между нами уже нет союза. Текущие отношения: '+(relationship('blue',channel)==='war'?'война':'нейтралитет')+'.','alliance_exit');saveGameNow();showDiplomacy();return;
+  }
   postMessage('blue',channel,t,'chat');
   const messages=$('dipMessages');if(messages){const bubble=document.createElement('div');bubble.className='dip-msg player';bubble.textContent='🔵 · '+t;messages.append(bubble);messages.scrollTop=messages.scrollHeight;}
   if(channel==='public'){
@@ -3046,9 +3100,11 @@ function showDiplomacy(){
    if(g.turn!=='blue'||g.phase!=='battle'||aiRunning||g.diplomacy.ultimatumRound.blue===g.round){toast('Один ультиматум за свой ход. Дождись следующего круга.');return;}
    g.pendingUltimatum={to:channel,kind:$('dipClaimKind').value,tiles:[]};$('modal').classList.remove('show');render();updateClaimOverlay();toast('🏳️ Отметь конкретные клетки; тип требования уже выбран.');
   };
-  if($('dipLeave'))$('dipLeave').onclick=()=>{if(!confirm('Покинуть союз? Война не объявляется, но доверие снизится.'))return;if(leaveAlliance(channel)){saveGameNow();render();showDiplomacy();toast('Союз прекращён. Отношения нейтральные.');}};
+  const leave=()=>{if(!confirm('Покинуть союз? Война не объявляется, но доверие снизится.'))return;if(leaveAlliance(channel)){saveGameNow();render();showDiplomacy();toast('Союз прекращён. Отношения нейтральные.');}else toast('Покинуть союз можно только в свой ход.');};
+  if($('dipLeave'))$('dipLeave').onclick=leave;if($('dipLeaveTop'))$('dipLeaveTop').onclick=leave;
+  if($('dipWarPrivate'))$('dipWarPrivate').onclick=()=>{if(playerDeclareWar(channel)){saveGameNow();render();showDiplomacy();}};
   if($('dipReveal'))$('dipReveal').onclick=()=>sendMessage('Предлагаю совместно публично объявить наш тайный союз. Ты согласен раскрыть его сейчас?');
- }else $('dipWar').onclick=()=>{declareWar('blue',$('warTarget').value);showDiplomacy();render();};
+ }else $('dipWar').onclick=()=>{if(playerDeclareWar($('warTarget').value)){saveGameNow();showDiplomacy();render();}};
  $('dipClose').onclick=()=>$('modal').classList.remove('show');
 }
 
@@ -3154,7 +3210,7 @@ $('menuExit').onclick=()=>{
    $('exitBack').onclick=()=>renderLobby();
  };
 
-  $('rules').onclick=()=>{ $('modalInner').innerHTML=`<h2>Правила «После Сабварии»</h2><p>Синий игрок сражается против двух ботов: красного сверху и зелёного в центре. За ход можно активировать до 4 юнитов; только нападающий без объявления войны ограничивается 2 бойцами на два круга. При мирном договоре взаимные атаки запрещены три круга.</p><p><b>Особые моменты:</b></p><ul><li>диверсант: 3 диагональных шага и четвёртый в любую сторону, обязательно подряд. После убийства пропускает 2 круга. Если нет допустимого шага, последовательность завершается.</li><li>Генерал: +1 к движению в радиусе 2, +1 к дальности в радиусе 1; бонусы не складываются.</li><li>Магазин: максимум 3 бойца за круг.</li><li>Берсерк: первый прыжок по прямой, последующие в любом направлении. Катапульта: X-удар до 6 клеток, три круга неподвижна. Некромант: один погибший за применение, до 3 кругов назад, живёт 5 кругов и не занимает активацию; перезарядка 4. Крот: под землёй ходит на 1–4 по прямой без воды, выходит через 3 круга и уничтожает бойца сверху; перезарядка 3.</li><li>на палатку и город можно шагнуть с соседней клетки независимо от обычного рисунка хода;</li><li>щит щитоносца и соседей выдерживает две отдельные дальние атаки; затем два полных круга без защиты, после чего восстанавливается. Ближний бой и самолёт обходят щит;</li><li>самолёт полностью игнорирует щит, не расходуя заряды защиты; выход из союза доступен в личных переговорах и не объявляет войну;</li><li>сплошная стрелка у бота — вход на чужую территорию, пунктир — движение по своей или уже оккупированной зоне.</li></ul><button class="btn pri" onclick="document.getElementById('modal').classList.remove('show')">Понятно</button>`; $('modal').classList.add('show'); };
+  $('rules').onclick=()=>{ $('modalInner').innerHTML=`<h2>Правила «После Сабварии»</h2><p>Синий игрок сражается против двух ботов: красного сверху и зелёного в центре. За ход можно активировать до 4 юнитов; только нападающий без объявления войны ограничивается 2 бойцами на два круга. При мирном договоре взаимные атаки запрещены три круга.</p><p><b>Особые моменты:</b></p><ul><li>диверсант: 3 диагональных шага и четвёртый в любую сторону, обязательно подряд. После убийства пропускает 2 круга. Если нет допустимого шага, последовательность завершается.</li><li>Генерал: +1 к движению в радиусе 2, +1 к дальности в радиусе 1; бонусы не складываются.</li><li>Магазин: максимум 3 бойца за круг.</li><li>Берсерк: первый прыжок по прямой, последующие в любом направлении. Катапульта: отмечает красную X-зону до 6 клеток; попадание в начале следующего круга перед ходом синих; три круга неподвижна. Некромант: один погибший за применение, до 3 кругов назад, живёт 5 кругов и не занимает активацию; перезарядка 4. Крот: под землёй ходит на 1–4 по прямой без воды, выходит через 3 круга и уничтожает бойца сверху; перезарядка 3.</li><li>на палатку и город можно шагнуть с соседней клетки независимо от обычного рисунка хода;</li><li>щит щитоносца и соседей выдерживает две отдельные дальние атаки; затем два полных круга без защиты, после чего восстанавливается. Ближний бой и самолёт обходят щит;</li><li>самолёт полностью игнорирует щит, не расходуя заряды защиты; выход из союза доступен в личных переговорах и не объявляет войну;</li><li>сплошная стрелка у бота — вход на чужую территорию, пунктир — движение по своей или уже оккупированной зоне.</li></ul><button class="btn pri" onclick="document.getElementById('modal').classList.remove('show')">Понятно</button>`; $('modal').classList.add('show'); };
  $('hireBtn').onclick=showRecruitShop;
  $('territoryBtn').onclick=()=>{
    if(g.phase!=='battle'||g.turn!=='blue'||aiRunning||sabLocked('blue')){toast('Ультиматум доступен только в твой ход.');return;}
@@ -3183,7 +3239,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.4.1',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.4.2',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
