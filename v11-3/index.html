@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.3.1)</title>
+<title>После Сабварии — ИГРАТЬ (V11.3.2)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -94,7 +94,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 @media(max-width:740px){.main-menu-screen{align-items:flex-start}.main-menu-content{grid-template-columns:1fr;gap:10px;max-width:530px;margin:clamp(14px,5vh,50px) auto}.main-menu-story{min-height:auto;padding:17px}.main-menu-story .crest{font-size:38px;display:inline}.main-menu-story h1{font-size:32px;margin:4px 0}.main-menu-story p{font-size:12px;margin:5px 0}.main-menu-config{padding:14px}.main-menu-config h2{font-size:21px;margin-bottom:10px}.main-lobby-panel{min-height:170px;padding:12px}.lobby-option{min-height:68px}.lobby-cta{padding:12px}.lobby-bottom button{padding:9px}.main-tabs button{min-height:48px}}
 
 
-/* V11.3.1: more visible shop and unobstructed treaty, saves and injury overlays */
+/* V11.3.2: more visible shop and unobstructed treaty, saves and injury overlays */
 #hireBtn{background:linear-gradient(140deg,#ffe5a0,#f8be5e);color:#32230b;border:2px solid #fff3cd;box-shadow:0 4px 14px #110d0770;font-size:15px;min-height:44px}
 #territoryBtn{border:2px solid #dfb56e;color:#ffe8b6;min-height:44px}
 .save-indicator{position:fixed;z-index:24;top:calc(6px + env(safe-area-inset-top));right:8px;font-size:11px;background:#10293bdc;color:#bcead3;padding:6px 9px;border-radius:9px;pointer-events:none}
@@ -110,13 +110,13 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.3.1</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.3.2</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.3.1</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.3.2</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -254,7 +254,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.3.1: automatic, local, private saves. No backend and no account required.
+// V11.3.2: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -293,7 +293,7 @@ function restoreSavedGame(entry=null){
   init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];
   currentMatchId=saved.id||makeMatchId();selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
   const repaired=repairGoalState();
-  if(repaired&&g.turn!=='blue'){g.round++;processTurnStart('blue');}
+  if(repaired)restorePlayableTurn();
   const stuck=sabLocked('blue');if(stuck&&g.turn==='blue'&&!sabOptions(stuck).length)finishSabSequence(stuck);
   setupKind=saved.setupKind||'knight';mortalityVisible=!!saved.mortalityVisible;goalsVisible=!!saved.goalsVisible;
   battleAlerts=saved.battleAlerts||[];aiRunning=false;
@@ -312,12 +312,20 @@ function newArchivedMatch(){
 function renderArchive(){
  const panel=$('mainLobbyPanel'),archive=readArchive();
  const modes={duel:'2 страны',triple:'3 страны',quad:'4 страны'},levels={easy:'Лёгкий',casual:'Выше лёгкого',medium:'Средний',hard:'Тяжёлый',extreme:'Очень тяжёлый'};
- panel.innerHTML='<h3>📁 Сохранённые партии · '+archive.length+'/10</h3><p class="lobby-hint">Новая игра создаёт отдельную запись. Продолжение обновляет её, а одиннадцатая партия заменяет самую давно сохранённую. Завершённые партии можно открыть для просмотра.</p>'+(!archive.length?'<p>Пока нет сохранённых партий.</p>':archive.map((x,i)=>'<section class="stats-row"><b>Партия '+(i+1)+' · '+(modes[x.gameMode]||'Карта')+' · '+(levels[x.difficulty]||'Средний')+'</b><p class="tiny">Круг '+x.g.round+' · '+(x.g.winner?'Завершена: '+nameSide(x.g.winner):x.g.phase==='setup'?'Расстановка':'Не завершена')+' · '+new Date(x.savedAt).toLocaleString('ru-RU')+'</p><button class="btn pri" data-load-slot="'+i+'">'+(x.g.winner?'Посмотреть итоги':'Продолжить')+'</button></section>').join(''))+'<button class="btn sec" id="archiveBack" style="width:100%">↩ Назад</button>';
+ panel.innerHTML='<h3>📁 Сохранённые партии · '+archive.length+'/10</h3><p class="lobby-hint">Новая игра создаёт отдельную запись. Продолжение обновляет её, а одиннадцатая партия заменяет самую давно сохранённую. Завершённые партии можно открыть для просмотра.</p>'+(!archive.length?'<p>Пока нет сохранённых партий.</p>':archive.map((x,i)=>'<section class="stats-row"><b>Партия '+(i+1)+' · '+(modes[x.gameMode]||'Карта')+' · '+(levels[x.difficulty]||'Средний')+'</b><p class="tiny">Круг '+x.g.round+' · '+(x.g.winner?'Завершена: '+nameSide(x.g.winner):x.g.phase==='setup'?'Расстановка':'Не завершена')+' · '+new Date(x.savedAt).toLocaleString('ru-RU')+'</p><button class="btn pri" data-load-slot="'+i+'">'+(x.g.winner?'Посмотреть итоги':'Продолжить')+'</button>'+(canRecoverMatch(x.g)?' <button class="btn pri" data-recover-slot="'+i+'">⚔️ Продолжить завоевание (восстановить)</button>':'')+'</section>').join(''))+'<button class="btn sec" id="archiveBack" style="width:100%">↩ Назад</button>';
  panel.querySelectorAll('[data-load-slot]').forEach(b=>b.onclick=()=>{
   if(aiRunning)return;
   if(gameHasOpened&&!saveGameNow()){toast('Не удалось сохранить текущую партию.');return;}
   const wanted=archive[Number(b.dataset.loadSlot)],fresh=readArchive().find(x=>x.id===wanted?.id)||wanted;
   if(fresh&&restoreSavedGame(fresh)){hideMainMenu();if(g.winner)showEndMortality();}
+ });
+ panel.querySelectorAll('[data-recover-slot]').forEach(b=>b.onclick=()=>{
+  if(aiRunning)return;
+  if(gameHasOpened&&!saveGameNow()){toast('Не удалось сохранить текущую партию.');return;}
+  const wanted=archive[Number(b.dataset.recoverSlot)],fresh=readArchive().find(x=>x.id===wanted?.id)||wanted;
+  if(!fresh||!restoreSavedGame(fresh))return;
+  if(g.winner)recoverCurrentMatch();
+  hideMainMenu();render();
  });
  $('archiveBack').onclick=renderLobby;
 }
@@ -1408,17 +1416,40 @@ function summonCount(u){
 function fullBlueConquest(){
  return g.cities.every(c=>c.owner==='blue')&&g.cells.every(q=>q.terrain==='water'||(q.paint||q.owner)==='blue');
 }
-function repairGoalState(){
+function canRecoverMatch(state){
+ return !!(state&&state.phase==='battle'&&state.winner&&
+  (state.cities.some(c=>c.owner==='blue')||state.units.some(u=>u.side==='blue'))&&
+  !(state.cities.every(c=>c.owner==='blue')&&state.cells.every(q=>q.terrain==='water'||(q.paint||q.owner)==='blue')));
+}
+function repairGoalState(force=false){
  g.goalDecided||=[];
- if(g.goalContinuation===undefined)g.goalContinuation=g.goalDecided.length>0;
- if(g.goalFinished===undefined)g.goalFinished=(g.log||[]).some(x=>String(x).includes('Синие завершили матч победой'));
- if(g.goalFinished){g.goalContinuation=false;return false;}
- if(!g.goalContinuation||!g.winner)return false;
- const alive=activeSides().filter(sideAlive);
- const invalidBotWin=g.winner!=='blue'&&alive.includes('blue')&&(g.objectiveProgress?.[g.winner]||[]).length>0;
- const invalidBlueWin=g.winner==='blue'&&!fullBlueConquest();
- if(!invalidBotWin&&!invalidBlueWin)return false;
- g.winner=null;g.deathSummaryShown=false;
+ const logs=g.log||[];
+ const continued=logs.some(x=>String(x).includes('Синие продолжают завоевание'));
+ const explicitFinish=logs.some(x=>String(x).includes('Синие завершили матч победой'));
+ if(g.goalFinished===undefined)g.goalFinished=explicitFinish;
+ if(g.goalContinuation===undefined)g.goalContinuation=!g.goalFinished&&(g.goalDecided.length>0||continued);
+ if(!canRecoverMatch(g))return false;
+ if(!force&&(g.goalFinished||!(g.goalContinuation||continued||g.goalDecided.length)))return false;
+ const achieved=new Set([...(g.objectiveProgress?.blue||[]),...goalCities('blue').filter(c=>c.owner==='blue').map(c=>c.id)]);
+ g.objectiveProgress||={};g.objectiveProgress.blue=[...achieved];
+ g.goalDecided=[...new Set([...g.goalDecided,...achieved])];
+ g.goalContinuation=true;g.goalFinished=false;g.winner=null;g.deathSummaryShown=false;
+ return true;
+}
+function restorePlayableTurn(){
+ aiRunning=false;aiTrace=null;
+ $('aiBanner').className='aiBanner';$('goalDecision').classList.remove('show');$('modal').classList.remove('show');
+ if(g.turn!=='blue'){g.round++;processTurnStart('blue');}
+ const lock=sabLocked('blue');
+ if(lock&&!sabOptions(lock).length)finishSabSequence(lock);
+ selected=sabLocked('blue')?.id??null;mode='move';
+}
+function recoverCurrentMatch(){
+ if(aiRunning||!canRecoverMatch(g))return false;
+ if(!repairGoalState(true))return false;
+ restorePlayableTurn();
+ log('⚔️ Продолжение партии восстановлено.');saveGameNow();render();
+ toast('Управление восстановлено. Можно завершить ход и продолжать.');
  return true;
 }
 function checkWin(){
@@ -1482,10 +1513,7 @@ function renderGoalDecision(){
    dialog.classList.remove('show');$('modal').classList.remove('show');
    if(!finish){
      aiRunning=false;aiTrace=null;$('aiBanner').className='aiBanner';
-     if(g.turn!=='blue'){g.round++;processTurnStart('blue');}
-     const lock=sabLocked('blue');
-     if(lock&& !sabOptions(lock).length)finishSabSequence(lock);
-     selected=sabLocked('blue')?.id??null;mode='move';
+     restorePlayableTurn();
      // Another captured goal gets its own choice. No old victory check here.
      toast('⚔️ Завоевание продолжается. Управление возвращено.');
    }
@@ -1857,9 +1885,9 @@ function updateRecruitQueue(){
  function updateMortalityPanel(){const p=$('mortalityPanel');if(!p)return;p.style.display=mortalityVisible?'block':'none';if(mortalityVisible)p.innerHTML=mortalityListHtml();}
  function toggleMortality(){mortalityVisible=!mortalityVisible;render();toast(mortalityVisible?'☠️ Показаны реальные потери по секторам':'Карта смертности скрыта');}
  function showEndMortality(){
-   const st=mortalityCounts();$('modalInner').innerHTML=`<h2>🏆 Итоги сражения</h2><p><b>${EM[g.winner]||'🏆'} ${nameSide(g.winner)} победили!</b> Круг ${g.round}. За партию погибло <b>${st.total}</b> фишек.</p><canvas id="endMortalityCanvas" class="mini-game-map"></canvas><div class="mortality-panel">${mortalityListHtml()}</div><div class="replay-actions"><button class="btn pri" id="endOpenReplay">🎞 Повтор и сохранение видео</button><button class="btn sec" id="endMortalityClose">Вернуться к карте</button></div>`;
+   const st=mortalityCounts();$('modalInner').innerHTML=`<h2>🏆 Итоги сражения</h2><p><b>${EM[g.winner]||'🏆'} ${nameSide(g.winner)} победили!</b> Круг ${g.round}. За партию погибло <b>${st.total}</b> фишек.</p><canvas id="endMortalityCanvas" class="mini-game-map"></canvas><div class="mortality-panel">${mortalityListHtml()}</div><div class="replay-actions"><button class="btn pri" id="endOpenReplay">🎞 Повтор и сохранение видео</button><button class="btn sec" id="endMortalityClose">Вернуться к карте</button>${canRecoverMatch(g)?'<button class="btn pri" id="endRecover">⚔️ Продолжить завоевание</button>':''}</div>`;
    $('modal').classList.add('show');const c=$('endMortalityCanvas');c.width=W*8;c.height=H*8;const cc=c.getContext('2d');heatmapOnCanvas(cc,8,true);
-   $('endMortalityClose').onclick=()=>{$('modal').classList.remove('show');mortalityVisible=true;render();};$('endOpenReplay').onclick=()=>{historyView();};
+   $('endMortalityClose').onclick=()=>{$('modal').classList.remove('show');mortalityVisible=true;render();};$('endOpenReplay').onclick=()=>{historyView();};if($('endRecover'))$('endRecover').onclick=recoverCurrentMatch;
  }
 
  function drawMinimap(){
@@ -1957,6 +1985,7 @@ function updateRecruitQueue(){
    $('replayClose').onclick=()=>{stopReplay();$('modal').classList.remove('show');};$('replayExportVideo').onclick=exportReplayVideo;$('replayExportHTML').onclick=exportReplayHTML;
  }
  function render(){
+   $('recoverMatchBtn').style.display=canRecoverMatch(g)?'inline-block':'none';
    $('roundHero').textContent=g.round; $('dockRound').textContent=g.round;$('phaseHero').textContent=g.phase==='setup'?'Подготовка':(aiRunning?'Ход ботов':g.winner?'Партия завершена':'Твой ход');$('turnBadge').textContent='Ход: '+(g.phase==='setup'?'расстановка':EM[g.turn]+' '+(g.turn==='blue'?'синие':g.turn==='red'?'красные':'зелёные'))+' · круг '+g.round;
    $('goalBtn').textContent=goalsVisible?'🎯 Скрыть мои цели':'🎯 Мои цели на карте';$('goalBtn').classList.toggle('active',goalsVisible);$('actorBadge').textContent='🎯 Цели: '+(g.objectiveProgress?.blue?.length||0)+'/2'+(covertRemaining('blue')?' · ⚠️ Тайное нападение: '+covertRemaining('blue')+' кр.':''); $('endBtn').textContent='Завершить ход · '+g.actors.blue.length+'/'+sideLimit('blue')+' (ещё '+Math.max(0,sideLimit('blue')-g.actors.blue.length)+') ➜';
    $('blueStat').innerHTML=`🪙 ${g.gold.blue} · города ${g.cities.filter(c=>c.owner==='blue').length} · бойцы ${troops('blue').length}`;
@@ -2142,7 +2171,7 @@ function updateRecruitQueue(){
    $('modal').classList.add('show');$('closeLore').onclick=()=>$('modal').classList.remove('show');
  };
  $('restart').onclick=()=>{if(!aiRunning&&confirm('Начать новую партию? Текущая останется в сохранениях.'))newArchivedMatch();};
- $('modeBtn').onclick=()=>{saveGameNow();showModes();}; $('saveNowBtn').onclick=()=>{if(saveGameNow())toast('💾 Партия сохранена на устройстве.');else toast('Сохранение недоступно в настройках браузера.');};
+ $('recoverMatchBtn').onclick=recoverCurrentMatch; $('modeBtn').onclick=()=>{saveGameNow();showModes();}; $('saveNowBtn').onclick=()=>{if(saveGameNow())toast('💾 Партия сохранена на устройстве.');else toast('Сохранение недоступно в настройках браузера.');};
  $('zoomIn').onclick=()=>applyZoom(zoom+.15);
  $('zoomOut').onclick=()=>applyZoom(zoom-.15);
  $('zoomFit').onclick=fitZoom;
@@ -2860,7 +2889,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.3.1',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.3.2',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
