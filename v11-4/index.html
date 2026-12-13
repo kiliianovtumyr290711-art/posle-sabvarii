@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.3)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.4)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -94,7 +94,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 @media(max-width:740px){.main-menu-screen{align-items:flex-start}.main-menu-content{grid-template-columns:1fr;gap:10px;max-width:530px;margin:clamp(14px,5vh,50px) auto}.main-menu-story{min-height:auto;padding:17px}.main-menu-story .crest{font-size:38px;display:inline}.main-menu-story h1{font-size:32px;margin:4px 0}.main-menu-story p{font-size:12px;margin:5px 0}.main-menu-config{padding:14px}.main-menu-config h2{font-size:21px;margin-bottom:10px}.main-lobby-panel{min-height:170px;padding:12px}.lobby-option{min-height:68px}.lobby-cta{padding:12px}.lobby-bottom button{padding:9px}.main-tabs button{min-height:48px}}
 
 
-/* V11.4.3: more visible shop and unobstructed treaty, saves and injury overlays */
+/* V11.4.4: more visible shop and unobstructed treaty, saves and injury overlays */
 #hireBtn{background:linear-gradient(140deg,#ffe5a0,#f8be5e);color:#32230b;border:2px solid #fff3cd;box-shadow:0 4px 14px #110d0770;font-size:15px;min-height:44px}
 #territoryBtn{border:2px solid #dfb56e;color:#ffe8b6;min-height:44px}
 .save-indicator{position:fixed;z-index:24;top:calc(6px + env(safe-area-inset-top));right:8px;font-size:11px;background:#10293bdc;color:#bcead3;padding:6px 9px;border-radius:9px;pointer-events:none}
@@ -110,13 +110,13 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.4.3</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.4.4</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.4.3</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.4.4</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.3: automatic, local, private saves. No backend and no account required.
+// V11.4.4: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -704,7 +704,7 @@ function leaveAlliance(side){
  log('🤝 Союз с '+nameSide(side)+' прекращён. Бывший союзник насторожен.');
  return true;
 }
-function truceActive(a,b){return a!==b&&((g.diplomacy.truceUntil[pair(a,b)]||0)>=g.round);}
+function truceActive(a,b){return a!==b&&relationship(a,b)!=='war'&&((g.diplomacy.truceUntil[pair(a,b)]||0)>=g.round);}
 function declaredAggressor(a,b){return g.diplomacy.aggressions[pair(a,b)]?.attacker||null;}
 function clearIncursionPair(a,b){
  delete g.diplomacy.aggressions[pair(a,b)];
@@ -749,6 +749,7 @@ function declareWar(a,b,announcer=true){
  noteTreatyBreach(a,b);
   if(isAlly(a,b)){changeTrust(a,b,-4,'Разрыв военного союза');setRelationship(a,b,'neutral');}
   setRelationship(a,b,'war');
+  reconcileWarTreaties();
   updateArmyDirective(a,b,'war');
  // An official declaration cancels only the declaring side's covert penalty.
  // Never penalize the victim for somebody else's declaration.
@@ -760,19 +761,42 @@ function declareWar(a,b,announcer=true){
  if(announcer)toast('Война объявлена публично. Доступно до 4 бойцов за ход.');
  return true;
 }
+function canHitSide(a,b){
+ return !!b&&a!==b&&!isAlly(a,b)&&!truceActive(a,b);
+}
+function rangedImpactPoints(u,o){
+ if(o.type==='bomb')return blastCells(o.x,o.y).filter(([x,y])=>clearShot(u.x,u.y,x,y));
+ if(o.type==='catapultshot')return catapultBlast(o.x,o.y);
+ if(o.type==='shipshot')return shipImpactCells(u,o).map(p=>[p.x,p.y]);
+ if(o.type==='stomp')return g.units.filter(v=>!v.buried&&!v.boarded&&range(v,u)<=2).map(v=>[v.x,v.y]);
+ if(o.type==='musket'){
+  const p=[],dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y);if(!dx&&!dy)return p;
+  for(let k=1;k<=4+aura(u).shot;k++){const x=u.x+dx*k,y=u.y+dy*k;if(!inb(x,y)||!clearShot(u.x,u.y,x,y))break;p.push([x,y]);}
+  return p;
+ }
+ return [[o.x,o.y]];
+}
+const RANGED_ACTIONS=new Set(['bomb','catapultshot','shot','musket','shipshot','stomp']);
+function affectedEnemies(u,o){
+ const seen=new Set(),out=[];
+ for(const [x,y] of rangedImpactPoints(u,o)){
+  const v=occ(x,y);
+  if(!v||v.buried||!canHitSide(u.side,v.side)||seen.has(v.id)||demilitarizedHere(u.side,x,y))continue;
+  seen.add(v.id);out.push(v);
+  if(o.type==='musket'&&out.length>=2)break;
+ }
+ return out;
+}
 function actionTargetSide(u,o){
  if(['burrow','emerge','tunnel','resurrect'].includes(o.type))return null;
- if(o.type==='catapultshot'){const v=catapultBlast(o.x,o.y).map(([x,y])=>occ(x,y)).find(v=>v&&v.side!==u.side&&!isAlly(u.side,v.side)&&!truceActive(u.side,v.side));return v?.side||null;}
+ if(RANGED_ACTIONS.has(o.type)){
+  const enemies=affectedEnemies(u,o);
+  return (enemies.find(v=>relationship(u.side,v.side)==='war')||enemies[0])?.side||null;
+ }
  if(o.type==='berserkjump'){const v=g.units.find(v=>v.id===o.victims?.[0]);if(v)return v.side;}
  const victim=occ(o.x,o.y);if(victim&&victim.side!==u.side)return victim.side;
- if(['bomb','shot','musket','airstrike','stomp','shipshot'].includes(o.type)){
-  const near = o.type==='bomb' ? blastCells(o.x,o.y).map(([x,y])=>occ(x,y)) : o.type==='stomp' ? g.units.filter(v=>range(v,u)<=2) : o.type==='shipshot' ? shipImpactCells(u,o).map(p=>occ(p.x,p.y)) : [victim];
-  const other=near.find(v=>v&&v.side!==u.side); if(other)return other.side;
- }
  const q=cell(o.x,o.y);
- // Entering a foreign state's *actual* region counts as an incursion.
- // Enemy-coloured paint beside our border is not by itself a declaration of war.
- if(['move','melee','sabstep','cleave','teleport','fly','airstrike'].includes(o.type)&&q&&q.owner!==u.side)return q.owner;
+ if(['move','melee','sabstep','cleave','teleport','fly','airstrike','pierce'].includes(o.type)&&q&&q.owner!==u.side)return q.owner;
  return null;
 }
 function defensiveAction(u,o){
@@ -783,6 +807,11 @@ function defensiveAction(u,o){
 }
 function allowsAction(u,o){
   if(dmzForbidden(u.side,o,u))return false;
+ if(RANGED_ACTIONS.has(o.type)){
+  const enemies=affectedEnemies(u,o);
+  if(!enemies.length){const v=occ(o.x,o.y);return !v||v.side===u.side||canHitSide(u.side,v.side);}
+  return enemies.some(v=>canAttackAt(u,v));
+ }
  if(o.type==='berserkjump'){const victims=(o.victims||[]).map(id=>g.units.find(v=>v.id===id));return victims.length>0&&victims.every(v=>v&&v.side!==u.side&&allowsAction(u,{x:v.x,y:v.y,type:'melee'}))&&allowsAction(u,{x:o.x,y:o.y,type:'move'});}
  const target=actionTargetSide(u,o);
  if(!target)return true;
@@ -790,6 +819,10 @@ function allowsAction(u,o){
  if(relationship(u.side,target)==='war'||defensiveAction(u,o)||declaredAggressor(u.side,target)===target)return true;
  if(covertRemaining(u.side)>0)return actorAvailable(u);
  return g.actors[u.side].includes(u.id)||g.actors[u.side].length<2;
+}
+function canAttackAt(u,v){
+ if(!canHitSide(u.side,v.side)||demilitarizedHere(u.side,v.x,v.y))return false;
+ return relationship(u.side,v.side)==='war'||defensiveAction(u,v)||declaredAggressor(u.side,v.side)===v.side||covertRemaining(u.side)>0&&actorAvailable(u)||g.actors[u.side].includes(u.id)||g.actors[u.side].length<2;
 }
 function registerSecretAttack(u,o){
  const other=actionTargetSide(u,o);
@@ -842,17 +875,32 @@ function noteTreatyBreach(attacker,victim){
  log('⚠️ '+nameSide(attacker)+' нарушили обещание мира: репутация ухудшена.');
  d.peacePromises[k]=0;
 }
-function demilitarizedHere(side,x,y){
- return (g.diplomacy.demilitarized||[]).some(z=>z.until>=g.round && z.cells.some(p=>p.x===x&&p.y===y) && (z.kind==='mutual'||z.restricted===side));
+function reconcileWarTreaties(){
+ const d=g.diplomacy;if(!d)return;
+ for(const [key,value] of Object.entries(d.relations||{}))if(value==='war'){
+  const [a,b]=key.split(':');if(d.truceUntil)delete d.truceUntil[key];
+  if(d.secretAlliances)delete d.secretAlliances[key];
+  for(const [side,other] of [[a,b],[b,a]]){
+   if(d.covertTargets?.[side]?.includes(other)){
+    d.covertTargets[side]=d.covertTargets[side].filter(v=>v!==other);
+    if(!d.covertTargets[side].length){d.covertUntil[side]=0;d.covert[side]=false;}
+   }
+  }
+ }
+ d.demilitarized=(d.demilitarized||[]).filter(z=>z.until>=g.round&&relationship(z.a,z.b)!=='war');
 }
-function dmzActiveTiles(){return (g.diplomacy.demilitarized||[]).filter(z=>z.until>=g.round);}
+function dmzActiveTiles(){return (g.diplomacy.demilitarized||[]).filter(z=>z.until>=g.round&&relationship(z.a,z.b)!=='war');}
+function demilitarizedHere(side,x,y){
+ return dmzActiveTiles().some(z=>(z.a===side||z.b===side)&&
+ (z.kind==='mutual'||z.restricted===side)&&z.cells.some(p=>p.x===x&&p.y===y));
+}
 function dmzForbidden(side,action,u=null){
  if(!action)return false;
  if(demilitarizedHere(side,action.x,action.y))return true;
  if(action.type==='catapultshot')return catapultBlast(action.x,action.y).some(([x,y])=>demilitarizedHere(side,x,y));
  if(action.type==='bomb')return blastCells(action.x,action.y).some(([x,y])=>demilitarizedHere(side,x,y));
  if(action.type==='shipshot'&&u)return shipImpactCells(u,action).some(p=>demilitarizedHere(side,p.x,p.y));
- if(action.type==='musket'&&u){const dx=Math.sign(action.x-u.x),dy=Math.sign(action.y-u.y);for(let k=1;k<=5;k++){const x=u.x+dx*k,y=u.y+dy*k;if(demilitarizedHere(side,x,y))return true;}}
+ if(action.type==='musket'&&u)return rangedImpactPoints(u,action).some(([x,y])=>demilitarizedHere(side,x,y));
  if(action.type==='cleave'&&u){const dx=Math.sign(action.x-u.x),dy=Math.sign(action.y-u.y);if(demilitarizedHere(side,action.x+dx,action.y+dy))return true;}
  if(action.type==='stomp')return g.units.some(v=>v.side!==side&&range(v,{x:action.x,y:action.y})<=2&&demilitarizedHere(side,v.x,v.y));
  return false;
@@ -1330,7 +1378,7 @@ function blockedReason(u){
  if(!actorAvailable(u))return sabLocked(u.side)?'Сначала закончи четыре шага диверсанта':'Лимит активируемых бойцов исчерпан';
  return '';
 }
-function legalOptions(u,options){return options.filter(o=>allowsAction(u,o)&&!dmzForbidden(u.side,o,u));}
+function legalOptions(u,options){return options.filter(o=>allowsAction(u,o));}
 function walkOptions(u){if(!u||blockedReason(u))return [];return legalOptions(u,rawWalkOptions(u));}
 function rawWalkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimit(u)))||u.skip||u.stun||u.channel) return []; if(g.phase!=='battle' || u.side!==g.turn || !actorAvailable(u)) return []; const out=[]; const bon=aura(u).move; if(u.kind==='catapult'&&(u.recovery>0||u.cd>0))return [];if(u.buried)return moleWalk(u);if(u.boarded){aboardOptions(u,out);return out;} if(u.kind==='saboteur')return sabOptions(u); if(u.kind==='berserk')return berserkOptions(u,bon); if(IS_SHIP(u.kind)){shipMoveOptions(u,out);return out;} if(u.kind==='waterman'){marineMoveOptions(u,out);boardOptions(u,out);return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));} boardOptions(u,out);
   if(u.kind==='knight'||u.kind==='darkknight'){ const d=(u.kind==='knight'&&troops(u.side).some(v=>v.kind==='knight'&&v.id!==u.id&&range(v,u)<=3)?2:1)+bon; for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=1;step<=d;step++) maybe(out,u,u.x+dx*step,u.y+dy*step); }
@@ -1432,7 +1480,7 @@ function useActionImpl(u,o){
   }
   if(o.type==='takeoff'){ u.flight=3;u.landingRound=g.round+3; u.airAttack=false; u.acted=false; u.moved=false; aiTrace={from,to:from,type:'takeoff',side:u.side}; return true; }
   if(o.type==='summon'){ u.channel=2; u.cd=0; u.moved=true; u.acted=true; aiTrace={from,to:from,type:'summon',side:u.side}; return true; }
-  if(o.type==='stomp'){ for(const e of g.units.filter(v=>v.side!==u.side && !v.buried && range(v,u)<=2)) e.stun=1; u.cd=4; u.acted=true; aiTrace={from,to:from,type:'stomp',side:u.side}; return true; }
+  if(o.type==='stomp'){ for(const e of g.units.filter(v=>canHitSide(u.side,v.side)&&!v.buried&&range(v,u)<=2))e.stun=1; u.cd=4; u.acted=true; aiTrace={from,to:from,type:'stomp',side:u.side}; return true; }
   if(o.type==='rotate')return rotateShipFree(u);
    if(o.type==='shipshot'){shipFire(u,o);return true;}
    if(o.type==='board'){return boardShip(u,o);}
@@ -1441,10 +1489,10 @@ function useActionImpl(u,o){
    if(o.type==='disembark'){const ship=g.units.find(z=>z.id===u.boarded);if(ship)ship.crew=ship.crew.filter(id=>id!==u.id);u.boarded=null;u.x=o.x;u.y=o.y;u.moved=true;u.acted=true;claimLand(u);return true;}
    if(o.type==='sail'){const targetX=o.anchorX??o.x,targetY=o.anchorY??o.y;const before=shipCells(u),after=shipCells(u,targetX,targetY);marineBorderIncident(u,before,after);const dx=targetX-u.x,dy=targetY-u.y;u.x=targetX;u.y=targetY;u.shipSteps++;u.moved=u.shipSteps>=boatLimit(u);for(const id of u.crew||[]){const c=g.units.find(v=>v.id===id);if(c){c.x=u.x;c.y=u.y;}}aiTrace={from,to:{x:u.x,y:u.y},type:'sail',side:u.side};return true;}
    if(o.type==='marine'){u.x=o.x;u.y=o.y;u.moved=true;u.acted=true;claimLand(u);return true;}
-   if(o.type==='shot'){ const v=occ(o.x,o.y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ranged:true}); u.cd=2;u.recovery=1; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'shot',side:u.side}; return true; }
-  if(o.type==='musket'){ const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y); let hits=0; for(let s=1;s<=4+aura(u).shot && hits<2;s++){ const x=u.x+dx*s,y=u.y+dy*s; if(!inb(x,y)||!clearShot(u.x,u.y,x,y))break; const v=occ(x,y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)){ damage(v,{ranged:true}); hits++; } }
+   if(o.type==='shot'){ const v=occ(o.x,o.y); if(v&&canHitSide(u.side,v.side)) damage(v,{ranged:true}); u.cd=2;u.recovery=1; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'shot',side:u.side}; return true; }
+  if(o.type==='musket'){ const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y); let hits=0; for(let s=1;s<=4+aura(u).shot && hits<2;s++){ const x=u.x+dx*s,y=u.y+dy*s; if(!inb(x,y)||!clearShot(u.x,u.y,x,y))break; const v=occ(x,y); if(v&&canHitSide(u.side,v.side)){ damage(v,{ranged:true}); hits++; } }
     u.cd=1; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'musket',side:u.side}; return true; }
-  if(o.type==='bomb'){ for(const [x,y] of blastCells(o.x,o.y)){ if(!clearShot(u.x,u.y,x,y))continue; const v=occ(x,y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ranged:true,artillery:true}); } u.cd=2; u.recovery=2;u.waitReason='Артиллерия: перезарядка 2 кр.'; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'bomb',side:u.side}; return true; }
+  if(o.type==='bomb'){ for(const [x,y] of blastCells(o.x,o.y)){ if(!clearShot(u.x,u.y,x,y))continue; const v=occ(x,y); if(v&&canHitSide(u.side,v.side)) damage(v,{ranged:true,artillery:true}); } u.cd=2; u.recovery=2;u.waitReason='Артиллерия: перезарядка 2 кр.'; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'bomb',side:u.side}; return true; }
   if(o.type==='airstrike'){ const v=occ(o.x,o.y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ignoreShield:true}); u.airAttack=true; if(!occ(o.x,o.y)){u.x=o.x;u.y=o.y;} u.moved=true; u.acted=true; aiTrace={from,to:{x:o.x,y:o.y},type:'airstrike',side:u.side}; if(u.x!==from.x||u.y!==from.y)claimLand(u); refreshPaint(); return true; }
   if(['move','teleport','fly','sabstep','melee','cleave','pierce'].includes(o.type)){
     const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y); const v=occ(o.x,o.y);
@@ -1467,7 +1515,7 @@ function useActionImpl(u,o){
 
 if(o.type==='cleave'){
       if(v&&v.side!==u.side&&!isAlly(u.side,v.side)){ if(v.kind==='darkknight'){hitDarkKnightAndRepel(u,v,from);aiTrace={from,to:{x:u.x,y:u.y},type:'cleave',side:u.side};return true;} damage(v,{}); }
-      const v2=occ(o.x+dx,o.y+dy); if(v2&&v2.side!==u.side&&!isAlly(u.side,v2.side)){ damage(v2,{}); }
+      const v2=occ(o.x+dx,o.y+dy); if(v2&&canHitSide(u.side,v2.side)){ damage(v2,{}); }
       if(occ(o.x,o.y)){u.moved=true;u.acted=true;aiTrace={from,to:{x:o.x,y:o.y},type:o.type,side:u.side}; return true;}
     }
     u.x=o.x; u.y=o.y;
@@ -1623,7 +1671,7 @@ function summonCount(u){
   return hostile?(nearest>=5?4:3):(nearest<=4?2:1);
 }
  function processTurnStart(side){
-  g.turn=side; g.actors[side]=[];g.usedHire[side]=[];expireRaised();
+  g.turn=side; g.actors[side]=[];g.usedHire[side]=[];reconcileWarTreaties();expireRaised();
   if(side==='blue')resolveCatapults();
   for(const u of [...troops(side)]){
     if(!g.units.includes(u))continue;
@@ -2338,7 +2386,7 @@ function updateRecruitQueue(){
    updateDiplomacyBadge(); $('diplomacyBtn').style.display=''; $('diplomacyBtn').disabled=g.phase!=='battle'||aiRunning||!!g.winner; $('dipDockBtn').style.display=g.phase==='battle'?'':'none'; $('dipDockBtn').disabled=aiRunning||!!g.winner; $('mortalityBtn').textContent=mortalityVisible?'☠️ Скрыть карту потерь':'☠️ Карта смертности';$('mortalityBtn').classList.toggle('active',mortalityVisible); $('startBtn').disabled = !Object.values(g.remaining.blue).every(v=>v===0) || g.phase!=='setup';
    $('autoBtn').disabled = g.phase!=='setup';
    $('cancelHireBtn').style.display=g.pendingHire?'inline-block':'none';$('endBtn').disabled = aiRunning||g.phase!=='battle'||g.turn!=='blue'||!!g.winner; $('actBtn').disabled = g.phase!=='battle'||g.turn!=='blue'||!activeBlueUnit(); $('actBtn').textContent=mode==='special'?'🟩 Назад к ходьбе':'🎯 Способность / выстрел'; $('actBtn').classList.toggle('active',mode==='special'); $('hireBtn').disabled = g.phase!=='battle'||g.turn!=='blue'||!!g.winner||!!g.pendingHire; $('hireBtn').textContent='🪙 Магазин · '+g.gold.blue+' (найм '+(g.usedHire.blue?.length||0)+'/3)'; $('territoryBtn').style.display=''; $('territoryBtn').disabled=g.phase!=='battle'||g.turn!=='blue'||!!g.winner||aiRunning;
-   if(g.phase==='battle'&&!g.winner){const bu=activeBlueUnit();$('hint').textContent=bu?('Выбран: '+TYPES[bu.kind].name+'. '+(bu.waitReason?('⏸ '+bu.waitReason+'. '):'')+(aura(bu).move?'🎖️ Генерал ускоряет на 1 клетку. ':'')+'Зелёные клетки — движение, жёлтые — выстрел.'):('Нажми на синего персонажа и выбери подсвеченный ход. Нажми «Мои цели на карте», чтобы подсветить две нужные области. После захвата любой из них можно закончить матч или продолжить.');} draw(); drawMinimap(); drawSetup(); renderAbilityPanel(); if(g.winner){ $('hint').innerHTML='<b>Победа:</b> '+(g.winner==='blue'?'ты победил':'победил '+g.winner)+'! ☠️ За партию погибло '+(g.deaths||[]).length+' фишек. Отчёт по областям — в итогах и на карте смертности.';if(!g.deathSummaryShown){g.deathSummaryShown=true;setTimeout(()=>{if(g?.winner&&g.deathSummaryShown)showEndMortality();},260);} }updateMortalityPanel();updateRecruitQueue();updateRelocationPanel();renderGoalDecision();const lock=sabLocked('blue');if(lock&&!aiRunning&&g.turn==='blue'){ $('endBtn').disabled=true;$('hireBtn').disabled=true;$('territoryBtn').disabled=true;$('diplomacyBtn').disabled=true;$('dipDockBtn').disabled=true;$('hint').textContent='🥷 Диверсант: '+lock.sabSteps+'/4. Заверши оставшиеся шаги, прежде чем выбрать другого бойца.';}if(g.relocations?.length||g.pendingHire?.queue?.length||g.pendingUltimatum){$('actBtn').disabled=true;$('hireBtn').disabled=true;$('endBtn').disabled=true;$('hint').textContent=g.relocations?.length?'🏳️ Режим вывода войск: размести отступающий отряд или нажми автоматический выбор.':g.pendingHire?.queue?.length?'🛒 Режим найма: размести купленного бойца или отмени остаток найма.':'🏳️ Режим выбора территории: отправь требование или нажми Отмена.';}if(shopRemaining()===0)$('hireBtn').disabled=true;scheduleSave();
+   if(g.phase==='battle'&&!g.winner){const bu=activeBlueUnit();$('hint').textContent=bu?('Выбран: '+TYPES[bu.kind].name+'. '+(blockedReason(bu)?('⏸ '+blockedReason(bu)+'. '):remainingCooldown(bu)>0?('⏳ Перезарядка '+remainingCooldown(bu)+' кр. '):'')+(aura(bu).move?'🎖️ Генерал ускоряет на 1 клетку. ':'')+'Зелёные клетки — движение, жёлтые — выстрел.'):('Нажми на синего персонажа и выбери подсвеченный ход. Нажми «Мои цели на карте», чтобы подсветить две нужные области. После захвата любой из них можно закончить матч или продолжить.');} draw(); drawMinimap(); drawSetup(); renderAbilityPanel(); if(g.winner){ $('hint').innerHTML='<b>Победа:</b> '+(g.winner==='blue'?'ты победил':'победил '+g.winner)+'! ☠️ За партию погибло '+(g.deaths||[]).length+' фишек. Отчёт по областям — в итогах и на карте смертности.';if(!g.deathSummaryShown){g.deathSummaryShown=true;setTimeout(()=>{if(g?.winner&&g.deathSummaryShown)showEndMortality();},260);} }updateMortalityPanel();updateRecruitQueue();updateRelocationPanel();renderGoalDecision();const lock=sabLocked('blue');if(lock&&!aiRunning&&g.turn==='blue'){ $('endBtn').disabled=true;$('hireBtn').disabled=true;$('territoryBtn').disabled=true;$('diplomacyBtn').disabled=true;$('dipDockBtn').disabled=true;$('hint').textContent='🥷 Диверсант: '+lock.sabSteps+'/4. Заверши оставшиеся шаги, прежде чем выбрать другого бойца.';}if(g.relocations?.length||g.pendingHire?.queue?.length||g.pendingUltimatum){$('actBtn').disabled=true;$('hireBtn').disabled=true;$('endBtn').disabled=true;$('hint').textContent=g.relocations?.length?'🏳️ Режим вывода войск: размести отступающий отряд или нажми автоматический выбор.':g.pendingHire?.queue?.length?'🛒 Режим найма: размести купленного бойца или отмени остаток найма.':'🏳️ Режим выбора территории: отправь требование или нажми Отмена.';}if(shopRemaining()===0)$('hireBtn').disabled=true;scheduleSave();
  }
  let setupRenderKey='',setupRenderState=null;
  function drawSetup(){if(!g||g.phase!=='setup')return;const key=setupKind+'|'+ORDER.map(k=>g.remaining.blue[k]).join(',')+'|'+ORDER.map(k=>ART_SPRITES[k]?.blue?.length||0).join(',');if(setupRenderState===g&&setupRenderKey===key)return;setupRenderState=g;setupRenderKey=key;$('setupGrid').innerHTML=ORDER.map(k=>`<button class="unitBtn ${setupKind===k?'active':''}" data-k="${k}"><img class="roster-thumb" alt="${ICONS[k]}" src="${ART_SPRITES[k]?.blue||''}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><span style="display:none;font-size:26px">${ICONS[k]}</span><b>${TYPES[k].name}</b><br><span class="tiny">старт: ${g.remaining.blue[k]} · цена ${TYPES[k].cost}</span></button>`).join(''); }
@@ -2358,7 +2406,7 @@ function updateRecruitQueue(){
      for(const [dx,dy] of [[1,0],[0,1]]){
        const z=cell(q.x+dx,q.y+dy);if(!z||z.region===q.region)continue;
        ctx.beginPath();ctx.moveTo(x+(dx?P:0),y+(dy?P:0));ctx.lineTo(x+(dx?P:P),y+(dy?P:P));
-       ctx.strokeStyle=q.owner!==z.owner?'#344354':'#637789';ctx.lineWidth=q.owner!==z.owner?2.7:1.5;ctx.stroke();
+       ctx.strokeStyle=q.owner!==z.owner?'#e1e9ed':'#637789';ctx.lineWidth=q.owner!==z.owner?1.5:1;ctx.stroke();
      }
    }
    // Two changing claims for every successor state. Player = solid gold/orange;
@@ -2487,7 +2535,9 @@ function updateRecruitQueue(){
  function allBluePlaced(){ return Object.values(g.remaining.blue).every(v=>v===0); }
  function repairInputState(legacy=false){
  if(!g)return;
+ reconcileWarTreaties();
  g.relocations=(g.relocations||[]).filter(r=>g.units.some(u=>u.id===r.id&&u.side==='blue'));
+ for(const u of g.units)if(u.side==='blue'&&u.pendingRetreat&&!g.relocations.some(r=>r.id===u.id)){u.pendingRetreat=false;}
  if(g.pendingHire&&!g.pendingHire.queue?.length)g.pendingHire=null;
  if(g.pendingUltimatum&&(!activeSides().includes(g.pendingUltimatum.to)||!Array.isArray(g.pendingUltimatum.tiles)))g.pendingUltimatum=null;
  for(const u of g.units){
@@ -2503,7 +2553,7 @@ function onCell(x,y){ if(!inb(x,y)) return;repairInputState();if(g.relocations?.
    if(g.turn!=='blue'||aiRunning){toast('Сейчас ход ботов. Дождись синего хода.');return;}
    const surface=occ(x,y),under=g.units.find(v=>v.side==='blue'&&v.buried&&v.x===x&&v.y===y);const active=activeBlueUnit();
    if(active?.buried&&mode==='move'){const tunnel=walkOptions(active).find(o=>o.x===x&&o.y===y&&o.type==='tunnel');if(tunnel&&useAction(active,tunnel)){render();return;}}
-   if(active&&mode==='special'){const aimed=abilities(active).find(o=>o.x===x&&o.y===y&&['catapultshot','resurrect'].includes(o.type));if(aimed){if(useAction(active,aimed)){mode='move';render();}return;}}
+   if(active&&mode==='special'){const aimed=abilities(active).find(o=>o.x===x&&o.y===y&&['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));if(aimed){if(useAction(active,aimed)){mode='move';if(active.moved&&active.acted)selected=null;render();}else toast('Атака недоступна: проверь договор, лимит и препятствия.');return;}}
    const unit=under&&(!surface||surface.side!=='blue'||selected===surface.id)?under:surface,lock=sabLocked('blue');if(lock){selected=lock.id;mode='move';if(unit?.side==='blue'&&unit.id!==lock.id){toast('🥷 Диверсант: осталось '+(4-lock.sabSteps)+' шага.');render();return;}}const u=activeBlueUnit();
    if(unit&&IS_SHIP(unit.kind)){
      const now=Date.now();
@@ -3275,7 +3325,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.4.3',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.4.4',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
