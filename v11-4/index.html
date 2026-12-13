@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.2)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.3)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -94,7 +94,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 @media(max-width:740px){.main-menu-screen{align-items:flex-start}.main-menu-content{grid-template-columns:1fr;gap:10px;max-width:530px;margin:clamp(14px,5vh,50px) auto}.main-menu-story{min-height:auto;padding:17px}.main-menu-story .crest{font-size:38px;display:inline}.main-menu-story h1{font-size:32px;margin:4px 0}.main-menu-story p{font-size:12px;margin:5px 0}.main-menu-config{padding:14px}.main-menu-config h2{font-size:21px;margin-bottom:10px}.main-lobby-panel{min-height:170px;padding:12px}.lobby-option{min-height:68px}.lobby-cta{padding:12px}.lobby-bottom button{padding:9px}.main-tabs button{min-height:48px}}
 
 
-/* V11.4.2: more visible shop and unobstructed treaty, saves and injury overlays */
+/* V11.4.3: more visible shop and unobstructed treaty, saves and injury overlays */
 #hireBtn{background:linear-gradient(140deg,#ffe5a0,#f8be5e);color:#32230b;border:2px solid #fff3cd;box-shadow:0 4px 14px #110d0770;font-size:15px;min-height:44px}
 #territoryBtn{border:2px solid #dfb56e;color:#ffe8b6;min-height:44px}
 .save-indicator{position:fixed;z-index:24;top:calc(6px + env(safe-area-inset-top));right:8px;font-size:11px;background:#10293bdc;color:#bcead3;padding:6px 9px;border-radius:9px;pointer-events:none}
@@ -110,13 +110,13 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.4.2</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.4.3</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.4.2</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.4.3</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.2: automatic, local, private saves. No backend and no account required.
+// V11.4.3: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -323,13 +323,14 @@ function writeArchive(payload){
 }
 function saveGameNow(){
  if(!g||!gameHasOpened||!currentMatchId)return false;
+ clearTimeout(saveTimer);saveTimer=null;
  const payload={id:currentMatchId,version:4,gameMode,difficulty,gameHasOpened:true,selected,mode,zoom,setupKind,mortalityVisible,goalsVisible,
   battleAlerts,savedAt:Date.now(),g:{...g,frontCache:null}};
  const indicator=$('saveIndicator');
  if(writeArchive(payload)){savedAt=payload.savedAt;saveBlocked=false;if(indicator)indicator.textContent='💾 Партия сохранена';return true;}
  saveBlocked=true;if(indicator)indicator.textContent='⚠️ Память заполнена — не сохранено';return false;
 }
-function scheduleSave(){if(!gameHasOpened||!g||!currentMatchId)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveGameNow,320);}
+function scheduleSave(){if(!gameHasOpened||!g||!currentMatchId||aiRunning)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(!aiRunning)saveGameNow();},850);}
 function restoreSavedGame(entry=null){
  let saved=entry||readArchive()[0];
  if(!saved&&!entry){
@@ -338,7 +339,7 @@ function restoreSavedGame(entry=null){
  if(!saved||!saved.g||!['setup','battle'].includes(saved.g.phase)||!['duel','triple','quad'].includes(saved.gameMode))return false;
  try{
   clearTimeout(saveTimer);gameHasOpened=false;gameMode=saved.gameMode;difficulty=saved.difficulty||'medium';
-  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];
+  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];repairInputState(true);
   for(const side of activeSides())for(const k of ['berserk','catapult','necromancer','mole']){if(g.remaining?.[side]&&g.remaining[side][k]===undefined)g.remaining[side][k]=g.phase==='setup'?Math.max(0,STOCK[k]-troops(side).filter(u=>u.kind===k).length):0;}
   currentMatchId=saved.id||makeMatchId();selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
   const repaired=repairGoalState();
@@ -349,7 +350,7 @@ function restoreSavedGame(entry=null){
   const logEl=$('log');if(logEl)logEl.innerHTML=(g.log||[]).map(x=>'• '+x).join('<br>');
   gameHasOpened=true;selectedLobbyMode=gameMode;selectedLobbyDifficulty=difficulty;
   const lock=sabLocked('blue');if(lock){selected=lock.id;mode='move';}
-  render();applyZoom(zoom);center(Math.round(W/2),Math.round(H*.67));saveGameNow();return true;
+  render();updateClaimOverlay();applyZoom(zoom);center(Math.round(W/2),Math.round(H*.67));saveGameNow();return true;
  }catch(error){console.warn('Game restore',error);return false;}
 }
 function newArchivedMatch(){
@@ -1315,7 +1316,23 @@ function resurrectUnit(u,o){
 function expireRaised(){
  for(const v of [...g.units])if(v.raisedBy!=null&&(g.round>=v.raisedUntil||!g.units.some(u=>u.id===v.raisedBy)))removeUnit(v);
 }
-function walkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimit(u)))||u.skip||u.stun||u.channel) return []; if(g.phase!=='battle' || u.side!==g.turn || !actorAvailable(u)) return []; const out=[]; const bon=aura(u).move; if(u.kind==='catapult'&&(u.recovery>0||u.cd>0))return [];if(u.buried)return moleWalk(u);if(u.boarded){aboardOptions(u,out);return out;} if(u.kind==='saboteur')return sabOptions(u); if(u.kind==='berserk')return berserkOptions(u,bon); if(IS_SHIP(u.kind)){shipMoveOptions(u,out);return out;} if(u.kind==='waterman'){marineMoveOptions(u,out);boardOptions(u,out);return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));} boardOptions(u,out);
+function remainingCooldown(u){
+ return Math.max(0,Number(u.cd)||0,Number(u.recovery)||0,Number(u.recoveryThisTurn)||0);
+}
+function blockedReason(u){
+ if(!u)return '';
+ if(u.pendingRetreat)return 'Ожидает перебазирования по договору';
+ if(g.round<(u.readyRound||0))return 'Новобранец: готов в круге '+u.readyRound;
+ if(u.stunnedThisTurn||u.stun>0)return 'Оглушён';
+ if(u.restThisTurn||u.skip>0)return 'Отдых после диверсии: '+Math.max(u.restThisTurn||0,u.skip||0)+' кр.';
+ if(u.channel>0)return 'Готовит призыв: '+u.channel+' кр.';
+ if(u.recoveryThisTurn>0||u.recovery>0)return 'Перезарядка: '+remainingCooldown(u)+' кр.';
+ if(!actorAvailable(u))return sabLocked(u.side)?'Сначала закончи четыре шага диверсанта':'Лимит активируемых бойцов исчерпан';
+ return '';
+}
+function legalOptions(u,options){return options.filter(o=>allowsAction(u,o)&&!dmzForbidden(u.side,o,u));}
+function walkOptions(u){if(!u||blockedReason(u))return [];return legalOptions(u,rawWalkOptions(u));}
+function rawWalkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimit(u)))||u.skip||u.stun||u.channel) return []; if(g.phase!=='battle' || u.side!==g.turn || !actorAvailable(u)) return []; const out=[]; const bon=aura(u).move; if(u.kind==='catapult'&&(u.recovery>0||u.cd>0))return [];if(u.buried)return moleWalk(u);if(u.boarded){aboardOptions(u,out);return out;} if(u.kind==='saboteur')return sabOptions(u); if(u.kind==='berserk')return berserkOptions(u,bon); if(IS_SHIP(u.kind)){shipMoveOptions(u,out);return out;} if(u.kind==='waterman'){marineMoveOptions(u,out);boardOptions(u,out);return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));} boardOptions(u,out);
   if(u.kind==='knight'||u.kind==='darkknight'){ const d=(u.kind==='knight'&&troops(u.side).some(v=>v.kind==='knight'&&v.id!==u.id&&range(v,u)<=3)?2:1)+bon; for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=1;step<=d;step++) maybe(out,u,u.x+dx*step,u.y+dy*step); }
   if(['archer','necromancer','mole'].includes(u.kind)){ for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=1;step<=1+bon;step++)maybe(out,u,u.x+dx*step,u.y+dy*step); }
   if(u.kind==='standard'){ for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=2;step<=2+bon;step++) maybe(out,u,u.x+dx*step,u.y+dy*step); }
@@ -1332,7 +1349,8 @@ function walkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimit(u
   return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));
   }
   function dedupe(arr){ const m=new Map(); for(const a of arr) m.set(a.x+','+a.y+','+a.type,a); return [...m.values()]; }
- function abilities(u){ if(u.skip||u.stun||u.channel||g.phase!=='battle'||u.side!==g.turn||!actorAvailable(u))return [];if(u.buried)return [{x:u.x,y:u.y,type:'emerge'}];if(u.acted)return [];const out=[]; const shot=aura(u).shot;
+ function abilities(u){if(!u||blockedReason(u))return [];return legalOptions(u,rawAbilities(u));}
+ function rawAbilities(u){ if(u.skip||u.stun||u.channel||g.phase!=='battle'||u.side!==g.turn||!actorAvailable(u))return [];if(u.buried)return [{x:u.x,y:u.y,type:'emerge'}];if(u.acted)return [];const out=[]; const shot=aura(u).shot;
  if(!u.boarded&&u.kind==='catapult'&&u.cd===0&&u.recovery===0)out.push(...catapultTargets(u));
  if(!u.boarded&&u.kind==='necromancer'&&u.cd===0)out.push(...resurrectionOptions(u));
  if(!u.boarded&&u.kind==='mole'&&u.cd===0&&!g.units.some(v=>v.buried&&v.x===u.x&&v.y===u.y))out.push({x:u.x,y:u.y,type:'burrow'});
@@ -1426,7 +1444,7 @@ function useActionImpl(u,o){
    if(o.type==='shot'){ const v=occ(o.x,o.y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ranged:true}); u.cd=2;u.recovery=1; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'shot',side:u.side}; return true; }
   if(o.type==='musket'){ const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y); let hits=0; for(let s=1;s<=4+aura(u).shot && hits<2;s++){ const x=u.x+dx*s,y=u.y+dy*s; if(!inb(x,y)||!clearShot(u.x,u.y,x,y))break; const v=occ(x,y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)){ damage(v,{ranged:true}); hits++; } }
     u.cd=1; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'musket',side:u.side}; return true; }
-  if(o.type==='bomb'){ for(const [x,y] of blastCells(o.x,o.y)){ if(!clearShot(u.x,u.y,x,y))continue; const v=occ(x,y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ranged:true,artillery:true}); } u.cd=2; u.recovery=2;u.waitReason='Артиллерия: восстановление после выстрела'; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'bomb',side:u.side}; return true; }
+  if(o.type==='bomb'){ for(const [x,y] of blastCells(o.x,o.y)){ if(!clearShot(u.x,u.y,x,y))continue; const v=occ(x,y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ranged:true,artillery:true}); } u.cd=2; u.recovery=2;u.waitReason='Артиллерия: перезарядка 2 кр.'; u.acted=true; u.moved=true; aiTrace={from,to:{x:o.x,y:o.y},type:'bomb',side:u.side}; return true; }
   if(o.type==='airstrike'){ const v=occ(o.x,o.y); if(v&&v.side!==u.side&&!isAlly(u.side,v.side)) damage(v,{ignoreShield:true}); u.airAttack=true; if(!occ(o.x,o.y)){u.x=o.x;u.y=o.y;} u.moved=true; u.acted=true; aiTrace={from,to:{x:o.x,y:o.y},type:'airstrike',side:u.side}; if(u.x!==from.x||u.y!==from.y)claimLand(u); refreshPaint(); return true; }
   if(['move','teleport','fly','sabstep','melee','cleave','pierce'].includes(o.type)){
     const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y); const v=occ(o.x,o.y);
@@ -1609,9 +1627,9 @@ function summonCount(u){
   if(side==='blue')resolveCatapults();
   for(const u of [...troops(side)]){
     if(!g.units.includes(u))continue;
-    u.moved=false;u.acted=false;u.berserkChain=false;u.shipSteps=0;u.stunnedThisTurn=false;u.waitReason='';
+    u.moved=false;u.acted=false;u.berserkChain=false;u.shipSteps=0;u.stunnedThisTurn=false;u.waitReason='';u.recoveryThisTurn=0;u.restThisTurn=0;u.sabSteps=0;
     // Landing on the fourth round; the launch round counts as the first flight round.
-    if(u.cd>0)u.cd--;
+    u.cd=Math.max(0,(Number(u.cd)||0)-1);
     tickShield(u);
     if(u.kind==='mole'&&u.buried&&g.round>=u.buriedUntil){moleSurface(u);if(!g.units.includes(u))continue;}
     if(u.kind==='airplane'&&u.flight>0){
@@ -1619,8 +1637,8 @@ function summonCount(u){
       else u.flight=Math.max(1,u.landingRound-g.round);
     }
     if(g.round < (u.readyRound||0)){u.moved=true;u.acted=true;u.waitReason='Новобранец будет готов в круге '+u.readyRound;}
-    if(u.recovery>0){u.recovery--;u.moved=true;u.acted=true;u.waitReason='После выстрела орудие пропускает этот круг'+(u.recovery?' и ещё '+u.recovery:'');}
-    if(u.skip>0){u.skip--;u.moved=true;u.acted=true;u.waitReason='После диверсии отдых: '+u.skip+' следующих кругов';}
+    if(u.recovery>0){u.recoveryThisTurn=u.recovery;u.recovery--;u.moved=true;u.acted=true;u.waitReason='Перезарядка: '+u.recoveryThisTurn+' кр. до конца отдыха';}
+    if(u.skip>0){u.restThisTurn=u.skip;u.skip--;u.moved=true;u.acted=true;u.waitReason='После диверсии отдых: '+u.restThisTurn+' кр.';}
     if(u.stun>0){u.stun--;u.stunnedThisTurn=true;u.moved=true;u.acted=true;u.waitReason='Оглушён на текущий круг';}
     if(u.channel>0){
       u.channel--;
@@ -1789,7 +1807,7 @@ function renderGoalDecision(){
  };
  $('goalFinish').onclick=()=>decide(true);$('goalContinue').onclick=()=>decide(false);
 }
-function endPlayerTurn(){if(sabLocked('blue')){toast('🥷 Заверши все четыре шага диверсанта.');return;} if(g.relocations?.length){toast('🏳️ Сначала размести бойцов после мирного договора.');return;} if(g.pendingHire?.queue?.length){toast('🛒 Сначала расставь купленных бойцов или отмени оставшийся найм.');return;} if(aiRunning||g.phase!=='battle'||g.turn!=='blue'||g.winner||pendingGoalDecision()!==null) return;for(const u of troops('blue'))if(u.berserkChain)closeBerserkChain(u);saveGameNow(); aiTrace=null; aiRunning=true; $('endBtn').disabled=true; checkWin(); if(g.winner||pendingGoalDecision()!==null){ aiRunning=false; render(); return; } runBots(); }
+function endPlayerTurn(){repairInputState();if(g.pendingUltimatum){toast('Заверши или отмени выбор территории перед концом хода.');updateClaimOverlay();return;}if(sabLocked('blue')){toast('🥷 Заверши все четыре шага диверсанта.');return;} if(g.relocations?.length){toast('🏳️ Сначала размести бойцов после мирного договора.');return;} if(g.pendingHire?.queue?.length){toast('🛒 Сначала расставь купленных бойцов или отмени оставшийся найм.');return;} if(aiRunning||g.phase!=='battle'||g.turn!=='blue'||g.winner||pendingGoalDecision()!==null) return;for(const u of troops('blue'))if(u.berserkChain)closeBerserkChain(u);saveGameNow(); aiTrace=null; aiRunning=true; $('endBtn').disabled=true; checkWin(); if(g.winner||pendingGoalDecision()!==null){ aiRunning=false; render(); return; } runBots(); }
  // V11 strategic profiles: same legal action limit; difference is quality of search.
 const BOT_PROFILES={
  easy:{look:0,noise:6,coord:0,advance:2.8,risk:.35},casual:{look:1,noise:3,coord:.4,advance:3.5,risk:.6},
@@ -1959,10 +1977,11 @@ async function botAct(side,resuming=false){
  for(let i=0;i<maxActions&&!g.winner;i++){
    
    const ctx=botContext(side);
-   const candidates=[];
+   const candidates=[];let sliceStart=Date.now();
    for(const u of ctx.friends){
+     if(Date.now()-sliceStart>18){await delay(0);sliceStart=Date.now();}
      if(!g.units.includes(u)||u.side!==side||u.skip||u.stun||u.channel||u.readyRound>g.round||!actorAvailable(u))continue;
-     const opts=[...abilities(u),...walkOptions(u)].filter(o=>allowsAction(u,o)&&!dmzForbidden(side,o,u));
+     const opts=[...abilities(u),...walkOptions(u)];
      let best=null,score=-Infinity;
      for(const o of opts){
        if(o.type==='rotate'||rejected.has(u.id+':'+o.type+':'+o.x+':'+o.y))continue;
@@ -1971,7 +1990,7 @@ async function botAct(side,resuming=false){
      }
      if(best)candidates.push({u,o:best,score});
    }
-   if(!candidates.length){const lock=sabLocked(side);if(lock&&!sabOptions(lock).length){finishSabSequence(lock);continue;}break;}
+   if(!candidates.length){const lock=sabLocked(side);if(lock){finishSabSequence(lock);continue;}break;}
    candidates.sort((a,b)=>b.score-a.score);
    const selected=profile.look===0&&candidates.length>2?candidates[Math.floor(random()*Math.min(4,candidates.length))]:
      profile.look===1&&candidates.length>1&&random()<.28?candidates[1]:candidates[0];
@@ -1979,7 +1998,7 @@ async function botAct(side,resuming=false){
    // Do not repeatedly choose a blocked action; bound total bot work per round.
    if(!await doBotAction(selected.u,selected.o))rejected.add(selected.u.id+':'+selected.o.type+':'+selected.o.x+':'+selected.o.y);
  }
- for(const u of troops(side))if(u.berserkChain)closeBerserkChain(u);
+ for(const u of troops(side)){if(u.berserkChain)closeBerserkChain(u);if(u.kind==='saboteur'&&u.sabSteps>0)finishSabSequence(u);}
  // Tactical recruitment: resource rules unchanged; higher levels pick formations.
  const sideCities=g.cities.filter(c=>c.owner===side);
  if(sideCities.length){
@@ -2005,7 +2024,7 @@ async function botAct(side,resuming=false){
  }
  aiTrace=null;render();await delay(200);banner.className='aiBanner';
 }
-async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const done=useAction(u,opt); if(!done)return false; aiTrace={from,to:{x:u.x,y:u.y},type:opt.type,side:u.side,target:{x:opt.x,y:opt.y}}; $('aiBanner').textContent=EM[u.side]+' '+TYPES[u.kind].name+' → '+label(opt); render(); center(opt.x,opt.y); await delay(420); aiTrace=null; render(); return true; }
+async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const done=useAction(u,opt); if(!done)return false; aiTrace={from,to:{x:u.x,y:u.y},type:opt.type,side:u.side,target:{x:opt.x,y:opt.y}}; $('aiBanner').textContent=EM[u.side]+' '+TYPES[u.kind].name+' → '+label(opt); render(); center(opt.x,opt.y); await delay(240); aiTrace=null; draw(); return true; }
  function label(o){ return ({move:'движение',melee:'атака',sail:'плавание',marine:'плавание',shipshot:'корабельный залп',board:'абордаж',deckraid:'вылазка водяного',disembark:'сойти с корабля',rotate:'разворот',deckfight:'бой на палубе',teleport:'телепорт',fly:'полёт',airstrike:'авианалёт',shot:'выстрел',musket:'залп',bomb:'обстрел',stomp:'топот',summon:'призыв',takeoff:'взлёт',cleave:'удар',pierce:'копьё',sabstep:'шаг',berserkjump:'прыжок с серпами',catapultshot:'залп катапульты',resurrect:'воскрешение',burrow:'под землю',tunnel:'подземный ход',emerge:'выход на поверхность'})[o.type]||o.type; }
  async function runBots(){ $('endBtn').disabled=true; try{ await botAct('red'); if(gameMode!=='duel'&&!g.winner) await botAct('green');if(gameMode==='quad'&&!g.winner)await botAct('yellow'); } catch(e){ console.error(e); toast('Ход ботов завершён с аварийной защитой'); } finally{settleRound();center(Math.round(W/2),Math.round(H*.72));} }
  function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
@@ -2110,7 +2129,7 @@ function updateRecruitQueue(){
   if(g.phase!=='battle'||g.turn!=='blue'||g.winner||!u){el.classList.remove('show');el.innerHTML='';return;}
   el.classList.add('show');const t=TYPES[u.kind],b=aura(u),ab=abilities(u),moves=walkOptions(u);
   const actionDesc={shield:'Щит защищает бойца и соседей от двух отдельных дальних атак. После второй атаки два полных круга без защиты, затем 2/2. Щитоносец может двигаться. Авиация и ближний бой обходят щит.',catapult:'Катапульта: отметь центр X-зоны до 6 клеток. Красная зона взрывается в начале следующего круга, перед ходом синих. До 5 целей, крайние точки до 7. Три круга неподвижна.',necromancer:'Некромант: выбери свободную клетку с погибшим не более 3 кругов назад. Возвращает одного бойца на 5 кругов, бесплатно по лимиту активаций. Перезарядка 4 круга; ходить можно.',mole:u.buried?'Крот под землёй: 1–4 клетки по прямой, через горы и лес, но не воду. До выхода '+Math.max(0,u.buriedUntil-g.round)+' кр. Выход уничтожает бойца сверху, даже своего.':'Крот: диагональный ход. Можно зарыться на 3 круга, затем выйти и двигаться. Перезарядка входа 3 круга.',berserk:'Берсерк: движение по прямой на 1 клетку (с генералом 2). Перепрыгивает через врага на свободную клетку и уничтожает его; первый прыжок только по прямой, следующие — в любом из восьми направлений. Можно продолжать цепочку, пока есть прыжки. Выбор другого бойца или конец хода завершает цепочку.',spearman:'Копьеносец: шаг по прямой или прыжок на 4 клетки и 1 в сторону. Под аурой генерала длинный прыжок — на 5 клеток и 1 в сторону.',saboteur:'Три диагональных шага, четвёртый — в любом направлении. Все четыре шага подряд. После убийства отдыхает два круга.',waterman:'По суше ходит на 1 клетку, из воды прыгает на 2 клетки также на берег по горизонтали и вертикали; на воде защищён от дальнего боя. Может брать корабль на абордаж.',ship1:'Малый корабль: 4 шага за круг в любую сторону, стрельба по прямой до 4 клеток: на второй три траектории, на четвёртой до пяти, перезарядка 4 круга.',ship2:'Двухместный корабль: 3 диагональных шага за круг, 2 клетки корпуса, 2 пассажира, диагональный выстрел до 3 клеток, перезарядка 3 круга.',ship3:'Большой корабль: 3 клетки корпуса, 3 пассажира, ход до 3 клеток от средней клетки по прямой; стреляет только с борта, перезарядка 4 круга.',archer:'Прицеливание в квадрате 7 × 7 (до 3 клеток в любую сторону). Горы перекрывают стрелы.',artillery:'Выбери центр залпа на расстоянии до 3 клеток. Удар плюсом из 5 клеток.',musketeer:'Залп по линии до 4 клеток, поражает до 2 врагов.',darkknight:'Оглушает врагов в радиусе двух клеток. Можно сперва пойти, потом топнуть.',standard:'Начинает подготовку к призыву рыцарей.',airplane:u.flight>0?'Самолёт в воздухе: лети на зелёную клетку (до 10 клеток за действие), оставшееся время полёта указано над ним.':'После взлёта управляй самолётом сразу. Он летает 3 круга, на 4-м садится и перезаряжается 3 круга.'};
-  let state=u.kind==='shield'?(u.shield>0?'🛡️ Щит '+u.shield+'/2':'🛡️ Восстановление: '+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)+' полных кр. до готовности') :u.kind==='berserk'&&u.berserkChain?'⚔️ Цепочка прыжков продолжается':u.kind==='saboteur'&&u.sabSteps>0?'🥷 Шаг '+u.sabSteps+'/4 — осталось '+(4-u.sabSteps):u.waitReason?'⏸ '+u.waitReason:u.cd>0?'⏳ Перезарядка выстрела: '+u.cd+' круга':!actorAvailable(u)?'🎯 Лимит активных бойцов исчерпан':u.stun>0?'⚡ Оглушение: '+u.stun:u.skip>0?'⏸ Пропуск хода: '+u.skip:(ab.length?'Способность готова':'Способность недоступна');
+  let state=u.kind==='shield'?(u.shield>0?'🛡️ Щит '+u.shield+'/2':'🛡️ Восстановление: '+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)+' полных кр. до готовности') :u.kind==='berserk'&&u.berserkChain?'⚔️ Цепочка прыжков продолжается':u.kind==='saboteur'&&u.sabSteps>0?'🥷 Шаг '+u.sabSteps+'/4 — осталось '+(4-u.sabSteps):blockedReason(u)?'⏸ '+blockedReason(u):remainingCooldown(u)>0?'⏳ Перезарядка: '+remainingCooldown(u)+' кр.':!actorAvailable(u)?'🎯 Лимит активных бойцов исчерпан':u.stun>0?'⚡ Оглушение: '+u.stun:u.skip>0?'⏸ Пропуск хода: '+u.skip:(ab.length?'Способность готова':'Способность недоступна');
   let power=selfPower(u),shotOpts=ab.filter(o=>['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));
   el.innerHTML='<div class="ab-title">'+ICONS[u.kind]+' '+t.name+'</div>'+(b.move?'<div style="color:#8fdbff;font-weight:700;padding:5px 0">🎖️ Генерал рядом: +1 клетка движения'+(b.shot?' и +1 дальности выстрела':'')+'</div>':'')+'<div class="ab-info">'+(actionDesc[u.kind]||'Выбери подсвеченную зелёную клетку для перемещения.')+'</div>'+
     '<div class="ab-cd">'+state+' · Движение: '+moves.length+' клеток · Прицел: '+shotOpts.length+' клеток'+(b.move||b.shot?' · 🎖️ Бонус генерала: +'+b.move+' к ходу, +'+b.shot+' к дальности':'')+(u.kind==='airplane'&&u.flight>0?' · ✈️ в воздухе: '+u.flight+' ход.':'')+'</div>'+
@@ -2319,9 +2338,10 @@ function updateRecruitQueue(){
    updateDiplomacyBadge(); $('diplomacyBtn').style.display=''; $('diplomacyBtn').disabled=g.phase!=='battle'||aiRunning||!!g.winner; $('dipDockBtn').style.display=g.phase==='battle'?'':'none'; $('dipDockBtn').disabled=aiRunning||!!g.winner; $('mortalityBtn').textContent=mortalityVisible?'☠️ Скрыть карту потерь':'☠️ Карта смертности';$('mortalityBtn').classList.toggle('active',mortalityVisible); $('startBtn').disabled = !Object.values(g.remaining.blue).every(v=>v===0) || g.phase!=='setup';
    $('autoBtn').disabled = g.phase!=='setup';
    $('cancelHireBtn').style.display=g.pendingHire?'inline-block':'none';$('endBtn').disabled = aiRunning||g.phase!=='battle'||g.turn!=='blue'||!!g.winner; $('actBtn').disabled = g.phase!=='battle'||g.turn!=='blue'||!activeBlueUnit(); $('actBtn').textContent=mode==='special'?'🟩 Назад к ходьбе':'🎯 Способность / выстрел'; $('actBtn').classList.toggle('active',mode==='special'); $('hireBtn').disabled = g.phase!=='battle'||g.turn!=='blue'||!!g.winner||!!g.pendingHire; $('hireBtn').textContent='🪙 Магазин · '+g.gold.blue+' (найм '+(g.usedHire.blue?.length||0)+'/3)'; $('territoryBtn').style.display=''; $('territoryBtn').disabled=g.phase!=='battle'||g.turn!=='blue'||!!g.winner||aiRunning;
-   if(g.phase==='battle'&&!g.winner){const bu=activeBlueUnit();$('hint').textContent=bu?('Выбран: '+TYPES[bu.kind].name+'. '+(bu.waitReason?('⏸ '+bu.waitReason+'. '):'')+(aura(bu).move?'🎖️ Генерал ускоряет на 1 клетку. ':'')+'Зелёные клетки — движение, жёлтые — выстрел.'):('Нажми на синего персонажа и выбери подсвеченный ход. Нажми «Мои цели на карте», чтобы подсветить две нужные области. После захвата любой из них можно закончить матч или продолжить.');} draw(); drawMinimap(); drawSetup(); renderAbilityPanel(); if(g.winner){ $('hint').innerHTML='<b>Победа:</b> '+(g.winner==='blue'?'ты победил':'победил '+g.winner)+'! ☠️ За партию погибло '+(g.deaths||[]).length+' фишек. Отчёт по областям — в итогах и на карте смертности.';if(!g.deathSummaryShown){g.deathSummaryShown=true;setTimeout(()=>{if(g?.winner&&g.deathSummaryShown)showEndMortality();},260);} }updateMortalityPanel();updateRecruitQueue();updateRelocationPanel();renderGoalDecision();const lock=sabLocked('blue');if(lock&&!aiRunning&&g.turn==='blue'){ $('endBtn').disabled=true;$('hireBtn').disabled=true;$('territoryBtn').disabled=true;$('diplomacyBtn').disabled=true;$('dipDockBtn').disabled=true;$('hint').textContent='🥷 Диверсант: '+lock.sabSteps+'/4. Заверши оставшиеся шаги, прежде чем выбрать другого бойца.';}if(shopRemaining()===0)$('hireBtn').disabled=true;scheduleSave();
+   if(g.phase==='battle'&&!g.winner){const bu=activeBlueUnit();$('hint').textContent=bu?('Выбран: '+TYPES[bu.kind].name+'. '+(bu.waitReason?('⏸ '+bu.waitReason+'. '):'')+(aura(bu).move?'🎖️ Генерал ускоряет на 1 клетку. ':'')+'Зелёные клетки — движение, жёлтые — выстрел.'):('Нажми на синего персонажа и выбери подсвеченный ход. Нажми «Мои цели на карте», чтобы подсветить две нужные области. После захвата любой из них можно закончить матч или продолжить.');} draw(); drawMinimap(); drawSetup(); renderAbilityPanel(); if(g.winner){ $('hint').innerHTML='<b>Победа:</b> '+(g.winner==='blue'?'ты победил':'победил '+g.winner)+'! ☠️ За партию погибло '+(g.deaths||[]).length+' фишек. Отчёт по областям — в итогах и на карте смертности.';if(!g.deathSummaryShown){g.deathSummaryShown=true;setTimeout(()=>{if(g?.winner&&g.deathSummaryShown)showEndMortality();},260);} }updateMortalityPanel();updateRecruitQueue();updateRelocationPanel();renderGoalDecision();const lock=sabLocked('blue');if(lock&&!aiRunning&&g.turn==='blue'){ $('endBtn').disabled=true;$('hireBtn').disabled=true;$('territoryBtn').disabled=true;$('diplomacyBtn').disabled=true;$('dipDockBtn').disabled=true;$('hint').textContent='🥷 Диверсант: '+lock.sabSteps+'/4. Заверши оставшиеся шаги, прежде чем выбрать другого бойца.';}if(g.relocations?.length||g.pendingHire?.queue?.length||g.pendingUltimatum){$('actBtn').disabled=true;$('hireBtn').disabled=true;$('endBtn').disabled=true;$('hint').textContent=g.relocations?.length?'🏳️ Режим вывода войск: размести отступающий отряд или нажми автоматический выбор.':g.pendingHire?.queue?.length?'🛒 Режим найма: размести купленного бойца или отмени остаток найма.':'🏳️ Режим выбора территории: отправь требование или нажми Отмена.';}if(shopRemaining()===0)$('hireBtn').disabled=true;scheduleSave();
  }
- function drawSetup(){ $('setupGrid').innerHTML=ORDER.map(k=>`<button class="unitBtn ${setupKind===k?'active':''}" data-k="${k}"><img class="roster-thumb" alt="${ICONS[k]}" src="${ART_SPRITES[k]?.blue||''}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><span style="display:none;font-size:26px">${ICONS[k]}</span><b>${TYPES[k].name}</b><br><span class="tiny">старт: ${g.remaining.blue[k]} · цена ${TYPES[k].cost}</span></button>`).join(''); }
+ let setupRenderKey='',setupRenderState=null;
+ function drawSetup(){if(!g||g.phase!=='setup')return;const key=setupKind+'|'+ORDER.map(k=>g.remaining.blue[k]).join(',')+'|'+ORDER.map(k=>ART_SPRITES[k]?.blue?.length||0).join(',');if(setupRenderState===g&&setupRenderKey===key)return;setupRenderState=g;setupRenderKey=key;$('setupGrid').innerHTML=ORDER.map(k=>`<button class="unitBtn ${setupKind===k?'active':''}" data-k="${k}"><img class="roster-thumb" alt="${ICONS[k]}" src="${ART_SPRITES[k]?.blue||''}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'"><span style="display:none;font-size:26px">${ICONS[k]}</span><b>${TYPES[k].name}</b><br><span class="tiny">старт: ${g.remaining.blue[k]} · цена ${TYPES[k].cost}</span></button>`).join(''); }
  function draw(){ ctx.clearRect(0,0,canvas.width,canvas.height); for(const q of g.cells){ const x=q.x*P,y=q.y*P; const side=q.paint||q.owner; ctx.fillStyle=(q.x+q.y)%2?LIGHT[side]:DARK[side]; ctx.fillRect(x,y,P,P); if(g.pendingUltimatum&&g.pendingUltimatum.tiles.some(t=>t.x===q.x&&t.y===q.y)){ctx.fillStyle='rgba(255,208,55,.70)';ctx.fillRect(x+2,y+2,P-4,P-4);ctx.strokeStyle='#fff9cc';ctx.lineWidth=4;ctx.strokeRect(x+2,y+2,P-4,P-4);} if(dmzActiveTiles().some(z=>z.cells.some(p=>p.x===q.x&&p.y===q.y))){ctx.fillStyle='rgba(222,244,248,.28)';ctx.fillRect(x+2,y+2,P-4,P-4);ctx.strokeStyle='#d8fbff';ctx.lineWidth=2;ctx.strokeRect(x+4,y+4,P-8,P-8);}
     if(q.paint&&q.paint!==q.owner){ ctx.strokeStyle=COLORS[q.paint]; ctx.lineWidth=3; ctx.strokeRect(x+3,y+3,P-6,P-6); }
     if(q.terrain==='water'){ ctx.fillStyle='#247fbd'; ctx.fillRect(x+2,y+2,P-4,P-4); ctx.fillStyle='#effcff'; ctx.font='22px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('≈',x+P/2,y+P/2); }
@@ -2361,7 +2381,7 @@ function updateRecruitQueue(){
      }
    }
    // Permanent support auras: generals radius 2, shields radius 1.
-   for(const u of g.units){if(u.kind!=='general'&&u.kind!=='shield')continue;
+   for(const u of g.units){if(u.kind!=='general'&&(u.kind!=='shield'||u.shield<=0))continue;
      const r=u.kind==='general'?2:1,x=(u.x-r)*P,y=(u.y-r)*P,size=(2*r+1)*P;
      ctx.save();ctx.strokeStyle=u.kind==='general'?'#42a0ff':'#e7c46f';ctx.lineWidth=2.7;
      ctx.setLineDash(u.kind==='general'?[9,5]:[4,4]);ctx.strokeRect(x+2,y+2,size-4,size-4);ctx.restore();
@@ -2397,7 +2417,7 @@ function updateRecruitQueue(){
      // show shoot grids for shooters
      if(mode==='special') for(const o of abilities(u)){ if(['shot','musket','bomb','shipshot'].includes(o.type)){ const x=o.x*P,y=o.y*P; ctx.strokeStyle='rgba(255,219,100,.85)'; ctx.lineWidth=2; ctx.strokeRect(x+10,y+10,P-20,P-20);} }
    }}
-   for(const u of [...g.units].sort((a,b)=>Number(!!a.buried)-Number(!!b.buried))){ if(u.boarded||u.buried&&u.side!=='blue'&&occ(u.x,u.y))continue; const x=u.x*P+P/2,y=u.y*P+P/2; if(IS_SHIP(u.kind)){const tiles=shipCells(u),cx=(tiles.reduce((a,t)=>a+t.x,0)/tiles.length+.5)*P,cy=(tiles.reduce((a,t)=>a+t.y,0)/tiles.length+.5)*P;const spr=ART_IMAGES[u.kind]?.[u.side];ctx.save();ctx.translate(cx,cy);if(u.orientation==='v')ctx.rotate(Math.PI/2);ctx.fillStyle=COLORS[u.side];ctx.globalAlpha=.25;ctx.fillRect(-tiles.length*P/2,-P*.44,tiles.length*P,P*.88);ctx.globalAlpha=1;if(spr?.naturalWidth){const w=Math.max(P*.9,tiles.length*P*.95),h=P*.85;ctx.drawImage(spr,-w/2,-h/2,w,h);}else{ctx.font='24px serif';ctx.fillText(ICONS[u.kind],0,0);}ctx.strokeStyle=u.id===selected?'#fff58b':'#efeddc';ctx.lineWidth=u.id===selected?4:2;ctx.strokeRect(-tiles.length*P/2,-P*.48,tiles.length*P,P*.96);ctx.restore();ctx.font='bold 11px sans-serif';ctx.fillStyle='#101f32';ctx.fillRect(cx-17,cy+P*.28,34,13);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('♥'+u.hp+' ⚓'+(u.crew?.length||0),cx,cy+P*.55);continue;}const stackedBuried=!!(u.buried&&occ(u.x,u.y));const radius=P*.445;
+   for(const u of [...g.units].sort((a,b)=>Number(!!a.buried)-Number(!!b.buried))){ if(u.boarded||u.buried&&u.side!=='blue'&&occ(u.x,u.y))continue; const x=u.x*P+P/2,y=u.y*P+P/2; if(IS_SHIP(u.kind)){const tiles=shipCells(u),cx=(tiles.reduce((a,t)=>a+t.x,0)/tiles.length+.5)*P,cy=(tiles.reduce((a,t)=>a+t.y,0)/tiles.length+.5)*P;const spr=ART_IMAGES[u.kind]?.[u.side];ctx.save();ctx.translate(cx,cy);if(u.orientation==='v')ctx.rotate(Math.PI/2);ctx.fillStyle=COLORS[u.side];ctx.globalAlpha=.25;ctx.fillRect(-tiles.length*P/2,-P*.44,tiles.length*P,P*.88);ctx.globalAlpha=1;if(spr?.naturalWidth){const w=Math.max(P*.9,tiles.length*P*.95),h=P*.85;ctx.drawImage(spr,-w/2,-h/2,w,h);}else{ctx.font='24px serif';ctx.fillText(ICONS[u.kind],0,0);}ctx.strokeStyle=u.id===selected?'#fff58b':'#efeddc';ctx.lineWidth=u.id===selected?4:2;ctx.strokeRect(-tiles.length*P/2,-P*.48,tiles.length*P,P*.96);ctx.restore();ctx.font='bold 11px sans-serif';ctx.fillStyle='#101f32';ctx.fillRect(cx-17,cy+P*.28,34,13);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('♥'+u.hp+' ⚓'+(u.crew?.length||0)+(remainingCooldown(u)>0?' CD'+remainingCooldown(u):''),cx,cy+P*.55);if(remainingCooldown(u)>0){ctx.fillStyle='#ffde91';ctx.fillText('CD'+remainingCooldown(u),cx,cy-P*.22);}continue;}const stackedBuried=!!(u.buried&&occ(u.x,u.y));const radius=P*.445;
      ctx.save();ctx.beginPath();ctx.rect(u.x*P,u.y*P,P,P);ctx.clip();
      if(!stackedBuried){ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=COLORS[u.side];ctx.fill();
      ctx.lineWidth=u.id===selected?2.8:1.6;ctx.strokeStyle=u.id===selected?'#fff58b':'#f5eee2';ctx.stroke();}
@@ -2408,7 +2428,7 @@ function updateRecruitQueue(){
        ctx.fillStyle='rgba(72,80,88,.25)';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
      }
      if(u.hp>1){ctx.fillStyle='#14202b';ctx.fillRect(u.x*P+P*.69,u.y*P+1,P*.29,P*.32);ctx.fillStyle='#fff';ctx.font='bold '+Math.max(9,Math.floor(P*.29))+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(u.hp),u.x*P+P*.835,u.y*P+P*.17);}
-     const status=u.kind==='shield'?(u.shield>0?'🛡'+u.shield+'/2':'Щ'+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)):u.raisedBy!=null?'☠'+Math.max(0,u.raisedUntil-g.round):u.buried?'↓'+Math.max(0,u.buriedUntil-g.round):u.stun>0||u.stunnedThisTurn?'СТАН':u.skip>0?'ОТД':u.kind==='airplane'&&u.flight>0?'✈'+u.flight:u.cd>0?'CD'+u.cd:'';
+     const status=remainingCooldown(u)>0?'CD'+remainingCooldown(u):u.restThisTurn>0?'ОТД'+u.restThisTurn:u.channel>0?'ПР'+u.channel:u.kind==='shield'?(u.shield>0?'🛡'+u.shield+'/2':'Щ'+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)):u.raisedBy!=null?'☠'+Math.max(0,u.raisedUntil-g.round):u.buried?'↓'+Math.max(0,u.buriedUntil-g.round):u.stun>0||u.stunnedThisTurn?'СТАН':u.skip>0?'ОТД':u.kind==='airplane'&&u.flight>0?'✈'+u.flight:u.cd>0?'CD'+u.cd:'';
      if(status&&!stackedBuried){ctx.fillStyle='#14202b';ctx.fillRect(u.x*P+1,u.y*P+P*.72,P-2,P*.27);ctx.fillStyle='#fff';ctx.font='bold '+Math.max(8,Math.floor(P*.25))+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(status,x,u.y*P+P*.855);}
      ctx.restore();
    }
@@ -2465,8 +2485,22 @@ function updateRecruitQueue(){
    $('closeOverview').onclick=()=>$('modal').classList.remove('show');$('showMortalityStats').onclick=()=>{$('modal').classList.remove('show');mortalityVisible=true;render();};snapshotImage($('statsMini'),{colors:g.cells.map(q=>q.terrain==='water'?'water':q.paint||q.owner)});
  }
  function allBluePlaced(){ return Object.values(g.remaining.blue).every(v=>v===0); }
- function onCell(x,y){ if(!inb(x,y)) return;if(g.relocations?.length){if(!placeRelocation(x,y))toast('🏳️ Выбери свободную СВОЮ клетку для вывода войск.');return;} if(g.pendingUltimatum){toggleClaimCell(x,y);return;} if(g.pendingHire?.queue?.length && g.phase==='battle' && g.turn==='blue'){if(!placeQueuedHire(x,y))toast('Выбирай свободную безопасную клетку на своей территории; войска не ставятся ближе 2 клеток к чужой границе.');return;} if(g.phase==='setup'){ const u=occ(x,y); if(u&&u.side==='blue'){ selected=u.id; render(); return; } if(g.remaining.blue[setupKind]<=0){ toast('Юнитов этого типа больше нет.'); return;} if(!legalSetup('blue',x,y,setupKind)){ toast('Недопустимая клетка: наземные войска — только суша; корабли — только вода; у границы действует буфер 3 клетки.'); return; } if(!spawn('blue',setupKind,x,y)){toast('Ошибка размещения: выбери подходящую клетку.');return;} g.remaining.blue[setupKind]--; render(); return; }
-   if(g.phase!=='battle' || g.turn!=='blue' || g.winner||aiRunning||pendingGoalDecision()!==null) return;
+ function repairInputState(legacy=false){
+ if(!g)return;
+ g.relocations=(g.relocations||[]).filter(r=>g.units.some(u=>u.id===r.id&&u.side==='blue'));
+ if(g.pendingHire&&!g.pendingHire.queue?.length)g.pendingHire=null;
+ if(g.pendingUltimatum&&(!activeSides().includes(g.pendingUltimatum.to)||!Array.isArray(g.pendingUltimatum.tiles)))g.pendingUltimatum=null;
+ for(const u of g.units){
+  u.cd=Math.max(0,Number(u.cd)||0);u.recovery=Math.max(0,Number(u.recovery)||0);u.skip=Math.max(0,Number(u.skip)||0);
+  if(legacy&&u.recoveryThisTurn===undefined)u.recoveryThisTurn=/После выстрела орудие пропускает этот круг/.test(u.waitReason||'')?Math.max(1,u.recovery+1):0;
+  if(legacy&&u.restThisTurn===undefined)u.restThisTurn=/После диверсии отдых/.test(u.waitReason||'')?Math.max(1,u.skip+1):0;
+  if(u.kind==='saboteur'&&(u.sabSteps>=4||u.moved||u.acted))u.sabSteps=0;
+ }
+ const lock=sabLocked('blue');if(lock&&g.turn==='blue'&&!sabOptions(lock).length)finishSabSequence(lock);
+}
+function onCell(x,y){ if(!inb(x,y)) return;repairInputState();if(g.relocations?.length){if(!placeRelocation(x,y))toast('🏳️ Выбери свободную СВОЮ клетку для вывода войск.');return;} if(g.pendingUltimatum){updateClaimOverlay();toggleClaimCell(x,y);return;} if(g.pendingHire?.queue?.length && g.phase==='battle' && g.turn==='blue'){if(!placeQueuedHire(x,y))toast('Выбирай свободную безопасную клетку на своей территории; войска не ставятся ближе 2 клеток к чужой границе.');return;} if(g.phase==='setup'){ const u=occ(x,y); if(u&&u.side==='blue'){ selected=u.id; render(); return; } if(g.remaining.blue[setupKind]<=0){ toast('Юнитов этого типа больше нет.'); return;} if(!legalSetup('blue',x,y,setupKind)){ toast('Недопустимая клетка: наземные войска — только суша; корабли — только вода; у границы действует буфер 3 клетки.'); return; } if(!spawn('blue',setupKind,x,y)){toast('Ошибка размещения: выбери подходящую клетку.');return;} g.remaining.blue[setupKind]--; render(); return; }
+   if(g.phase!=='battle'||g.winner||pendingGoalDecision()!==null)return;
+   if(g.turn!=='blue'||aiRunning){toast('Сейчас ход ботов. Дождись синего хода.');return;}
    const surface=occ(x,y),under=g.units.find(v=>v.side==='blue'&&v.buried&&v.x===x&&v.y===y);const active=activeBlueUnit();
    if(active?.buried&&mode==='move'){const tunnel=walkOptions(active).find(o=>o.x===x&&o.y===y&&o.type==='tunnel');if(tunnel&&useAction(active,tunnel)){render();return;}}
    if(active&&mode==='special'){const aimed=abilities(active).find(o=>o.x===x&&o.y===y&&['catapultshot','resurrect'].includes(o.type));if(aimed){if(useAction(active,aimed)){mode='move';render();}return;}}
@@ -2485,9 +2519,10 @@ function updateRecruitQueue(){
    }
    if(unit && unit.side==='blue') {if(u&&u.id!==unit.id&&u.berserkChain)closeBerserkChain(u);if(u&&unit.id===u.id&&mode==='special'&&selfPower(u)){activatePowerDirect();return;}selected=unit.id;mode='move';render();return;}
    if(!u){toast('Сначала выбери синего юнита.');return;}
+   const why=blockedReason(u);if(why){toast(why);return;}
    const moves=walkOptions(u),powers=abilities(u);const opts=mode==='special'?powers:moves;
    const act=opts.find(o=>o.x===x&&o.y===y);
-   if(act){ const ok=useAction(u,act);if(!ok){toast('Не удалось выполнить действие.');return;}if(u.moved&&u.acted)selected=null;mode='move';refreshPaint();render(); }else toast(u.waitReason?u.waitReason:(u.moved||u.acted||u.skip||u.stun||g.round<(u.readyRound||0))?'Этот боец уже действовал, отдыхает или пока не готов.':!actorAvailable(u)?'Лимит бойцов за этот круг исчерпан.':mode==='special'?'Выбери жёлтую клетку прицеливания.':'Нет допустимого хода: путь занят, заблокирован или действует мирный договор.'); }
+   if(act){ const ok=useAction(u,act);if(!ok){toast('Действие недоступно: проверь лимит, договор и путь.');render();return;}if(u.moved&&u.acted)selected=null;mode='move';refreshPaint();render(); }else toast(u.waitReason?u.waitReason:(u.moved||u.acted||u.skip||u.stun||g.round<(u.readyRound||0))?'Этот боец уже действовал, отдыхает или пока не готов.':!actorAvailable(u)?'Лимит бойцов за этот круг исчерпан.':mode==='special'?'Выбери жёлтую клетку прицеливания.':'Нет допустимого хода: путь занят, заблокирован или действует мирный договор.'); }
  canvas.addEventListener('click',e=>{if(Date.now()<preventTapUntil)return; const r=canvas.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*W), y=Math.floor((e.clientY-r.top)/r.height*H); onCell(x,y); });
  $('setupGrid').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(!b) return; setupKind=b.dataset.k; drawSetup(); });
  function autoDeployBlue(){
@@ -2502,7 +2537,7 @@ function updateRecruitQueue(){
  }
  $('autoBtn').onclick=autoDeployBlue;
  $('startBtn').onclick=()=>{ if(!allBluePlaced()){ toast('Сначала расставь все синие войска.'); return; } deployBots(); g.phase='battle'; processTurnStart('blue'); refreshPaint(); recordHistory(); log('⚔️ Битва началась!'); render(); center(Math.round(W/2),Math.round(H*.72)); };
- $('actBtn').onclick=()=>{const u=activeBlueUnit();if(!u){toast('Выбери синего персонажа');return;}if(selfPower(u)&&!IS_SHIP(u.kind)){activatePowerDirect();return;}const shots=abilities(u).filter(o=>['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));if(!shots.length){toast(u.cd>0?'Перезарядка: '+u.cd+' круга':'Выстрел сейчас недоступен.');return;}mode=mode==='move'?'special':'move';toast(mode==='special'?'🎯 Выбери жёлтую клетку для выстрела':'🟩 Выбери зелёную клетку для хода');render();};
+ $('actBtn').onclick=()=>{const u=activeBlueUnit();if(!u){toast('Выбери синего персонажа');return;}if(selfPower(u)&&!IS_SHIP(u.kind)){activatePowerDirect();return;}const shots=abilities(u).filter(o=>['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));if(!shots.length){toast(blockedReason(u)||(remainingCooldown(u)>0?'Перезарядка: '+remainingCooldown(u)+' кр.':'Выстрел сейчас недоступен: нет разрешённых целей.'));return;}mode=mode==='move'?'special':'move';toast(mode==='special'?'🎯 Выбери жёлтую клетку для выстрела':'🟩 Выбери зелёную клетку для хода');render();};
  $('militaryAlert').onclick=showMilitaryAlerts;
  $('endBtn').onclick=endPlayerTurn; $('diplomacyBtn').onclick=()=>openDiplomacy('red'); $('dipDockBtn').onclick=()=>{const u=g.diplomacy.unread;openDiplomacy(u.red?'red':u.green?'green':u.yellow?'yellow':u.public?'public':'red');};
  $('allGoalsBtn').onclick=showGoals;$('goalBtn').onclick=()=>{goalsVisible=!goalsVisible;render();if(goalsVisible){const c=goalCities('blue').find(c=>c.owner!=='blue')||goalCities('blue')[0];if(c)center(c.x,c.y);toast('🎯 '+goalCities('blue').map((c,i)=>(i+1)+'. '+c.name).join(' · '));}};
@@ -2596,7 +2631,8 @@ function updateRelocationPanel(){
  let panel=$('relocationPanel');if(!panel){panel=document.createElement('div');panel.id='relocationPanel';panel.className='relocate-hint';document.body.appendChild(panel);}
  const item=g?.relocations?.[0];if(!item){panel.style.display='none';return;}
  const unit=g.units.find(u=>u.id===item.id);if(!unit){g.relocations.shift();updateRelocationPanel();return;}
- panel.style.display='block';panel.innerHTML=`<strong>🏳️ Вывод войск по мирному договору</strong><p>Тебе передали/у тебя забрали территорию. Перемести ${ICONS[unit.kind]} <b>${TYPES[unit.kind].name}</b> на свою свободную клетку, отмеченную зелёным. Осталось разместить: ${g.relocations.length}.</p>`;
+ panel.style.display='block';panel.innerHTML=`<strong>🏳️ Вывод войск по мирному договору</strong><p>Тебе передали/у тебя забрали территорию. Перемести ${ICONS[unit.kind]} <b>${TYPES[unit.kind].name}</b> на свою свободную клетку, отмеченную зелёным. Осталось разместить: ${g.relocations.length}.</p><button class="btn sec" id="autoRelocate">Выбрать безопасную клетку автоматически</button>`;
+ $('autoRelocate').onclick=()=>{const p=g.cells.filter(q=>relocationValid(unit,q.x,q.y)).sort((a,b)=>range(a,unit)-range(b,unit))[0];if(p)placeRelocation(p.x,p.y);else toast('Нет свободной безопасной клетки для этого бойца.');};
 }
 function claimTilesFromTreaty(side,coords){
  const set=new Set(coords.map(p=>p.x+','+p.y));
@@ -3239,7 +3275,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.4.2',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.4.3',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
