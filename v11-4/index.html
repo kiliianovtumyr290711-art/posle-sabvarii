@@ -2307,10 +2307,10 @@ function updateRecruitQueue(){
 
  // Actual battle losses, aggregated into 2x2 sectors; boats and their lost crew each count as a unit.
  function sectorKey(x,y){return Math.floor(x/2)*2+','+Math.floor(y/2)*2;}
- function mortalityCounts(){
+ function mortalityCounts(list=g.deaths||[]){
    const sectors=new Map(),regions=new Map(),sides={blue:0,red:0,green:0,yellow:0};
-   for(const d of g.deaths||[]){const key=sectorKey(d.x,d.y);sectors.set(key,(sectors.get(key)||0)+1);regions.set(d.region,(regions.get(d.region)||0)+1);sides[d.side]=(sides[d.side]||0)+1;}
-   return {sectors,regions,sides,max:Math.max(1,...sectors.values()),total:(g.deaths||[]).length};
+   for(const d of list){const key=sectorKey(d.x,d.y);sectors.set(key,(sectors.get(key)||0)+1);regions.set(d.region,(regions.get(d.region)||0)+1);sides[d.side]=(sides[d.side]||0)+1;}
+   return {sectors,regions,sides,max:Math.max(1,...sectors.values()),total:list.length};
  }
  function heatmapOnCanvas(c,step,standalone=false){
    const st=mortalityCounts();c.save();
@@ -2333,10 +2333,15 @@ function updateRecruitQueue(){
    }
    c.restore();
  }
-  function mortalityListHtml(compact=false){
-   const st=mortalityCounts();const sides=activeSides().map(side=>`<span class="mortality-chip">${EM[side]} ${st.sides[side]||0}</span>`).join('');
+  function mortalityListHtml(compact=false,list=g.deaths||[]){
+   const st=mortalityCounts(list);const active=activeSides();const sides=active.map(side=>`<span class="mortality-chip">${EM[side]} ${nameSide(side)} потеряли: ${st.sides[side]||0}</span>`).join('');
+   const pairs=[];for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
+     const a=active[i],b=active[j],lostA=list.filter(d=>d.side===a&&d.killerSide===b).length,lostB=list.filter(d=>d.side===b&&d.killerSide===a).length;
+     pairs.push(`<div class="mortality-region-row"><span>${EM[a]} против ${EM[b]}</span><strong>${nameSide(a)}: −${lostA} · ${nameSide(b)}: −${lostB}</strong></div>`);
+   }
+   const unknown=list.filter(d=>!d.killerSide).length;
    const rows=g.cities.map(c=>({name:c.name,n:st.regions.get(c.id)||0})).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'ru'));
-   return `<h3>☠️ Погибшие: ${st.total}</h3><div class="mortality-filters">${sides}</div><div class="tiny">Каждый сектор: 2×2 клетки. Красный цвет показывает относительное число потерь, не текущий контроль территории.</div><div class="mortality-legend"></div><div class="tiny">Меньше потерь ← → больше потерь</div><h3 style="margin-top:12px">Потери по областям</h3><div class="mortality-region-list">${rows.map(r=>`<div class="mortality-region-row"><span>${escapeHtml(r.name)}</span><strong>${r.n}</strong></div>`).join('')}</div>`;
+   return `<h3>☠️ Общие потери: ${st.total}</h3><div class="mortality-filters">${sides}</div><h3 style="margin-top:12px">Потери в войнах между странами</h3><div class="mortality-region-list">${pairs.join('')}</div>${unknown?'<div class="tiny">Старые записи без указанного противника: '+unknown+'. Они учтены в общих потерях.</div>':''}<div class="tiny">Каждый сектор: 2×2 клетки. Красный цвет показывает относительное число потерь.</div><div class="mortality-legend"></div><div class="tiny">Меньше потерь ← → больше потерь</div>${compact?'':`<h3 style="margin-top:12px">Потери по областям</h3><div class="mortality-region-list">${rows.map(r=>`<div class="mortality-region-row"><span>${escapeHtml(r.name)}</span><strong>${r.n}</strong></div>`).join('')}</div>`}`;
  }
  function updateMortalityPanel(){const p=$('mortalityPanel');if(!p)return;p.style.display=mortalityVisible?'block':'none';if(mortalityVisible)p.innerHTML=mortalityListHtml();}
  function toggleMortality(){mortalityVisible=!mortalityVisible;render();toast(mortalityVisible?'☠️ Показаны реальные потери по секторам':'Карта смертности скрыта');}
@@ -2361,7 +2366,7 @@ function updateRecruitQueue(){
    if(mortalityVisible)heatmapOnCanvas(cc,7);
  }
  function makeHistorySnapshot(){
-   return {round:g.round,deaths:(g.deaths||[]).length,colors:g.cells.map(q=>q.terrain==='water'?'water':q.paint||q.owner),cities:g.cities.map(c=>({id:c.id,owner:c.owner})),unitCounts:Object.fromEntries(SIDES.map(side=>[side,troops(side).length])),goals:Object.fromEntries(activeSides().map(side=>[side,[...(g.goals[side]||[])]]))};
+   return {round:g.round,deaths:(g.deaths||[]).length,colors:g.cells.map(q=>q.terrain==='water'?'water':q.paint||q.owner),cities:g.cities.map(c=>({id:c.id,owner:c.owner})),unitCounts:Object.fromEntries(SIDES.map(side=>[side,troops(side).length])),goals:Object.fromEntries(activeSides().map(side=>[side,[...(g.goals[side]||[])]])),moves:(g.movements||[]).filter(m=>m.round===g.round).map(m=>({...m}))};
  }
  function recordHistory(){
    if(!g?.history)return;
@@ -2401,16 +2406,36 @@ function updateRecruitQueue(){
    c.restore();return st.total;
  }
  let replayLossVisible=false;
- function snapshotImage(canvasEl,snap,showLoss=false,deaths=g.deaths||[],max=replayHeatScale(deaths)){
-   const cc=canvasEl.getContext('2d'),step=showLoss?12:8;canvasEl.width=W*step;canvasEl.height=H*step;
-   for(let i=0;i<snap.colors.length;i++){cc.fillStyle=showLoss?({blue:'#a7adb7',red:'#b1a3a3',green:'#a6b0a7',yellow:'#b8b4a1',water:'#71868f'}[snap.colors[i]]||'#a1a1a1'):(snap.colors[i]==='water'?'#247fbd':COLORS[snap.colors[i]]||'#80868d');cc.fillRect(i%W*step,Math.floor(i/W)*step,step,step);}
-   for(const c of g.cities){cc.fillStyle=showLoss?'#dce0df':'#ffe4a3';cc.fillRect(c.x*step+2,c.y*step+2,Math.max(3,step-3),Math.max(3,step-3));}
-   if(!showLoss&&snap.goals)for(const side of activeSides())for(const [i,id] of (snap.goals[side]||[]).entries()){
-     const c=g.cities[id];if(!c)continue;
-     cc.strokeStyle=side==='blue'?(i===0?'#ffe34c':'#ffa04a'):COLORS[side];cc.lineWidth=2;
-     cc.strokeRect(c.x*8-1,c.y*8-1,10,10);
+ function drawReplayGeography(cc,step,showLoss=false){
+   cc.save();
+   for(const q of g.cells)for(const [dx,dy] of [[1,0],[0,1]]){
+     const z=cell(q.x+dx,q.y+dy);if(!z||z.region===q.region)continue;
+     cc.beginPath();cc.moveTo((q.x+(dx?1:0))*step,(q.y+(dy?1:0))*step);cc.lineTo((q.x+(dx?1:1))*step,(q.y+(dy?1:1))*step);
+     cc.strokeStyle=q.owner!==z.owner?'rgba(255,255,255,.92)':'rgba(28,42,55,.72)';cc.lineWidth=q.owner!==z.owner?Math.max(1.5,step*.18):Math.max(.7,step*.09);cc.stroke();
    }
+   for(const city of g.cities){
+     const x=(city.x+.5)*step,y=(city.y+.5)*step;cc.beginPath();cc.arc(x,y,Math.max(3.2,step*.38),0,Math.PI*2);cc.fillStyle=showLoss?'#f3f0e9':'#ffe26f';cc.fill();cc.strokeStyle='#4b3512';cc.lineWidth=Math.max(1,step*.12);cc.stroke();
+     cc.font='bold '+Math.max(7,Math.round(step*.72))+'px system-ui';cc.textAlign='left';cc.textBaseline='middle';cc.lineWidth=2.5;cc.strokeStyle='rgba(10,18,26,.88)';cc.strokeText(city.name,x+step*.48,y);cc.fillStyle='#fff7d4';cc.fillText(city.name,x+step*.48,y);
+   }
+   cc.restore();
+ }
+ function drawReplayMovements(cc,step,snap){
+   cc.save();for(const m of snap.moves||[]){
+     const x1=(m.fromX+.5)*step,y1=(m.fromY+.5)*step,x2=(m.toX+.5)*step,y2=(m.toY+.5)*step,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);if(len<2)continue;
+     const ux=dx/len,uy=dy/len,endX=x2-ux*step*.18,endY=y2-uy*step*.18;
+     cc.beginPath();cc.moveTo(x1,y1);cc.lineTo(endX,endY);cc.strokeStyle=COLORS[m.side]||'#fff';cc.lineWidth=Math.max(1.5,step*.22);cc.setLineDash(m.offensive?[]:[Math.max(3,step*.5),Math.max(2,step*.32)]);cc.stroke();cc.setLineDash([]);
+     const size=Math.max(3.5,step*.45);cc.beginPath();cc.moveTo(x2,y2);cc.lineTo(x2-ux*size-uy*size*.62,y2-uy*size+ux*size*.62);cc.lineTo(x2-ux*size+uy*size*.62,y2-uy*size-ux*size*.62);cc.closePath();cc.fillStyle=COLORS[m.side]||'#fff';cc.fill();
+   }cc.restore();
+ }
+ function snapshotImage(canvasEl,snap,showLoss=false,deaths=g.deaths||[],max=replayHeatScale(deaths)){
+   const cc=canvasEl.getContext('2d'),step=showLoss?12:10;canvasEl.width=W*step;canvasEl.height=H*step;
+   for(let i=0;i<snap.colors.length;i++){cc.fillStyle=showLoss?({blue:'#a7adb7',red:'#b1a3a3',green:'#a6b0a7',yellow:'#b8b4a1',water:'#71868f'}[snap.colors[i]]||'#a1a1a1'):(snap.colors[i]==='water'?'#247fbd':COLORS[snap.colors[i]]||'#80868d');cc.fillRect(i%W*step,Math.floor(i/W)*step,step,step);}
    if(showLoss)paintReplayDeaths(cc,step,W,H,deaths,snap,max);
+   drawReplayGeography(cc,step,showLoss);
+   if(!showLoss&&snap.goals)for(const side of activeSides())for(const [i,id] of (snap.goals[side]||[]).entries()){
+     const c=g.cities[id];if(!c)continue;cc.strokeStyle=side==='blue'?(i===0?'#ffe34c':'#ffa04a'):COLORS[side];cc.lineWidth=2;cc.strokeRect(c.x*step-1,c.y*step-1,step+2,step+2);
+   }
+   drawReplayMovements(cc,step,snap);
  }
  function stopReplay(){if(replayTimer!==null){clearInterval(replayTimer);replayTimer=null;}}
 
@@ -2475,9 +2500,9 @@ function updateRecruitQueue(){
  function historyView(){
    stopReplay();const frames=replayFrames(),deaths=(g.deaths||[]).slice(),max=replayHeatScale(deaths);replayLossVisible=false;
    if(!frames.length){toast('Сначала начни партию, чтобы появилась история.');return;}
-   $('modalInner').innerHTML=`<h2>🎞 История матча</h2><p>Перемещай ползунок или запусти повтор. Карта потерь показывает накопленные потери к выбранному кругу; оттенки сравниваются по одной шкале за весь матч.</p><button class="btn sec" id="replayLossToggle" style="width:100%;margin-bottom:8px">☠️ Показать карту потерь</button><canvas id="historyCanvas" class="mini-game-map"></canvas><p id="historyRound" class="tiny"></p><div class="replay-actions"><button class="btn pri" id="replayPlay">▶ Смотреть</button><input id="replaySlider" type="range" min="0" max="${frames.length-1}" value="0" step="1"><button class="btn sec" id="replayClose">Закрыть</button></div><div class="replay-actions" style="margin-top:9px"><button class="btn pri" id="replayExportVideo">💾 Сохранить видео (WebM)</button><button class="btn sec" id="replayExportHTML">📄 Сохранить повтор (HTML)</button></div><div class="replay-export-status" id="replayExportStatus"></div>`;
+   $('modalInner').innerHTML=`<h2>🎞 История матча</h2><p>Сплошные стрелки — наступление на чужую территорию. Пунктирные — передвижение по своей территории. Карта разделена на реальные области; города подписаны.</p><button class="btn sec" id="replayLossToggle" style="width:100%;margin-bottom:8px">☠️ Показать карту потерь и статистику</button><div id="replayLossStats" class="mortality-panel" style="display:none"></div><canvas id="historyCanvas" class="mini-game-map"></canvas><p id="historyRound" class="tiny"></p><div class="replay-actions"><button class="btn pri" id="replayPlay">▶ Смотреть</button><input id="replaySlider" type="range" min="0" max="${frames.length-1}" value="0" step="1"><button class="btn sec" id="replayClose">Закрыть</button></div><div class="replay-actions" style="margin-top:9px"><button class="btn pri" id="replayExportVideo">💾 Сохранить видео (WebM)</button><button class="btn sec" id="replayExportHTML">📄 Сохранить повтор (HTML)</button></div><div class="replay-export-status" id="replayExportStatus"></div>`;
    $('modal').classList.add('show');
-   const slider=$('replaySlider');const redraw=()=>{const f=frames[Number(slider.value)];snapshotImage($('historyCanvas'),f,replayLossVisible,deaths,max);$('replayLossToggle').textContent=replayLossVisible?'🗺️ Вернуть карту захватов':'☠️ Показать карту потерь';$('replayLossToggle').classList.toggle('active',replayLossVisible);$('historyRound').textContent='Круг '+f.round+' из '+frames.at(-1).round+' · ☠️ Потери: '+replayDeathSectors(deaths,f).total+' · '+Object.entries(f.unitCounts).map(([k,v])=>EM[k]+' '+v).join(' · ')+' · цели: '+(f.goals?.blue||[]).map((id,i)=>(i+1)+'. '+g.cities[id].name).join(', ');};
+   const slider=$('replaySlider');const redraw=()=>{const f=frames[Number(slider.value)];snapshotImage($('historyCanvas'),f,replayLossVisible,deaths,max);$('replayLossToggle').textContent=replayLossVisible?'🗺️ Вернуть карту захватов':'☠️ Показать карту потерь и статистику';$('replayLossToggle').classList.toggle('active',replayLossVisible);const stats=$('replayLossStats');stats.style.display=replayLossVisible?'block':'none';if(replayLossVisible)stats.innerHTML=mortalityListHtml(true,deaths.slice(0,Number.isFinite(f.deaths)?f.deaths:deaths.length));$('historyRound').textContent='Круг '+f.round+' из '+frames.at(-1).round+' · ☠️ Потери: '+replayDeathSectors(deaths,f).total+' · '+Object.entries(f.unitCounts).map(([k,v])=>EM[k]+' '+v).join(' · ')+' · цели: '+(f.goals?.blue||[]).map((id,i)=>(i+1)+'. '+g.cities[id].name).join(', ');};
    slider.oninput=redraw;$('replayLossToggle').onclick=()=>{replayLossVisible=!replayLossVisible;redraw();};redraw();
    $('replayPlay').onclick=()=>{if(replayTimer!==null){stopReplay();$('replayPlay').textContent='▶ Смотреть';return;}slider.value='0';redraw();$('replayPlay').textContent='⏸ Пауза';replayTimer=setInterval(()=>{if(!document.getElementById('replaySlider')){stopReplay();return;}const v=Number(slider.value);if(v>=frames.length-1){stopReplay();$('replayPlay').textContent='▶ Повторить';return;}slider.value=String(v+1);redraw();},600);};
    $('replayClose').onclick=()=>{stopReplay();$('modal').classList.remove('show');};$('replayExportVideo').onclick=exportReplayVideo;$('replayExportHTML').onclick=exportReplayHTML;
