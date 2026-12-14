@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.7)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.8)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.7: automatic, local, private saves. No backend and no account required.
+// V11.4.8: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -339,7 +339,7 @@ function restoreSavedGame(entry=null){
  if(!saved||!saved.g||!['setup','battle'].includes(saved.g.phase)||!['duel','triple','quad'].includes(saved.gameMode))return false;
  try{
   clearTimeout(saveTimer);gameHasOpened=false;gameMode=saved.gameMode;difficulty=saved.difficulty||'medium';
-  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];repairInputState((saved.version||0)<5);
+  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];repairInputState((saved.version||0)<5);repairIllegalHires();
   for(const side of activeSides())for(const k of ['berserk','catapult','necromancer','mole']){if(g.remaining?.[side]&&g.remaining[side][k]===undefined)g.remaining[side][k]=g.phase==='setup'?Math.max(0,STOCK[k]-troops(side).filter(u=>u.kind===k).length):0;}
   currentMatchId=saved.id||makeMatchId();selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
   const repaired=repairGoalState();
@@ -1249,7 +1249,6 @@ function sabOptions(u){
 }
 function finishSabSequence(u){
  u.sabSteps=0;u.moved=true;u.acted=true;
- if(u.sabKilled){u.skip=2;u.sabKilled=false;}
 }
 function completeSabStep(u,previous){
  u.moved=false;u.acted=false;u.sabSteps=previous+1;
@@ -1562,12 +1561,15 @@ function useActionImpl(u,o){
  const previous=u.sabSteps||0;
  if(v&&previous!==3)return false;
  if(v&&v.side!==u.side){
+   let killed=false;
    if(v.kind==='darkknight'){
      hitDarkKnightAndRepel(u,v,from);
-     if(!g.units.includes(v))u.sabKilled=true;
+     killed=!g.units.includes(v);
+     if(killed)u.skip=2;
      completeSabStep(u,previous);aiTrace={from,to:{x:u.x,y:u.y},type:'melee',side:u.side};return true;
    }
-   if(damage(v,{}))u.sabKilled=true;
+   killed=damage(v,{});
+   if(killed)u.skip=2;
    if(occ(o.x,o.y)){completeSabStep(u,previous);aiTrace={from,to:{x:u.x,y:u.y},type:'melee',side:u.side};return true;}
  }
  u.x=o.x;u.y=o.y;claimLand(u);refreshPaint();completeSabStep(u,previous);
@@ -2160,7 +2162,29 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
  }
  function legalRecruit(side,x,y,cityId=null,kind=window._hireKind){
     if(demilitarizedHere(side,x,y))return false;
-    const q=cell(x,y);return Boolean(q&&(q.paint||q.owner)===side&&spawnTerrainOK(kind,x,y,side)&&!occ(x,y)&&!cityAt(x,y)&&!tentAt(x,y)&&frontDistance(side,x,y)>2);
+    const q=cell(x,y),c=g.cities.find(v=>v.id===cityId&&v.owner===side);
+    // V11.4.8: recruitment belongs to one real owned city region. Dynamic paint
+    // must never turn a remote enemy tile into a spawn point.
+    return Boolean(c&&q&&q.region===c.id&&q.owner===side&&(!q.paint||q.paint===side)&&spawnTerrainOK(kind,x,y,side)&&!occ(x,y)&&!cityAt(x,y)&&!tentAt(x,y)&&frontDistance(side,x,y)>2);
+ }
+ function repairIllegalHires(){
+   let repaired=0;
+   for(const u of [...g.units]){
+     if(!(u.readyRound>0)||u.raisedBy!=null||u.boarded)continue;
+     const q=cell(u.x,u.y),control=q&&(q.paint||q.owner);
+     if(q&&(control===u.side||isAlly(u.side,control)))continue;
+     let best=null,bestDist=Infinity;
+     for(const c of g.cities.filter(c=>c.owner===u.side))for(const p of g.cells){
+       if(!legalRecruit(u.side,p.x,p.y,c.id,u.kind))continue;
+       const d=Math.abs(p.x-u.x)+Math.abs(p.y-u.y);
+       if(d<bestDist){best=p;bestDist=d;}
+     }
+     if(best){u.x=best.x;u.y=best.y;u.readyRound=Math.max(u.readyRound,g.round+1);u.moved=true;u.acted=true;u.waitReason='Исправлено ошибочное место найма';}
+     else {removeUnit(u);g.gold[u.side]=(g.gold[u.side]||0)+(TYPES[u.kind]?.cost||0);}
+     repaired++;
+   }
+   if(repaired){g.frontCache=null;refreshPaint();log('🛠 Исправлены ошибочные точки появления наёмников: '+repaired+'.');}
+   return repaired;
  }
  function hire(side,kind,cityId,placement=null){
    const c=g.cities.find(v=>v.id===cityId&&v.owner===side);if(!c||!TYPES[kind]||g.gold[side]<TYPES[kind].cost)return false;
@@ -2169,7 +2193,7 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
    if(!opts.length)return false;
    let p=placement?opts.find(q=>q.x===placement.x&&q.y===placement.y):opts[Math.floor(random()*opts.length)];
    if(!p)return false;
-   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;unit.readyRound=g.round+1;unit.moved=true;unit.acted=true;
+   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;unit.readyRound=g.round+1;unit.hiredCityId=cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;
    g.gold[side]-=TYPES[kind].cost;g.usedHire[side].push(cityId);
    log(EM[side]+' наняли '+TYPES[kind].name+' — '+String.fromCharCode(65+p.x)+(p.y+1));
    return true;
@@ -2206,7 +2230,7 @@ function placeQueuedHire(x,y){
  const h=g.pendingHire;if(!h?.queue?.length||g.usedHire.blue.length>=3)return false;
  const item=h.queue[0];if(!legalRecruit('blue',x,y,item.cityId,item.kind))return false;
  const unit=spawn('blue',item.kind,x,y);if(!unit)return false;
- unit.readyRound=g.round+1;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец будет готов в круге '+unit.readyRound;
+ unit.readyRound=g.round+1;unit.hiredCityId=item.cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец будет готов в круге '+unit.readyRound;
  g.usedHire.blue.push(item.cityId);h.spent-=TYPES[item.kind].cost;h.queue.shift();
  log('🪙 Нанят '+TYPES[item.kind].name+' на '+String.fromCharCode(65+x)+(y+1));
  if(h.queue.length){h.kind=h.queue[0].kind;h.cityId=h.queue[0].cityId;}else g.pendingHire=null;
