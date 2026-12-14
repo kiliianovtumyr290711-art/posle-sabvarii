@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.10)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.11)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.10: automatic, local, private saves. No backend and no account required.
+// V11.4.11: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -2164,10 +2164,10 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
     if(demilitarizedHere(side,x,y))return false;
     const q=cell(x,y),c=g.cities.find(v=>v.id===cityId&&v.owner===side);
     // V11.4.9: the purchase must be backed by an owned city, while placement may
-    // use any genuinely owned region. Temporary battle paint never expands or
-    // shrinks the three-cell recruitment safety zone.
+    // use any genuinely owned region. Temporary battle paint never expands the border. Recruits must be placed
+    // inside the first three owned cells from the real state frontier.
     const ownedRegion=q&&g.cities.some(v=>v.id===q.region&&v.owner===side);
-    return Boolean(c&&q&&ownedRegion&&q.owner===side&&(!q.paint||q.paint===side)&&spawnTerrainOK(kind,x,y,side)&&!occ(x,y)&&!cityAt(x,y)&&!tentAt(x,y)&&frontDistance(side,x,y)>2);
+    return Boolean(c&&q&&ownedRegion&&q.owner===side&&(!q.paint||q.paint===side)&&spawnTerrainOK(kind,x,y,side)&&!occ(x,y)&&!cityAt(x,y)&&!tentAt(x,y)&&frontDistance(side,x,y)>=1&&frontDistance(side,x,y)<=3);
  }
  function repairIllegalHires(){
    let repaired=0;
