@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.8)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.9)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.8: automatic, local, private saves. No backend and no account required.
+// V11.4.9: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -1765,7 +1765,7 @@ function summonCount(u){
         while(opts.length&&spawned<count){
           const p=opts.splice(Math.floor(random()*opts.length),1)[0];
           const n=spawn(side,'knight',p.x,p.y);
-          n.readyRound=g.round+1;n.moved=true;n.acted=true;spawned++;
+          n.readyRound=g.round+2;n.moved=true;n.acted=true;spawned++;
         }
         u.cd=4;u.moved=false;u.acted=false;u.waitReason=''; // after summoning, cooldown never prevents movement
         log(EM[side]+' флагоносец призвал '+spawned+' из '+count+' рыцарей. Перезарядка 4 круга.');
@@ -2147,7 +2147,7 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
    if(!g.frontCache[key]){
      g.frontCache={};
      const field=new Uint16Array(W*H);field.fill(999);
-     for(const q of g.cells)if(q.terrain!=='water'&&(q.paint||q.owner)!==side)field[q.y*W+q.x]=0;
+     for(const q of g.cells)if(q.terrain!=='water'&&q.owner!==side)field[q.y*W+q.x]=0;
      for(let y=0;y<H;y++)for(let x=0;x<W;x++){
        const k=y*W+x;if(x)field[k]=Math.min(field[k],field[k-1]+1);
        if(y)field[k]=Math.min(field[k],field[k-W]+1);
@@ -2163,9 +2163,11 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
  function legalRecruit(side,x,y,cityId=null,kind=window._hireKind){
     if(demilitarizedHere(side,x,y))return false;
     const q=cell(x,y),c=g.cities.find(v=>v.id===cityId&&v.owner===side);
-    // V11.4.8: recruitment belongs to one real owned city region. Dynamic paint
-    // must never turn a remote enemy tile into a spawn point.
-    return Boolean(c&&q&&q.region===c.id&&q.owner===side&&(!q.paint||q.paint===side)&&spawnTerrainOK(kind,x,y,side)&&!occ(x,y)&&!cityAt(x,y)&&!tentAt(x,y)&&frontDistance(side,x,y)>2);
+    // V11.4.9: the purchase must be backed by an owned city, while placement may
+    // use any genuinely owned region. Temporary battle paint never expands or
+    // shrinks the three-cell recruitment safety zone.
+    const ownedRegion=q&&g.cities.some(v=>v.id===q.region&&v.owner===side);
+    return Boolean(c&&q&&ownedRegion&&q.owner===side&&(!q.paint||q.paint===side)&&spawnTerrainOK(kind,x,y,side)&&!occ(x,y)&&!cityAt(x,y)&&!tentAt(x,y)&&frontDistance(side,x,y)>2);
  }
  function repairIllegalHires(){
    let repaired=0;
@@ -2179,7 +2181,7 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
        const d=Math.abs(p.x-u.x)+Math.abs(p.y-u.y);
        if(d<bestDist){best=p;bestDist=d;}
      }
-     if(best){u.x=best.x;u.y=best.y;u.readyRound=Math.max(u.readyRound,g.round+1);u.moved=true;u.acted=true;u.waitReason='Исправлено ошибочное место найма';}
+     if(best){u.x=best.x;u.y=best.y;u.readyRound=Math.max(u.readyRound,g.round+2);u.moved=true;u.acted=true;u.waitReason='Исправлено ошибочное место найма';}
      else {removeUnit(u);g.gold[u.side]=(g.gold[u.side]||0)+(TYPES[u.kind]?.cost||0);}
      repaired++;
    }
@@ -2193,7 +2195,7 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
    if(!opts.length)return false;
    let p=placement?opts.find(q=>q.x===placement.x&&q.y===placement.y):opts[Math.floor(random()*opts.length)];
    if(!p)return false;
-   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;unit.readyRound=g.round+1;unit.hiredCityId=cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;
+   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;unit.readyRound=g.round+2;unit.hiredCityId=cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;
    g.gold[side]-=TYPES[kind].cost;g.usedHire[side].push(cityId);
    log(EM[side]+' наняли '+TYPES[kind].name+' — '+String.fromCharCode(65+p.x)+(p.y+1));
    return true;
@@ -2213,7 +2215,7 @@ function renderRecruitShop(){
   const remaining=shopRemaining(),balance=shopBudget();
   const lines=ORDER.map(k=>`<div class="recruit-shop-line"><span>${ICONS[k]} <b>${TYPES[k].name}</b></span><small>${TYPES[k].cost} 🪙 · в корзине: ${shopCart.filter(x=>x===k).length}</small><button data-shop-add="${k}" ${balance<TYPES[k].cost||shopCart.length>=remaining?'disabled':''}>＋ В корзину</button></div>`).join('');
   const cart=shopCart.length?shopCart.map((k,i)=>`<span class="badge">${ICONS[k]} ${TYPES[k].name} <button type="button" data-shop-remove="${i}" style="background:transparent;color:#ffe4ad;border:0">×</button></span>`).join(''):'Корзина пуста';
-  $('modalInner').innerHTML=`<h2>🪙 Магазин армии</h2><p>Казна: <strong>${g.gold.blue} 🪙</strong> · После покупки останется: <strong>${balance} 🪙</strong>. Куплено в этот круг: ${3-remaining}/3.</p><p class="tiny">Выбери до ${remaining} бойцов, оплати их вместе, затем выстави каждого на безопасную клетку под твоим контролем. Купленные отряды вступают в бой со следующего круга.</p><div class="recruit-grid">${lines}</div><h3>🛒 Корзина (${shopCart.length}/${remaining})</h3><div>${cart}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="shopCheckout" ${!shopCart.length?'disabled':''}>Купить всех · ${shopCart.reduce((n,k)=>n+TYPES[k].cost,0)} 🪙</button><button class="btn sec" id="shopClose">Вернуться</button></div>`;
+  $('modalInner').innerHTML=`<h2>🪙 Магазин армии</h2><p>Казна: <strong>${g.gold.blue} 🪙</strong> · После покупки останется: <strong>${balance} 🪙</strong>. Куплено в этот круг: ${3-remaining}/3.</p><p class="tiny">Выбери до ${remaining} бойцов, оплати их вместе, затем выстави каждого на безопасную клетку под твоим контролем. Купленные отряды полностью отдыхают следующий круг и вступают в бой через один полный круг.</p><div class="recruit-grid">${lines}</div><h3>🛒 Корзина (${shopCart.length}/${remaining})</h3><div>${cart}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="shopCheckout" ${!shopCart.length?'disabled':''}>Купить всех · ${shopCart.reduce((n,k)=>n+TYPES[k].cost,0)} 🪙</button><button class="btn sec" id="shopClose">Вернуться</button></div>`;
   $('modal').classList.add('show');
 }
 function checkoutShop(){
@@ -2230,7 +2232,7 @@ function placeQueuedHire(x,y){
  const h=g.pendingHire;if(!h?.queue?.length||g.usedHire.blue.length>=3)return false;
  const item=h.queue[0];if(!legalRecruit('blue',x,y,item.cityId,item.kind))return false;
  const unit=spawn('blue',item.kind,x,y);if(!unit)return false;
- unit.readyRound=g.round+1;unit.hiredCityId=item.cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец будет готов в круге '+unit.readyRound;
+ unit.readyRound=g.round+2;unit.hiredCityId=item.cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец отдыхает следующий круг и будет готов в круге '+unit.readyRound;
  g.usedHire.blue.push(item.cityId);h.spent-=TYPES[item.kind].cost;h.queue.shift();
  log('🪙 Нанят '+TYPES[item.kind].name+' на '+String.fromCharCode(65+x)+(y+1));
  if(h.queue.length){h.kind=h.queue[0].kind;h.cityId=h.queue[0].cityId;}else g.pendingHire=null;
