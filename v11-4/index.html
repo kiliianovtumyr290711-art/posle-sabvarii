@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.12)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.13)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.12: automatic, local, private saves. No backend and no account required.
+// V11.4.13: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -1169,7 +1169,7 @@ function damage(v,{ranged=false,ignoreShield=false,shieldOnly=false,artillery=fa
  if(v.hp<=0){removeUnit(v,attackerSide||damageSourceSide);log('☠️ '+TYPES[v.kind].name+' уничтожен.');return true;}return false;
 }
 
-function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; if(g.phase==='battle'){
+function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; killerSide=killerSide||damageSourceSide||null; if(g.phase==='battle'){
    const site=cell(u.x,u.y);g.deaths.push({x:u.x,y:u.y,region:site?.region??-1,side:u.side,killerSide:killerSide||null,kind:u.kind,round:g.round,temporary:u.raisedBy!=null});
  } if(IS_SHIP(u.kind))for(const id of [...(u.crew||[])]){const passenger=g.units.find(v=>v.id===id);if(passenger){passenger.boarded=null;if(passenger.kind==='waterman'){const rescue=shipCells(u).flatMap(p=>[[p.x,p.y],[p.x+1,p.y],[p.x-1,p.y],[p.x,p.y+1],[p.x,p.y-1]]).find(([x,y])=>cell(x,y)?.terrain==='water'&&(!occ(x,y)||occ(x,y)?.id===u.id));if(rescue){passenger.x=rescue[0];passenger.y=rescue[1];passenger.moved=true;passenger.acted=true;continue;}}removeUnit(passenger,killerSide);}} if(u.boarded){const ship=g.units.find(v=>v.id===u.boarded);if(ship)ship.crew=(ship.crew||[]).filter(id=>id!==u.id);} const i=g.units.findIndex(z=>z.id===u.id); if(i>=0) g.units.splice(i,1); if(selected===u.id) selected=null; for(const v of [...g.units])if(v.raisedBy===u.id)removeUnit(v,killerSide); refreshPaint(); }
  function refreshPaint(){
@@ -2486,13 +2486,13 @@ function updateRecruitQueue(){
  }
  function exportReplayHTML(){
    const frames=replayFrames();if(!frames.length)return;
-   const payload=JSON.stringify({w:W,h:H,frames,deaths:g.deaths||[],loss:replayLossVisible,cities:g.cities.map(c=>({x:c.x,y:c.y,name:c.name}))}).replace(/</g,'\\u003c');
+   const payload=JSON.stringify({w:W,h:H,frames,deaths:g.deaths||[],loss:replayLossVisible,cities:g.cities.map(c=>({x:c.x,y:c.y,name:c.name})),cells:g.cells.map(q=>({x:q.x,y:q.y,region:q.region,owner:q.owner,terrain:q.terrain}))}).replace(/</g,'\\u003c');
    const helper=[replayDeathSectors,replayHeatScale,paintReplayDeaths].map(f=>f.toString()).join('\n');
    const html=`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>После Сабварии — повтор</title><style>body{background:#102033;color:#edf5ff;font:15px system-ui;text-align:center;padding:15px}canvas{width:100%;max-width:680px;image-rendering:pixelated;background:#1e2732;border-radius:12px}button,input{font:inherit;padding:12px;margin:6px}input{width:60%}</style></head><body><h2>⚔ После Сабварии — история сражения</h2><canvas id="c"></canvas><p id="status"></p><button id="play">▶ Смотреть</button><button id="loss">☠️ Карта потерь</button><input id="seek" type="range" min="0" max="${frames.length-1}" value="0"><script>const data=${payload};${helper}
    const el=document.getElementById('c'),ctx=el.getContext('2d'),seek=document.getElementById('seek'),status=document.getElementById('status'),lossBtn=document.getElementById('loss');
    const colors={blue:'#2f83d8',red:'#d3525a',green:'#57b06c',yellow:'#e3b537',water:'#247fbd'},gray={blue:'#a7adb7',red:'#b1a3a3',green:'#a6b0a7',yellow:'#b8b4a1',water:'#71868f'};
    let loss=data.loss;const max=replayHeatScale(data.deaths);el.width=data.w*12;el.height=data.h*12;
-   function draw(){const f=data.frames[Number(seek.value)];for(let i=0;i<f.colors.length;i++){ctx.fillStyle=(loss?gray:colors)[f.colors[i]]||'#777';ctx.fillRect(i%data.w*12,Math.floor(i/data.w)*12,12,12);}for(const c of data.cities){ctx.fillStyle=loss?'#dce0df':'#fff5ab';ctx.fillRect(c.x*12+4,c.y*12+4,5,5);}if(loss)paintReplayDeaths(ctx,12,data.w,data.h,data.deaths,f,max);lossBtn.textContent=loss?'🗺️ Карта захватов':'☠️ Карта потерь';status.textContent='Круг '+f.round+' · Погибло '+(f.deaths||0)+' · Кадр '+(Number(seek.value)+1)+' из '+data.frames.length;}
+   function draw(){const f=data.frames[Number(seek.value)],step=12;for(let i=0;i<f.colors.length;i++){ctx.fillStyle=(loss?gray:colors)[f.colors[i]]||'#777';ctx.fillRect(i%data.w*step,Math.floor(i/data.w)*step,step,step);}if(loss)paintReplayDeaths(ctx,step,data.w,data.h,data.deaths,f,max);const map=new Map(data.cells.map(q=>[q.x+','+q.y,q]));ctx.save();for(const q of data.cells)for(const d of [[1,0],[0,1]]){const z=map.get((q.x+d[0])+','+(q.y+d[1]));if(!z||z.region===q.region)continue;ctx.beginPath();ctx.moveTo((q.x+(d[0]?1:0))*step,(q.y+(d[1]?1:0))*step);ctx.lineTo((q.x+1)*step,(q.y+1)*step);ctx.strokeStyle=q.owner!==z.owner?'rgba(255,255,255,.92)':'rgba(20,35,48,.75)';ctx.lineWidth=q.owner!==z.owner?2:1;ctx.stroke();}for(const c of data.cities){const x=(c.x+.5)*step,y=(c.y+.5)*step;ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fillStyle=loss?'#f3f0e9':'#ffe26f';ctx.fill();ctx.strokeStyle='#4b3512';ctx.stroke();ctx.font='bold 8px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=2.5;ctx.strokeStyle='rgba(10,18,26,.9)';ctx.strokeText(c.name,x+6,y);ctx.fillStyle='#fff7d4';ctx.fillText(c.name,x+6,y);}for(const m of f.moves||[]){const x1=(m.fromX+.5)*step,y1=(m.fromY+.5)*step,x2=(m.toX+.5)*step,y2=(m.toY+.5)*step,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);if(len<2)continue;const ux=dx/len,uy=dy/len;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-ux*2,y2-uy*2);ctx.strokeStyle=colors[m.side]||'#fff';ctx.lineWidth=2.5;ctx.setLineDash(m.offensive?[]:[6,4]);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-ux*5-uy*3,y2-uy*5+ux*3);ctx.lineTo(x2-ux*5+uy*3,y2-uy*5-ux*3);ctx.closePath();ctx.fillStyle=colors[m.side]||'#fff';ctx.fill();}ctx.restore();lossBtn.textContent=loss?'🗺️ Карта захватов':'☠️ Карта потерь';status.textContent='Круг '+f.round+' · Погибло '+(f.deaths||0)+' · Перемещений '+((f.moves||[]).length)+' · Кадр '+(Number(seek.value)+1)+' из '+data.frames.length;}
    seek.oninput=draw;lossBtn.onclick=()=>{loss=!loss;draw();};draw();let t=null;document.getElementById('play').onclick=()=>{if(t){clearInterval(t);t=null;return;}t=setInterval(()=>{seek.value=(Number(seek.value)+1)%data.frames.length;draw();},600);};<\/script></body></html>`;
    saveBlob(new Blob([html],{type:'text/html;charset=utf-8'}),'posle-sabvarii-replay.html');
    if($('replayExportStatus'))$('replayExportStatus').textContent='Автономный HTML-повтор скачан: его можно открыть через браузер.';
