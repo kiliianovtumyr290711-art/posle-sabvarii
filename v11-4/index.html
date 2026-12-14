@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.11)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.12)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.11: automatic, local, private saves. No backend and no account required.
+// V11.4.12: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -339,7 +339,7 @@ function restoreSavedGame(entry=null){
  if(!saved||!saved.g||!['setup','battle'].includes(saved.g.phase)||!['duel','triple','quad'].includes(saved.gameMode))return false;
  try{
   clearTimeout(saveTimer);gameHasOpened=false;gameMode=saved.gameMode;difficulty=saved.difficulty||'medium';
-  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];repairInputState((saved.version||0)<5);repairIllegalHires();repairRecruitReadiness((saved.version||0)<6);
+  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];g.movements||=[];repairInputState((saved.version||0)<5);repairIllegalHires();repairRecruitReadiness((saved.version||0)<6);
   for(const side of activeSides())for(const k of ['berserk','catapult','necromancer','mole']){if(g.remaining?.[side]&&g.remaining[side][k]===undefined)g.remaining[side][k]=g.phase==='setup'?Math.max(0,STOCK[k]-troops(side).filter(u=>u.kind===k).length):0;}
   currentMatchId=saved.id||makeMatchId();selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
   const repaired=repairGoalState();
@@ -633,7 +633,7 @@ function makeGame(){
    goalHistory[side]=[...targets[side]];
    previous[side]=[...targets[side]];
  }
- return {diplomacy:{rulers:randomRulers(),relations:{'blue:red':'neutral','blue:green':'neutral','red:green':'neutral','blue:yellow':'neutral','red:yellow':'neutral','green:yellow':'neutral'},covert:{blue:false,red:false,green:false,yellow:false},covertUntil:{blue:0,red:0,green:0,yellow:0},covertTargets:{blue:[],red:[],green:[],yellow:[]},secretAlliances:{},pendingOffers:{},pendingUltimatums:{},aggressions:{},truceUntil:{},peacePromises:{},violations:{},reputation:{blue:0,red:0,green:0,yellow:0},pairTrust:{},demilitarized:[],pendingDMZ:{},armyDirectives:{},ultimatumRound:{blue:0,red:0,green:0,yellow:0},lastUltimatumTo:{},publicReactions:{},campaignTargets:{red:null,green:null,yellow:null},dialogueMemory:{red:[],green:[],yellow:[]},phraseCycle:{},intrigueTargets:{red:null,green:null,yellow:null},intrigueLog:[],messages:[],unread:{red:0,green:0,yellow:0,public:0},lastInitiative:{red:0,green:0,yellow:0},incidents:[],recentReplies:{red:[],green:[],yellow:[]},trust:{red:0,green:0,blue:0,yellow:0},lastPublicRound:0},pendingUltimatum:null,pendingCatapult:[],history:[],deaths:[],deathSummaryShown:false,relocations:[],pendingHire:null,usedHire:{blue:[],red:[],green:[],yellow:[]},cells,cities,tents,units:[],gold:{blue:START_GOLD,red:START_GOLD,green:START_GOLD,yellow:START_GOLD},remaining:{blue:{...STOCK},red:{...STOCK},green:{...STOCK},yellow:{...STOCK}},phase:'setup',turn:'blue',actors:{blue:[],red:[],green:[],yellow:[]},round:1,nextId:1,log:[],winner:null,goals:targets,goalHistory,objectiveProgress,goalDecided:[],goalContinuation:false,goalFinished:false,captureCounts:{blue:{cities:0,tents:0},red:{cities:0,tents:0},green:{cities:0,tents:0},yellow:{cities:0,tents:0}}};
+ return {diplomacy:{rulers:randomRulers(),relations:{'blue:red':'neutral','blue:green':'neutral','red:green':'neutral','blue:yellow':'neutral','red:yellow':'neutral','green:yellow':'neutral'},covert:{blue:false,red:false,green:false,yellow:false},covertUntil:{blue:0,red:0,green:0,yellow:0},covertTargets:{blue:[],red:[],green:[],yellow:[]},secretAlliances:{},pendingOffers:{},pendingUltimatums:{},aggressions:{},truceUntil:{},peacePromises:{},violations:{},reputation:{blue:0,red:0,green:0,yellow:0},pairTrust:{},demilitarized:[],pendingDMZ:{},armyDirectives:{},ultimatumRound:{blue:0,red:0,green:0,yellow:0},lastUltimatumTo:{},publicReactions:{},campaignTargets:{red:null,green:null,yellow:null},dialogueMemory:{red:[],green:[],yellow:[]},phraseCycle:{},intrigueTargets:{red:null,green:null,yellow:null},intrigueLog:[],messages:[],unread:{red:0,green:0,yellow:0,public:0},lastInitiative:{red:0,green:0,yellow:0},incidents:[],recentReplies:{red:[],green:[],yellow:[]},trust:{red:0,green:0,blue:0,yellow:0},lastPublicRound:0},pendingUltimatum:null,pendingCatapult:[],history:[],movements:[],deaths:[],deathSummaryShown:false,relocations:[],pendingHire:null,usedHire:{blue:[],red:[],green:[],yellow:[]},cells,cities,tents,units:[],gold:{blue:START_GOLD,red:START_GOLD,green:START_GOLD,yellow:START_GOLD},remaining:{blue:{...STOCK},red:{...STOCK},green:{...STOCK},yellow:{...STOCK}},phase:'setup',turn:'blue',actors:{blue:[],red:[],green:[],yellow:[]},round:1,nextId:1,log:[],winner:null,goals:targets,goalHistory,objectiveProgress,goalDecided:[],goalContinuation:false,goalFinished:false,captureCounts:{blue:{cities:0,tents:0},red:{cities:0,tents:0},green:{cities:0,tents:0},yellow:{cities:0,tents:0}}};
  }
   // A single source of truth for terrain rules. Ground units, including the
   // airplane when parked, never appear on water. Only the waterman can occupy
@@ -1159,18 +1159,19 @@ function attackShieldGuard(v){
  if(!shieldVolley)return shieldGuard(v);
  return shieldVolley.guards.find(q=>q.side===v.side&&range(q,v)<=1&&g.units.includes(q.unit))?.unit;
 }
-function damage(v,{ranged=false,ignoreShield=false,shieldOnly=false,artillery=false}={}){
+let damageSourceSide=null;
+function damage(v,{ranged=false,ignoreShield=false,shieldOnly=false,artillery=false,attackerSide=null}={}){
  if(!v||v.buried||!g.units.includes(v))return false;
  if(v.kind==='waterman'&&ranged&&cell(v.x,v.y)?.terrain==='water')return false;
  if(ranged&&!ignoreShield){const guard=attackShieldGuard(v);if(guard&&blockShield(guard))return false;}
  if(shieldOnly)return false;
  v.hp-=artillery&&IS_SHIP(v.kind)?Math.max(1,v.hp):1;
- if(v.hp<=0){removeUnit(v);log('☠️ '+TYPES[v.kind].name+' уничтожен.');return true;}return false;
+ if(v.hp<=0){removeUnit(v,attackerSide||damageSourceSide);log('☠️ '+TYPES[v.kind].name+' уничтожен.');return true;}return false;
 }
 
-function removeUnit(u){ if(!g.units.includes(u))return; if(g.phase==='battle'){
-   const site=cell(u.x,u.y);g.deaths.push({x:u.x,y:u.y,region:site?.region??-1,side:u.side,kind:u.kind,round:g.round,temporary:u.raisedBy!=null});
- } if(IS_SHIP(u.kind))for(const id of [...(u.crew||[])]){const passenger=g.units.find(v=>v.id===id);if(passenger){passenger.boarded=null;if(passenger.kind==='waterman'){const rescue=shipCells(u).flatMap(p=>[[p.x,p.y],[p.x+1,p.y],[p.x-1,p.y],[p.x,p.y+1],[p.x,p.y-1]]).find(([x,y])=>cell(x,y)?.terrain==='water'&&(!occ(x,y)||occ(x,y)?.id===u.id));if(rescue){passenger.x=rescue[0];passenger.y=rescue[1];passenger.moved=true;passenger.acted=true;continue;}}removeUnit(passenger);}} if(u.boarded){const ship=g.units.find(v=>v.id===u.boarded);if(ship)ship.crew=(ship.crew||[]).filter(id=>id!==u.id);} const i=g.units.findIndex(z=>z.id===u.id); if(i>=0) g.units.splice(i,1); if(selected===u.id) selected=null; for(const v of [...g.units])if(v.raisedBy===u.id)removeUnit(v); refreshPaint(); }
+function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; if(g.phase==='battle'){
+   const site=cell(u.x,u.y);g.deaths.push({x:u.x,y:u.y,region:site?.region??-1,side:u.side,killerSide:killerSide||null,kind:u.kind,round:g.round,temporary:u.raisedBy!=null});
+ } if(IS_SHIP(u.kind))for(const id of [...(u.crew||[])]){const passenger=g.units.find(v=>v.id===id);if(passenger){passenger.boarded=null;if(passenger.kind==='waterman'){const rescue=shipCells(u).flatMap(p=>[[p.x,p.y],[p.x+1,p.y],[p.x-1,p.y],[p.x,p.y+1],[p.x,p.y-1]]).find(([x,y])=>cell(x,y)?.terrain==='water'&&(!occ(x,y)||occ(x,y)?.id===u.id));if(rescue){passenger.x=rescue[0];passenger.y=rescue[1];passenger.moved=true;passenger.acted=true;continue;}}removeUnit(passenger,killerSide);}} if(u.boarded){const ship=g.units.find(v=>v.id===u.boarded);if(ship)ship.crew=(ship.crew||[]).filter(id=>id!==u.id);} const i=g.units.findIndex(z=>z.id===u.id); if(i>=0) g.units.splice(i,1); if(selected===u.id) selected=null; for(const v of [...g.units])if(v.raisedBy===u.id)removeUnit(v,killerSide); refreshPaint(); }
  function refreshPaint(){
   // Occupation is persistent: don't erase paint just because a soldier moved or died.
   // Capturing a city changes the base owner, but occupied cells still carry their last color.
@@ -1309,15 +1310,15 @@ function catapultTargets(u){
 function scheduleCatapult(u,o){
  g.pendingCatapult||=[];
  if(g.pendingCatapult.some(p=>p.unitId===u.id))return false;
- g.pendingCatapult.push({unitId:u.id,side:u.side,x:o.x,y:o.y,impactRound:g.round+1});
+ g.pendingCatapult.push({unitId:u.id,side:u.side,x:o.x,y:o.y,impactRound:g.round+1,impactSide:u.side});
  u.cd=3;u.recovery=3;u.acted=true;u.moved=true;
  log('🎯 '+nameSide(u.side)+': катапульта отметила X-зону. Удар в круге '+(g.round+1)+'.');
  return true;
 }
-function resolveCatapults(){
+function resolveCatapults(side){
  g.pendingCatapult||=[];
- const due=g.pendingCatapult.filter(p=>p.impactRound<=g.round);
- g.pendingCatapult=g.pendingCatapult.filter(p=>p.impactRound>g.round);
+ const due=g.pendingCatapult.filter(p=>(p.impactSide||p.side)===side&&p.impactRound<=g.round);
+ g.pendingCatapult=g.pendingCatapult.filter(p=>!((p.impactSide||p.side)===side&&p.impactRound<=g.round));
  for(const p of due){
   const prior=shieldVolley;
   shieldVolley={spent:new Set(),guards:g.units.filter(q=>q.kind==='shield'&&q.shield>0&&!q.boarded&&!q.buried).map(q=>({id:q.id,side:q.side,x:q.x,y:q.y,unit:q}))};
@@ -1328,7 +1329,7 @@ function resolveCatapults(){
     const v=occ(x,y);
     if(!v||v.side===p.side||isAlly(p.side,v.side)||truceActive(p.side,v.side)||demilitarizedHere(p.side,x,y))continue;
     registerSecretAttack(source,{x,y,type:'melee'});
-    damage(v,{ranged:true,artillery:true});hits++;
+    damage(v,{ranged:true,artillery:true,attackerSide:p.side});hits++;
    }
   }finally{shieldVolley=prior;}
   log('💥 '+nameSide(p.side)+': катапульта — попадание в отмеченную зону, целей '+hits+'.');
@@ -1510,9 +1511,18 @@ function hitDarkKnightAndRepel(attacker,defender,from){
  return true;
 }
 function useAction(u,o){
- const prior=shieldVolley;
+ const prior=shieldVolley,priorDamageSide=damageSourceSide;
+ const from=u?{x:u.x,y:u.y}:null,destination=o?cell(o.x,o.y):null,destinationOwner=destination?(destination.paint||destination.owner):null;
  shieldVolley={spent:new Set(),guards:g.units.filter(q=>q.kind==='shield'&&q.shield>0&&!q.boarded&&!q.buried).map(q=>({id:q.id,side:q.side,x:q.x,y:q.y,unit:q}))};
- try{return useActionImpl(u,o);}finally{shieldVolley=prior;}
+ damageSourceSide=u?.side||null;
+ try{
+   const done=useActionImpl(u,o);
+   if(done&&from&&u&&g.units.includes(u)&&(u.x!==from.x||u.y!==from.y)){
+     g.movements||=[];g.movements.push({round:g.round,side:u.side,kind:u.kind,id:u.id,fromX:from.x,fromY:from.y,toX:u.x,toY:u.y,offensive:destinationOwner!=null&&destinationOwner!==u.side&&!isAlly(u.side,destinationOwner)});
+     if(g.movements.length>4000)g.movements.splice(0,g.movements.length-4000);
+   }
+   return done;
+ }finally{shieldVolley=prior;damageSourceSide=priorDamageSide;}
 }
 function useActionImpl(u,o){
   if(!u||!o||!actorAvailable(u)||!movementCombatAllowed(u,o))return false;
@@ -1735,7 +1745,7 @@ function summonCount(u){
 }
  function processTurnStart(side){
   g.turn=side; g.actors[side]=[];g.usedHire[side]=[];reconcileWarTreaties();expireRaised();
-  if(side==='blue')resolveCatapults();
+  resolveCatapults(side);
   for(const u of [...troops(side)]){
     if(!g.units.includes(u))continue;
     u.moved=false;u.acted=false;u.berserkChain=false;u.shipSteps=0;u.stunnedThisTurn=false;u.waitReason='';u.recoveryThisTurn=0;u.restThisTurn=0;u.sabSteps=0;
