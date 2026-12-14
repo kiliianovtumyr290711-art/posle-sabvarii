@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.9)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.10)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.9: automatic, local, private saves. No backend and no account required.
+// V11.4.10: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -324,7 +324,7 @@ function writeArchive(payload){
 function saveGameNow(){
  if(!g||!gameHasOpened||!currentMatchId)return false;
  clearTimeout(saveTimer);saveTimer=null;
- const payload={id:currentMatchId,version:5,gameMode,difficulty,gameHasOpened:true,selected,mode,zoom,setupKind,mortalityVisible,goalsVisible,
+ const payload={id:currentMatchId,version:6,gameMode,difficulty,gameHasOpened:true,selected,mode,zoom,setupKind,mortalityVisible,goalsVisible,
   battleAlerts,savedAt:Date.now(),g:{...g,frontCache:null}};
  const indicator=$('saveIndicator');
  if(writeArchive(payload)){savedAt=payload.savedAt;saveBlocked=false;if(indicator)indicator.textContent='💾 Партия сохранена';return true;}
@@ -339,7 +339,7 @@ function restoreSavedGame(entry=null){
  if(!saved||!saved.g||!['setup','battle'].includes(saved.g.phase)||!['duel','triple','quad'].includes(saved.gameMode))return false;
  try{
   clearTimeout(saveTimer);gameHasOpened=false;gameMode=saved.gameMode;difficulty=saved.difficulty||'medium';
-  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];repairInputState((saved.version||0)<5);repairIllegalHires();
+  init();g=saved.g;g.frontCache=null;g.relocations||=[];g.goalDecided||=[];migrateShields();g.diplomacy.allianceAlerts||={};g.pendingCatapult||=[];repairInputState((saved.version||0)<5);repairIllegalHires();repairRecruitReadiness((saved.version||0)<6);
   for(const side of activeSides())for(const k of ['berserk','catapult','necromancer','mole']){if(g.remaining?.[side]&&g.remaining[side][k]===undefined)g.remaining[side][k]=g.phase==='setup'?Math.max(0,STOCK[k]-troops(side).filter(u=>u.kind===k).length):0;}
   currentMatchId=saved.id||makeMatchId();selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
   const repaired=repairGoalState();
@@ -2186,6 +2186,17 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
      repaired++;
    }
    if(repaired){g.frontCache=null;refreshPaint();log('🛠 Исправлены ошибочные точки появления наёмников: '+repaired+'.');}
+   return repaired;
+ }
+ function repairRecruitReadiness(legacy=false){
+   if(!legacy)return 0;
+   let repaired=0;
+   for(const u of g.units){
+     if(u.hiredRound==null)continue;
+     const correct=Number(u.hiredRound)+2;
+     if((u.readyRound||0)<correct){u.readyRound=correct;u.moved=true;u.acted=true;u.waitReason='Новобранец отдыхает полный круг';repaired++;}
+   }
+   if(repaired)log('🕒 Восстановлен полный круг отдыха для новых бойцов: '+repaired+'.');
    return repaired;
  }
  function hire(side,kind,cityId,placement=null){
