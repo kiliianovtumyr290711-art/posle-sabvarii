@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.13)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.14)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.13: automatic, local, private saves. No backend and no account required.
+// V11.4.14: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -2333,15 +2333,24 @@ function updateRecruitQueue(){
    }
    c.restore();
  }
-  function mortalityListHtml(compact=false,list=g.deaths||[]){
-   const st=mortalityCounts(list);const active=activeSides();const sides=active.map(side=>`<span class="mortality-chip">${EM[side]} ${nameSide(side)} потеряли: ${st.sides[side]||0}</span>`).join('');
+  function lossKindsHtml(list){
+   const counts={};for(const d of list)counts[d.kind]=(counts[d.kind]||0)+1;
+   const rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+   return rows.length?rows.map(([kind,n])=>`<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 7px;margin:3px;border-radius:9px;background:rgba(255,255,255,.08)">${ICONS[kind]||'⚔️'} ${escapeHtml(TYPES[kind]?.name||kind)} <b style="font-size:16px;color:#ffe29a">${n}</b></span>`).join(''):'<span class="tiny">Потерь нет</span>';
+ }
+ function mortalityDetailsHtml(list=g.deaths||[]){
+   const active=activeSides(),st=mortalityCounts(list);
+   const totals=active.map(side=>{const losses=list.filter(d=>d.side===side);return `<section style="padding:10px;margin:7px 0;border:1px solid rgba(255,226,154,.35);border-radius:12px;background:rgba(15,29,44,.72)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${EM[side]} ${nameSide(side)}</strong><b style="font-size:25px;color:#ffe29a">−${losses.length}</b></div><div style="margin-top:5px">${lossKindsHtml(losses)}</div></section>`;}).join('');
    const pairs=[];for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
-     const a=active[i],b=active[j],lostA=list.filter(d=>d.side===a&&d.killerSide===b).length,lostB=list.filter(d=>d.side===b&&d.killerSide===a).length;
-     pairs.push(`<div class="mortality-region-row"><span>${EM[a]} против ${EM[b]}</span><strong>${nameSide(a)}: −${lostA} · ${nameSide(b)}: −${lostB}</strong></div>`);
+     const a=active[i],b=active[j],lostA=list.filter(d=>d.side===a&&d.killerSide===b),lostB=list.filter(d=>d.side===b&&d.killerSide===a);
+     pairs.push(`<section style="padding:10px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.055)"><h4 style="margin:0 0 7px">${EM[a]} ${nameSide(a)} ↔ ${EM[b]} ${nameSide(b)}</h4><div style="display:grid;grid-template-columns:1fr;gap:7px"><div><b>${nameSide(a)} потеряли: <span style="font-size:21px;color:#ffb0a8">−${lostA.length}</span></b><div>${lossKindsHtml(lostA)}</div></div><div><b>${nameSide(b)} потеряли: <span style="font-size:21px;color:#ffb0a8">−${lostB.length}</span></b><div>${lossKindsHtml(lostB)}</div></div></div></section>`);
    }
-   const unknown=list.filter(d=>!d.killerSide).length;
-   const rows=g.cities.map(c=>({name:c.name,n:st.regions.get(c.id)||0})).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'ru'));
-   return `<h3>☠️ Общие потери: ${st.total}</h3><div class="mortality-filters">${sides}</div><h3 style="margin-top:12px">Потери в войнах между странами</h3><div class="mortality-region-list">${pairs.join('')}</div>${unknown?'<div class="tiny">Старые записи без указанного противника: '+unknown+'. Они учтены в общих потерях.</div>':''}<div class="tiny">Каждый сектор: 2×2 клетки. Красный цвет показывает относительное число потерь.</div><div class="mortality-legend"></div><div class="tiny">Меньше потерь ← → больше потерь</div>${compact?'':`<h3 style="margin-top:12px">Потери по областям</h3><div class="mortality-region-list">${rows.map(r=>`<div class="mortality-region-row"><span>${escapeHtml(r.name)}</span><strong>${r.n}</strong></div>`).join('')}</div>`}`;
+   const unknown=list.filter(d=>!d.killerSide);
+   return `<h3>📊 Общие потери — ${st.total}</h3>${totals}<h3 style="margin-top:14px">⚔️ Потери в отдельных войнах</h3>${pairs.join('')}${unknown.length?`<section style="padding:9px;border-radius:10px;background:rgba(255,190,90,.1)"><b>Без установленного противника: ${unknown.length}</b><div>${lossKindsHtml(unknown)}</div><div class="tiny">Это смерти, записанные старыми версиями игры или не связанные с атакой другой страны.</div></section>`:''}`;
+ }
+ function mortalityListHtml(compact=false,list=g.deaths||[]){
+   const st=mortalityCounts(list),rows=g.cities.map(c=>({name:c.name,n:st.regions.get(c.id)||0})).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'ru'));
+   return mortalityDetailsHtml(list)+`<div class="tiny" style="margin-top:10px">Каждый сектор карты: 2×2 клетки. Красный цвет показывает относительное число потерь.</div><div class="mortality-legend"></div><div class="tiny">Меньше потерь ← → больше потерь</div>${compact?'':`<h3 style="margin-top:12px">Потери по областям</h3><div class="mortality-region-list">${rows.map(r=>`<div class="mortality-region-row"><span>${escapeHtml(r.name)}</span><strong style="font-size:18px">${r.n}</strong></div>`).join('')}</div>`}`;
  }
  function updateMortalityPanel(){const p=$('mortalityPanel');if(!p)return;p.style.display=mortalityVisible?'block':'none';if(mortalityVisible)p.innerHTML=mortalityListHtml();}
  function toggleMortality(){mortalityVisible=!mortalityVisible;render();toast(mortalityVisible?'☠️ Показаны реальные потери по секторам':'Карта смертности скрыта');}
@@ -2500,10 +2509,10 @@ function updateRecruitQueue(){
  function historyView(){
    stopReplay();const frames=replayFrames(),deaths=(g.deaths||[]).slice(),max=replayHeatScale(deaths);replayLossVisible=false;
    if(!frames.length){toast('Сначала начни партию, чтобы появилась история.');return;}
-   $('modalInner').innerHTML=`<h2>🎞 История матча</h2><p>Сплошные стрелки — наступление на чужую территорию. Пунктирные — передвижение по своей территории. Карта разделена на реальные области; города подписаны.</p><button class="btn sec" id="replayLossToggle" style="width:100%;margin-bottom:8px">☠️ Показать карту потерь и статистику</button><div id="replayLossStats" class="mortality-panel" style="display:none"></div><canvas id="historyCanvas" class="mini-game-map"></canvas><p id="historyRound" class="tiny"></p><div class="replay-actions"><button class="btn pri" id="replayPlay">▶ Смотреть</button><input id="replaySlider" type="range" min="0" max="${frames.length-1}" value="0" step="1"><button class="btn sec" id="replayClose">Закрыть</button></div><div class="replay-actions" style="margin-top:9px"><button class="btn pri" id="replayExportVideo">💾 Сохранить видео (WebM)</button><button class="btn sec" id="replayExportHTML">📄 Сохранить повтор (HTML)</button></div><div class="replay-export-status" id="replayExportStatus"></div>`;
+   $('modalInner').innerHTML=`<h2>🎞 История матча</h2><p>Сплошные стрелки — наступление на чужую территорию. Пунктирные — передвижение по своей территории. Карта разделена на реальные области; города подписаны.</p><button class="btn sec" id="replayLossToggle" style="width:100%;margin-bottom:8px">☠️ Показать карту потерь</button><button class="btn pri" id="replayLossDetailsBtn" style="display:none;width:100%;margin-bottom:8px">📊 Общие потери</button><div id="replayLossStats" class="mortality-panel" style="display:none"></div><canvas id="historyCanvas" class="mini-game-map"></canvas><p id="historyRound" class="tiny"></p><div class="replay-actions"><button class="btn pri" id="replayPlay">▶ Смотреть</button><input id="replaySlider" type="range" min="0" max="${frames.length-1}" value="0" step="1"><button class="btn sec" id="replayClose">Закрыть</button></div><div class="replay-actions" style="margin-top:9px"><button class="btn pri" id="replayExportVideo">💾 Сохранить видео (WebM)</button><button class="btn sec" id="replayExportHTML">📄 Сохранить повтор (HTML)</button></div><div class="replay-export-status" id="replayExportStatus"></div>`;
    $('modal').classList.add('show');
-   const slider=$('replaySlider');const redraw=()=>{const f=frames[Number(slider.value)];snapshotImage($('historyCanvas'),f,replayLossVisible,deaths,max);$('replayLossToggle').textContent=replayLossVisible?'🗺️ Вернуть карту захватов':'☠️ Показать карту потерь и статистику';$('replayLossToggle').classList.toggle('active',replayLossVisible);const stats=$('replayLossStats');stats.style.display=replayLossVisible?'block':'none';if(replayLossVisible)stats.innerHTML=mortalityListHtml(true,deaths.slice(0,Number.isFinite(f.deaths)?f.deaths:deaths.length));$('historyRound').textContent='Круг '+f.round+' из '+frames.at(-1).round+' · ☠️ Потери: '+replayDeathSectors(deaths,f).total+' · '+Object.entries(f.unitCounts).map(([k,v])=>EM[k]+' '+v).join(' · ')+' · цели: '+(f.goals?.blue||[]).map((id,i)=>(i+1)+'. '+g.cities[id].name).join(', ');};
-   slider.oninput=redraw;$('replayLossToggle').onclick=()=>{replayLossVisible=!replayLossVisible;redraw();};redraw();
+   const slider=$('replaySlider');let replayDetailsVisible=false;const redraw=()=>{const f=frames[Number(slider.value)],visibleDeaths=deaths.slice(0,Number.isFinite(f.deaths)?f.deaths:deaths.length);snapshotImage($('historyCanvas'),f,replayLossVisible,deaths,max);$('replayLossToggle').textContent=replayLossVisible?'🗺️ Вернуть карту захватов':'☠️ Показать карту потерь';$('replayLossToggle').classList.toggle('active',replayLossVisible);const detailsBtn=$('replayLossDetailsBtn'),stats=$('replayLossStats');detailsBtn.style.display=replayLossVisible?'block':'none';detailsBtn.textContent=replayDetailsVisible?'📊 Скрыть общие потери':'📊 Общие потери';stats.style.display=replayLossVisible&&replayDetailsVisible?'block':'none';if(replayLossVisible&&replayDetailsVisible)stats.innerHTML=mortalityDetailsHtml(visibleDeaths);$('historyRound').textContent='Круг '+f.round+' из '+frames.at(-1).round+' · ☠️ Потери: '+replayDeathSectors(deaths,f).total+' · '+Object.entries(f.unitCounts).map(([k,v])=>EM[k]+' '+v).join(' · ')+' · цели: '+(f.goals?.blue||[]).map((id,i)=>(i+1)+'. '+g.cities[id].name).join(', ');};
+   slider.oninput=redraw;$('replayLossToggle').onclick=()=>{replayLossVisible=!replayLossVisible;if(!replayLossVisible)replayDetailsVisible=false;redraw();};$('replayLossDetailsBtn').onclick=()=>{replayDetailsVisible=!replayDetailsVisible;redraw();};redraw();
    $('replayPlay').onclick=()=>{if(replayTimer!==null){stopReplay();$('replayPlay').textContent='▶ Смотреть';return;}slider.value='0';redraw();$('replayPlay').textContent='⏸ Пауза';replayTimer=setInterval(()=>{if(!document.getElementById('replaySlider')){stopReplay();return;}const v=Number(slider.value);if(v>=frames.length-1){stopReplay();$('replayPlay').textContent='▶ Повторить';return;}slider.value=String(v+1);redraw();},600);};
    $('replayClose').onclick=()=>{stopReplay();$('modal').classList.remove('show');};$('replayExportVideo').onclick=exportReplayVideo;$('replayExportHTML').onclick=exportReplayHTML;
  }
