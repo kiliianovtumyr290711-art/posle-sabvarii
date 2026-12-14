@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.4.14)</title>
+<title>После Сабварии — ИГРАТЬ (V11.4.15)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -302,7 +302,7 @@ let zoom=1; // CSS scaling; canvas resolution and click coordinates stay in map 
 let aiRunning=false; let difficulty='medium'; let gameHasOpened=false, lobbyTab='countries', selectedLobbyMode='triple', selectedLobbyDifficulty='medium'; let mortalityVisible=false, goalsVisible=false; let pinch=null; let preventTapUntil=0; let replayTimer=null;
 let g, selected=null, setupKind='knight', mode='move', toastTimer=0, aiTrace=null;
 
-// V11.4.14: automatic, local, private saves. No backend and no account required.
+// V11.4.15: automatic, local, private saves. No backend and no account required.
 const GAME_SAVE_KEY='posle-sabvarii-archive-v11.3';
 let saveTimer=null,savedAt=0,saveBlocked=false,currentMatchId=null;
 function readArchive(){
@@ -2339,14 +2339,16 @@ function updateRecruitQueue(){
    return rows.length?rows.map(([kind,n])=>`<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 7px;margin:3px;border-radius:9px;background:rgba(255,255,255,.08)">${ICONS[kind]||'⚔️'} ${escapeHtml(TYPES[kind]?.name||kind)} <b style="font-size:16px;color:#ffe29a">${n}</b></span>`).join(''):'<span class="tiny">Потерь нет</span>';
  }
  function mortalityDetailsHtml(list=g.deaths||[]){
-   const active=activeSides(),st=mortalityCounts(list);
+   const active=activeSides(),st=mortalityCounts(list),tracked=list.filter(d=>d.killerSide);
    const totals=active.map(side=>{const losses=list.filter(d=>d.side===side);return `<section style="padding:10px;margin:7px 0;border:1px solid rgba(255,226,154,.35);border-radius:12px;background:rgba(15,29,44,.72)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${EM[side]} ${nameSide(side)}</strong><b style="font-size:25px;color:#ffe29a">−${losses.length}</b></div><div style="margin-top:5px">${lossKindsHtml(losses)}</div></section>`;}).join('');
    const pairs=[];for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
      const a=active[i],b=active[j],lostA=list.filter(d=>d.side===a&&d.killerSide===b),lostB=list.filter(d=>d.side===b&&d.killerSide===a);
+     if(!lostA.length&&!lostB.length)continue;
      pairs.push(`<section style="padding:10px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.055)"><h4 style="margin:0 0 7px">${EM[a]} ${nameSide(a)} ↔ ${EM[b]} ${nameSide(b)}</h4><div style="display:grid;grid-template-columns:1fr;gap:7px"><div><b>${nameSide(a)} потеряли: <span style="font-size:21px;color:#ffb0a8">−${lostA.length}</span></b><div>${lossKindsHtml(lostA)}</div></div><div><b>${nameSide(b)} потеряли: <span style="font-size:21px;color:#ffb0a8">−${lostB.length}</span></b><div>${lossKindsHtml(lostB)}</div></div></div></section>`);
    }
    const unknown=list.filter(d=>!d.killerSide);
-   return `<h3>📊 Общие потери — ${st.total}</h3>${totals}<h3 style="margin-top:14px">⚔️ Потери в отдельных войнах</h3>${pairs.join('')}${unknown.length?`<section style="padding:9px;border-radius:10px;background:rgba(255,190,90,.1)"><b>Без установленного противника: ${unknown.length}</b><div>${lossKindsHtml(unknown)}</div><div class="tiny">Это смерти, записанные старыми версиями игры или не связанные с атакой другой страны.</div></section>`:''}`;
+   const trackedHtml=pairs.length?pairs.join(''):`<section style="padding:12px;border-radius:12px;background:rgba(88,157,214,.12);border:1px solid rgba(125,190,242,.35)"><b>Пока нет новых смертей с записанным противником.</b><div class="tiny">Подсчёт по отдельным войнам начался после обновления. Следующие потери этого матча появятся здесь автоматически.</div></section>`;
+   return `<h3>📊 Общие потери — ${st.total}</h3>${totals}<h3 style="margin-top:14px">⚔️ Точно распределено по войнам: ${tracked.length}</h3>${trackedHtml}${unknown.length?`<section style="padding:11px;margin-top:10px;border-radius:10px;background:rgba(255,190,90,.12);border:1px solid rgba(255,190,90,.28)"><b style="font-size:18px">Старые потери без установленного противника: ${unknown.length}</b><div>${lossKindsHtml(unknown)}</div><div class="tiny">Они полностью учтены в общих потерях, но старая версия игры не сохраняла страну, нанесшую последний удар.</div></section>`:''}`;
  }
  function mortalityListHtml(compact=false,list=g.deaths||[]){
    const st=mortalityCounts(list),rows=g.cities.map(c=>({name:c.name,n:st.regions.get(c.id)||0})).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'ru'));
