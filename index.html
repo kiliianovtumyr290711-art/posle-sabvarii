@@ -154,6 +154,8 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
     • играют <b>3 стороны</b>: синий игрок, красный бот, зелёный бот;<br>
     • диверсант после убийства пропускает <b>2 круга</b>;<br>
     • на город и палатку можно прыгнуть <b>с соседней клетки</b> независимо от обычного хода;<br>
+    • палатка захватывается сразу, как только клетка под ней окрашена в цвет армии;<br>
+    • переход между своими палатками бесплатный: после него боец ещё может сделать обычный ход;<br>
     • щитоносец умирает от ближнего боя, но дальние удары сначала ломают щит; самолёт игнорирует щит;<br>
     • у двуручника показан <b>второй удар</b> за клеткой движения;<br>
     • ходы ботов показываются <b>стрелками</b>; золотой контур обозначает целевую область;<br>
@@ -278,6 +280,16 @@ function saveGameNow(){
    }catch(e){saveBlocked=true;if(indicator)indicator.textContent='⚠️ Автосохранение недоступно';return false;}
  }
 }
+function prepareNewRecruit(unit){
+ if(!unit)return null;
+ // A recruit placed in round N rests only for the remainder of N and is
+ // available at the beginning of its side's turn in round N + 1.
+ unit.hiredRound=g.round;
+ unit.readyRound=g.round+1;
+ unit.moved=true;unit.acted=true;
+ unit.waitReason='Новобранец будет готов в следующем круге';
+ return unit;
+}
 function scheduleSave(){if(!gameHasOpened||!g)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveGameNow,320);}
 function restoreSavedGame(){
  let saved=null;try{saved=JSON.parse(localStorage.getItem(GAME_SAVE_KEY)||'null');}catch(e){return false;}
@@ -285,6 +297,11 @@ function restoreSavedGame(){
  try{
    gameMode=saved.gameMode;difficulty=saved.difficulty||'medium';gameHasOpened=false;
    init();g=saved.g;g.frontCache=null;g.relocations||=[];
+   // Repair only the excessive recruit wait from older saves; other cooldowns
+   // and recovery counters remain untouched.
+   for(const u of g.units||[]){
+    if((u.waitReason||'').includes('Новобранец')&&(u.readyRound||0)>g.round+1)u.readyRound=g.round+1;
+   }
    selected=saved.selected||null;mode=saved.mode||'move';zoom=saved.zoom||1;
    setupKind=saved.setupKind||'knight';mortalityVisible=!!saved.mortalityVisible;
    battleAlerts=saved.battleAlerts||[];aiRunning=false;const logEl=document.getElementById('log');if(logEl)logEl.innerHTML=(g.log||[]).map(x=>'• '+x).join('<br>');
@@ -995,6 +1012,18 @@ function aura(u){
      }
    }
    if(changed)g.territoryVersion=(g.territoryVersion||0)+1;
+   syncTentOwnershipFromGround();
+ }
+
+ function syncTentOwnershipFromGround(){
+  for(const t of g.tents||[]){
+   if(t.broken)continue;
+   const ground=cell(t.x,t.y),side=ground&&(ground.paint||ground.owner);
+   if(!SIDES.includes(side)||t.owner===side)continue;
+   t.owner=side;t.count=0;t.holder=null;
+   if(g.captureCounts?.[side])g.captureCounts[side].tents++;
+   log(EM[side]+' захватили палатку вместе с территорией под ней.');
+  }
  }
 
  function validMoveCell(x,y){ const q=cell(x,y); return q&&q.terrain!=='water'&&q.terrain!=='mountain'&&q.terrain!=='forest'; }
@@ -1045,7 +1074,7 @@ function adjacentRegions(id){
   if(u.kind==='airplane'){ if(u.flight>0){ const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]; for(const [dx,dy] of dirs) for(let s=1;s<=10;s++){const x=u.x+dx*s,y=u.y+dy*s;if(!inb(x,y))break;/* Airplanes fly over water, but cannot end a move on it. */if(cell(x,y)?.terrain==='water')continue;const v=occ(x,y);if(v){if(v.side!==u.side&&!u.airAttack)out.push({x,y,type:'airstrike'});continue;}out.push({x,y,type:'fly'});} } }
   // jump onto adjacent city/tent (aircraft cannot use walking or teleport while in flight)
   if(u.kind!=='airplane')for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){ const x=u.x+dx,y=u.y+dy; if(!inb(x,y)) continue; const t=tentAt(x,y),c=cityAt(x,y),v=occ(x,y); if((t||c)&&(!v||(v.side!==u.side&&!isAlly(u.side,v.side)))) out.push({x,y,type:v?'melee':'move'}); }
-  const t=tentAt(u.x,u.y); if(u.kind!=='airplane'&&t&&t.owner===u.side){const adjacent=adjacentRegions(t.region);for(const ot of g.tents.filter(z=>z.owner===u.side&&adjacent.has(z.region)&&!z.broken&&!occ(z.x,z.y)))out.push({x:ot.x,y:ot.y,type:'teleport'}); }
+  const t=tentAt(u.x,u.y); if(u.kind!=='airplane'&&t&&t.owner===u.side&&u.tentTravelRound!==g.round){const adjacent=adjacentRegions(t.region);for(const ot of g.tents.filter(z=>z.owner===u.side&&adjacent.has(z.region)&&!z.broken&&!occ(z.x,z.y)))out.push({x:ot.x,y:ot.y,type:'teleport'}); }
   return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));
   }
   function dedupe(arr){ const m=new Map(); for(const a of arr) m.set(a.x+','+a.y+','+a.type,a); return [...m.values()]; }
@@ -1102,6 +1131,14 @@ function useAction(u,o){
   if(o?.type==='rotate')return rotateShipFree(u);
   if(!u||u.side!==g.turn||g.winner||!actionable(u,o)||dmzForbidden(u.side,o,u))return false;
   if(!allowsAction(u,o)){if(u.side==='blue')toast('Союзника атаковать нельзя; для скрытого вторжения нужен лимит 2 бойца. Объяви войну публично.');return false;}
+  if(o.type==='teleport'){
+    // Tent travel is free, once per unit per round. It does not consume an
+    // activation and the unit may still move or attack at the destination.
+    const from={x:u.x,y:u.y};u.x=o.x;u.y=o.y;u.tentTravelRound=g.round;
+    aiTrace={from,to:{x:u.x,y:u.y},type:'teleport',side:u.side};
+    log('⛺ '+nameSide(u.side)+': бесплатный переход между палатками.');
+    return true;
+  }
   if(!noteActor(u))return false;
   registerSecretAttack(u,o);
   const from={x:u.x,y:u.y};
@@ -1318,7 +1355,7 @@ function summonCount(u){
         while(opts.length&&spawned<count){
           const p=opts.splice(Math.floor(random()*opts.length),1)[0];
           const n=spawn(side,'knight',p.x,p.y);
-          n.readyRound=g.round+1;n.moved=true;n.acted=true;spawned++;
+          prepareNewRecruit(n);spawned++;
         }
         u.cd=4;u.moved=false;u.acted=false;u.waitReason=''; // after summoning, cooldown never prevents movement
         log(EM[side]+' флагоносец призвал '+spawned+' из '+count+' рыцарей. Перезарядка 4 круга.');
@@ -1351,12 +1388,9 @@ function summonCount(u){
     refreshPaint();
   }
  }
- for(const t of g.tents){if(t.broken)continue;
-  const u=occ(t.x,t.y);
-  if(u&&u.kind!=='airplane'&&u.side!==t.owner){if(t.holder!==u.id){t.holder=u.id;t.count=0;}else t.count++;
-   if(t.count>=2){t.owner=u.side;g.captureCounts[u.side].tents++;t.count=0;t.holder=null;log(EM[u.side]+' заняли палатку.');}
-  }else{t.count=0;t.holder=null;}
- }
+ // No separate two-round timer: the colour of the exact tile below the tent
+ // decides who controls it.
+ syncTentOwnershipFromGround();
 }
  function sideAlive(side){ return g.cities.some(c=>c.owner===side)|| troops(side).length>0; }
  function checkWin(){
@@ -1575,7 +1609,7 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
    if(!opts.length)return false;
    let p=placement?opts.find(q=>q.x===placement.x&&q.y===placement.y):opts[Math.floor(random()*opts.length)];
    if(!p)return false;
-   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;unit.readyRound=g.round+1;unit.moved=true;unit.acted=true;
+   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;prepareNewRecruit(unit);
    g.gold[side]-=TYPES[kind].cost;g.usedHire[side].push(cityId);
    log(EM[side]+' наняли '+TYPES[kind].name+' — '+String.fromCharCode(65+p.x)+(p.y+1));
    return true;
@@ -1612,7 +1646,7 @@ function placeQueuedHire(x,y){
  const h=g.pendingHire;if(!h?.queue?.length)return false;
  const item=h.queue[0];if(!legalRecruit('blue',x,y,item.cityId,item.kind))return false;
  const unit=spawn('blue',item.kind,x,y);if(!unit)return false;
- unit.readyRound=g.round+1;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец будет готов в круге '+unit.readyRound;
+ prepareNewRecruit(unit);
  g.usedHire.blue.push(item.cityId);h.spent-=TYPES[item.kind].cost;h.queue.shift();
  log('🪙 Нанят '+TYPES[item.kind].name+' на '+String.fromCharCode(65+x)+(y+1));
  if(h.queue.length){h.kind=h.queue[0].kind;h.cityId=h.queue[0].cityId;}else g.pendingHire=null;
