@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.5.3)</title>
+<title>После Сабварии — ИГРАТЬ (V11.5.4)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -94,7 +94,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 @media(max-width:740px){.main-menu-screen{align-items:flex-start}.main-menu-content{grid-template-columns:1fr;gap:10px;max-width:530px;margin:clamp(14px,5vh,50px) auto}.main-menu-story{min-height:auto;padding:17px}.main-menu-story .crest{font-size:38px;display:inline}.main-menu-story h1{font-size:32px;margin:4px 0}.main-menu-story p{font-size:12px;margin:5px 0}.main-menu-config{padding:14px}.main-menu-config h2{font-size:21px;margin-bottom:10px}.main-lobby-panel{min-height:170px;padding:12px}.lobby-option{min-height:68px}.lobby-cta{padding:12px}.lobby-bottom button{padding:9px}.main-tabs button{min-height:48px}}
 
 
-/* V11.5.3: more visible shop and unobstructed treaty, saves and injury overlays */
+/* V11.5.4: dormant recruits, instant tent control and grounded-ship cleanup */
 #hireBtn{background:linear-gradient(140deg,#ffe5a0,#f8be5e);color:#32230b;border:2px solid #fff3cd;box-shadow:0 4px 14px #110d0770;font-size:15px;min-height:44px}
 #territoryBtn{border:2px solid #dfb56e;color:#ffe8b6;min-height:44px}
 .save-indicator{position:fixed;z-index:24;top:calc(6px + env(safe-area-inset-top));right:8px;font-size:11px;background:#10293bdc;color:#bcead3;padding:6px 9px;border-radius:9px;pointer-events:none}
@@ -110,13 +110,13 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.5.3</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.5.4</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.5.3</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.5.4</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -1229,6 +1229,33 @@ function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; killerSi
   // Occupation is persistent: don't erase paint just because a soldier moved or died.
   // Capturing a city changes the base owner, but occupied cells still carry their last color.
  }
+ function syncTentOwnership(){
+   if(!g?.tents)return 0;
+   let captured=0;
+   for(const t of g.tents){
+     if(t.broken)continue;
+     const q=cell(t.x,t.y),side=q&&(q.paint||q.owner);
+     t.count=0;t.holder=null;
+     if(!side||side===t.owner)continue;
+     t.owner=side;captured++;
+     if(g.captureCounts?.[side])g.captureCounts[side].tents=(g.captureCounts[side].tents||0)+1;
+     log(EM[side]+' мгновенно заняли палатку вместе с территорией.');
+   }
+   return captured;
+ }
+ function removeGroundedShips(){
+   if(!g?.units)return 0;
+   let removed=0;
+   for(const ship of [...g.units]){
+     if(!IS_SHIP(ship.kind))continue;
+     const footprint=shipCells(ship);
+     if(!footprint.length||!footprint.every(p=>cell(p.x,p.y)&&cell(p.x,p.y).terrain!=='water'))continue;
+     const name=TYPES[ship.kind]?.name||'Корабль';
+     removeUnit(ship);removed++;
+     log('⚓ '+name+' оказался полностью на суше и был снят с карты.');
+   }
+   return removed;
+ }
  function claimLand(u){
    if(!u||u.kind==='airplane'||IS_SHIP(u.kind)||u.boarded||u.buried||cell(u.x,u.y)?.terrain==='water')return;
    const standing=cell(u.x,u.y);if(!standing)return;
@@ -1247,6 +1274,7 @@ function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; killerSi
      }
    }
    if(changed)g.territoryVersion=(g.territoryVersion||0)+1;
+   syncTentOwnership();
  }
 
  function validMoveCell(x,y){ const q=cell(x,y); return q&&q.terrain!=='water'&&q.terrain!=='mountain'&&q.terrain!=='forest'; }
@@ -1864,12 +1892,7 @@ function summonCount(u){
     refreshPaint();
   }
  }
- for(const t of g.tents){if(t.broken)continue;
-  const u=occ(t.x,t.y);
-  if(u&&u.kind!=='airplane'&&u.side!==t.owner){if(t.holder!==u.id){t.holder=u.id;t.count=0;}else t.count++;
-   if(t.count>=2){t.owner=u.side;g.captureCounts[u.side].tents++;t.count=0;t.holder=null;log(EM[u.side]+' заняли палатку.');}
-  }else{t.count=0;t.holder=null;}
- }
+ syncTentOwnership();
 }
  function sideAlive(side){ return g.cities.some(c=>c.owner===side)|| troops(side).length>0; }
  function pendingGoalDecision(){
@@ -2327,7 +2350,8 @@ function updateRecruitQueue(){
  panel.innerHTML=`<strong>🛒 Расстановка: ${ICONS[next.kind]} ${TYPES[next.kind].name}</strong><p style="margin:6px 0">Осталось бойцов: <b>${h.queue.length}</b>. Выбери подсвеченную клетку на карте. Нанятые бойцы начнут действовать со следующего круга.</p><button class="btn sec" id="recruitCancel">Отменить оставшийся найм и вернуть монеты</button>`;
  $('recruitCancel').onclick=cancelRecruitQueue;
 }
- function activeBlueUnit(){return g.units.find(v=>v.id===selected&&v.side==='blue')||null;}
+ function isWaitingRecruit(u){return !!(u&&g?.phase==='battle'&&g.round<(Number(u.readyRound)||0));}
+ function activeBlueUnit(){const u=g.units.find(v=>v.id===selected&&v.side==='blue')||null;return isWaitingRecruit(u)?null:u;}
  function selfPower(u){return abilities(u).find(o=>['takeoff','stomp','summon','rotate','burrow','emerge'].includes(o.type))||null;}
  function activatePowerDirect(){
   const u=activeBlueUnit(); if(!u){toast('Выбери синего бойца.');return;}
@@ -2338,7 +2362,7 @@ function updateRecruitQueue(){
  }
  function renderAbilityPanel(){
   const el=$('abilityPanel');const u=activeBlueUnit();
-  if(g.phase!=='battle'||g.turn!=='blue'||g.winner||!u){el.classList.remove('show');el.innerHTML='';return;}
+  if(g.phase!=='battle'||g.turn!=='blue'||g.winner||!u||isWaitingRecruit(u)){el.classList.remove('show');el.innerHTML='';return;}
   el.classList.add('show');const t=TYPES[u.kind],b=aura(u),ab=abilities(u),moves=walkOptions(u);
   const actionDesc={shield:'Щит защищает бойца и соседей от двух отдельных дальних атак. После второй атаки два полных круга без защиты, затем 2/2. Щитоносец может двигаться. Авиация и ближний бой обходят щит.',catapult:'Катапульта: отметь центр X-зоны до 6 клеток. Красная зона взрывается в начале следующего круга, перед ходом синих. До 5 целей, крайние точки до 7. Три круга неподвижна. При движении не атакует.',necromancer:'Некромант: выбери свободную клетку с погибшим не более 3 кругов назад. Возвращает одного бойца на 5 кругов, бесплатно по лимиту активаций. Перезарядка 4 круга; ходить можно.',mole:u.buried?'Крот под землёй: 1–4 клетки по прямой, через горы и лес, но не воду. До выхода '+Math.max(0,u.buriedUntil-g.round)+' кр. Выход уничтожает бойца сверху, даже своего.':'Крот: диагональный ход. Можно зарыться на 3 круга, затем выйти и двигаться. Перезарядка входа 3 круга.',berserk:'Берсерк: движение по прямой на 1 клетку (с генералом 2). Перепрыгивает через врага на свободную клетку и уничтожает его; первый прыжок только по прямой, следующие — в любом из восьми направлений. Можно продолжать цепочку, пока есть прыжки. Выбор другого бойца или конец хода завершает цепочку.',spearman:'Копьеносец: шаг по прямой или прыжок на 4 клетки и 1 в сторону. Под аурой генерала длинный прыжок — на 5 клеток и 1 в сторону.',saboteur:'Первые три шага — по диагонали только на свободные клетки. Четвёртый — в любом направлении, только им можно атаковать. Все четыре шага подряд. После убийства отдыхает два круга.',waterman:'По суше ходит на 1 клетку, из воды прыгает на 2 клетки также на берег по горизонтали и вертикали; на воде защищён от дальнего боя. Может брать корабль на абордаж.',ship1:'Малый корабль: 4 шага за круг в любую сторону, стрельба по прямой до 4 клеток: на второй три траектории, на четвёртой до пяти, перезарядка 4 круга.',ship2:'Двухместный корабль: 3 диагональных шага за круг, 2 клетки корпуса, 2 пассажира, диагональный выстрел до 3 клеток, перезарядка 3 круга.',ship3:'Большой корабль: 3 клетки корпуса, 3 пассажира, ход до 3 клеток от средней клетки по прямой; стреляет только с борта, перезарядка 4 круга.',archer:'Прицеливание в квадрате 7 × 7 (до 3 клеток в любую сторону). Горы перекрывают стрелы. При движении не атакует.',artillery:'Выбери центр залпа на расстоянии до 3 клеток. Удар плюсом из 5 клеток. При движении не атакует.',musketeer:'Залп по линии до 4 клеток, поражает до 2 врагов. При движении не атакует.',general:'Поддерживает соседние войска. Не может атаковать противников.',darkknight:'Оглушает врагов в радиусе двух клеток. Можно сперва пойти, потом топнуть.',standard:'Начинает подготовку к призыву рыцарей.',airplane:u.flight>0?'Самолёт в воздухе: лети на зелёную клетку (до 10 клеток за действие), оставшееся время полёта указано над ним.':'После взлёта управляй самолётом сразу. Он летает 3 круга, на 4-м садится и перезаряжается 3 круга.'};
   let state=u.kind==='shield'?(u.shield>0?'🛡️ Щит '+u.shield+'/2':'🛡️ Восстановление: '+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)+' полных кр. до готовности') :u.kind==='berserk'&&u.berserkChain?'⚔️ Цепочка прыжков продолжается':u.kind==='saboteur'&&u.sabSteps>0?'🥷 Шаг '+u.sabSteps+'/4 — осталось '+(4-u.sabSteps):blockedReason(u)?'⏸ '+blockedReason(u):remainingCooldown(u)>0?'⏳ Перезарядка: '+remainingCooldown(u)+' кр.':!actorAvailable(u)?'🎯 Лимит активных бойцов исчерпан':u.stun>0?'⚡ Оглушение: '+u.stun:u.skip>0?'⏸ Пропуск хода: '+u.skip:(ab.length?'Способность готова':'Способность недоступна');
@@ -2657,7 +2681,7 @@ function updateRecruitQueue(){
       }
    }
    let threatenedIds=new Set();
-   if(selected){ const u=g.units.find(v=>v.id===selected); if(u){ const visibleOptions=mode==='special'?abilities(u):walkOptions(u);threatenedIds=availableEnemyTargets(u,visibleOptions); for(const o of visibleOptions){ const x=o.x*P,y=o.y*P; let fill='rgba(92,241,105,.28)', stroke='#7bff75'; if(['melee','airstrike','deckraid','deckfight'].includes(o.type) || (['cleave'].includes(o.type)&&occ(o.x,o.y)?.side!==undefined)) {fill='rgba(255,90,90,.3)';stroke='#ff6262';}
+   if(selected){ const u=g.units.find(v=>v.id===selected); if(u&&!isWaitingRecruit(u)){ const visibleOptions=mode==='special'?abilities(u):walkOptions(u);threatenedIds=availableEnemyTargets(u,visibleOptions); for(const o of visibleOptions){ const x=o.x*P,y=o.y*P; let fill='rgba(92,241,105,.28)', stroke='#7bff75'; if(['melee','airstrike','deckraid','deckfight'].includes(o.type) || (['cleave'].includes(o.type)&&occ(o.x,o.y)?.side!==undefined)) {fill='rgba(255,90,90,.3)';stroke='#ff6262';}
       if(['shot','musket','bomb','shipshot','catapultshot','resurrect','burrow','emerge','stomp','summon','takeoff','rotate'].includes(o.type)) {fill='rgba(255,194,73,.32)'; stroke='#ffd060';}
       if(o.type==='teleport'){fill='rgba(255,145,65,.33)'; stroke='#ff9638';}
       ctx.fillStyle=fill; ctx.fillRect(x+3,y+3,P-6,P-6); ctx.strokeStyle=stroke; ctx.lineWidth=3; ctx.strokeRect(x+4,y+4,P-8,P-8);
@@ -2673,19 +2697,21 @@ function updateRecruitQueue(){
      // show shoot grids for shooters
      if(mode==='special') for(const o of abilities(u)){ if(['shot','musket','bomb','shipshot'].includes(o.type)){ const x=o.x*P,y=o.y*P; ctx.strokeStyle='rgba(255,219,100,.85)'; ctx.lineWidth=2; ctx.strokeRect(x+10,y+10,P-20,P-20);} }
    }}
-   for(const u of [...g.units].sort((a,b)=>Number(!!a.buried)-Number(!!b.buried))){ if(u.boarded||u.buried&&u.side!=='blue'&&occ(u.x,u.y))continue; const x=u.x*P+P/2,y=u.y*P+P/2; if(IS_SHIP(u.kind)){const tiles=shipCells(u),cx=(tiles.reduce((a,t)=>a+t.x,0)/tiles.length+.5)*P,cy=(tiles.reduce((a,t)=>a+t.y,0)/tiles.length+.5)*P;const spr=ART_IMAGES[u.kind]?.[u.side];ctx.save();ctx.translate(cx,cy);if(u.orientation==='v')ctx.rotate(Math.PI/2);ctx.fillStyle=COLORS[u.side];ctx.globalAlpha=.25;ctx.fillRect(-tiles.length*P/2,-P*.44,tiles.length*P,P*.88);ctx.globalAlpha=1;if(spr?.naturalWidth){const w=Math.max(P*.9,tiles.length*P*.95),h=P*.85;ctx.drawImage(spr,-w/2,-h/2,w,h);}else{ctx.font='24px serif';ctx.fillText(ICONS[u.kind],0,0);}ctx.strokeStyle=u.id===selected?'#fff58b':'#efeddc';ctx.lineWidth=u.id===selected?4:2;ctx.strokeRect(-tiles.length*P/2,-P*.48,tiles.length*P,P*.96);ctx.restore();if(threatenedIds.has(u.id)){ctx.fillStyle='rgba(255,63,70,.23)';ctx.strokeStyle='#ff5a63';ctx.lineWidth=3;for(const p of tiles){ctx.fillRect(p.x*P+3,p.y*P+3,P-6,P-6);ctx.strokeRect(p.x*P+3,p.y*P+3,P-6,P-6);}}ctx.font='bold 11px sans-serif';ctx.fillStyle='#101f32';ctx.fillRect(cx-17,cy+P*.28,34,13);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('♥'+u.hp+' ⚓'+(u.crew?.length||0)+(remainingCooldown(u)>0?' CD'+remainingCooldown(u):''),cx,cy+P*.55);if(remainingCooldown(u)>0){ctx.fillStyle='#ffde91';ctx.fillText('CD'+remainingCooldown(u),cx,cy-P*.22);}continue;}const stackedBuried=!!(u.buried&&occ(u.x,u.y));const radius=P*.445;
+   for(const u of [...g.units].sort((a,b)=>Number(!!a.buried)-Number(!!b.buried))){ if(u.boarded||u.buried&&u.side!=='blue'&&occ(u.x,u.y))continue; const x=u.x*P+P/2,y=u.y*P+P/2,waiting=isWaitingRecruit(u); if(IS_SHIP(u.kind)){const tiles=shipCells(u),cx=(tiles.reduce((a,t)=>a+t.x,0)/tiles.length+.5)*P,cy=(tiles.reduce((a,t)=>a+t.y,0)/tiles.length+.5)*P;const spr=ART_IMAGES[u.kind]?.[u.side];ctx.save();ctx.translate(cx,cy);if(u.orientation==='v')ctx.rotate(Math.PI/2);ctx.fillStyle=waiting?'#747b80':COLORS[u.side];ctx.globalAlpha=waiting?.55:.25;ctx.fillRect(-tiles.length*P/2,-P*.44,tiles.length*P,P*.88);ctx.globalAlpha=1;ctx.filter=waiting?'grayscale(1) brightness(.62)':'none';if(spr?.naturalWidth){const w=Math.max(P*.9,tiles.length*P*.95),h=P*.85;ctx.drawImage(spr,-w/2,-h/2,w,h);}else{ctx.font='24px serif';ctx.fillText(ICONS[u.kind],0,0);}ctx.filter='none';ctx.strokeStyle=u.id===selected?'#fff58b':waiting?'#9ca1a5':'#efeddc';ctx.lineWidth=u.id===selected?4:2;ctx.strokeRect(-tiles.length*P/2,-P*.48,tiles.length*P,P*.96);ctx.restore();if(threatenedIds.has(u.id)){ctx.fillStyle='rgba(255,63,70,.23)';ctx.strokeStyle='#ff5a63';ctx.lineWidth=3;for(const p of tiles){ctx.fillRect(p.x*P+3,p.y*P+3,P-6,P-6);ctx.strokeRect(p.x*P+3,p.y*P+3,P-6,P-6);}}ctx.font='bold 11px sans-serif';ctx.fillStyle='#101f32';ctx.fillRect(cx-17,cy+P*.28,34,13);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(waiting?'НОВ':('♥'+u.hp+' ⚓'+(u.crew?.length||0)+(remainingCooldown(u)>0?' CD'+remainingCooldown(u):'')),cx,cy+P*.55);if(!waiting&&remainingCooldown(u)>0){ctx.fillStyle='#ffde91';ctx.fillText('CD'+remainingCooldown(u),cx,cy-P*.22);}continue;}const stackedBuried=!!(u.buried&&occ(u.x,u.y));const radius=P*.445;
      ctx.save();ctx.beginPath();ctx.rect(u.x*P,u.y*P,P,P);ctx.clip();
-     if(!stackedBuried){ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=COLORS[u.side];ctx.fill();
+     if(!stackedBuried){ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=waiting?'#747b80':COLORS[u.side];ctx.fill();
      ctx.lineWidth=u.id===selected?2.8:1.6;ctx.strokeStyle=u.id===selected?'#fff58b':'#f5eee2';ctx.stroke();}
+     if(waiting)ctx.filter='grayscale(1) brightness(.62)';
      if(stackedBuried){drawUnitPortrait(ctx,u,x+P*.22,y+P*.22,P*.43);ctx.strokeStyle='#e1b06b';ctx.lineWidth=2;ctx.strokeRect(x+P*.03,y+P*.03,P*.42,P*.42);}else drawUnitPortrait(ctx,u,x,y,P*.81);
+     ctx.filter='none';
      if(threatenedIds.has(u.id)&&!stackedBuried){ctx.fillStyle='rgba(255,61,73,.30)';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ff525d';ctx.lineWidth=3.5;ctx.stroke();}
      if(u.raisedBy!=null&&!stackedBuried){ctx.fillStyle='rgba(219,61,83,.26)';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ff8b9b';ctx.lineWidth=2;ctx.stroke();}
      if(u.kind==='shield'&&u.shield>0){ctx.strokeStyle='#ffde72';ctx.lineWidth=2;ctx.strokeRect(u.x*P+2,u.y*P+2,P-4,P-4);}
-     if(!stackedBuried&&(u.stun>0||u.stunnedThisTurn||u.skip>0||(u.moved&&u.acted))){
-       ctx.fillStyle='rgba(72,80,88,.25)';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+     if(!stackedBuried&&(waiting||u.stun>0||u.stunnedThisTurn||u.skip>0||(u.moved&&u.acted))){
+       ctx.fillStyle=waiting?'rgba(45,50,54,.55)':'rgba(72,80,88,.25)';ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
      }
      if(u.hp>1){ctx.fillStyle='#14202b';ctx.fillRect(u.x*P+P*.69,u.y*P+1,P*.29,P*.32);ctx.fillStyle='#fff';ctx.font='bold '+Math.max(9,Math.floor(P*.29))+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(u.hp),u.x*P+P*.835,u.y*P+P*.17);}
-     const status=remainingCooldown(u)>0?'CD'+remainingCooldown(u):u.restThisTurn>0?'ОТД'+u.restThisTurn:u.channel>0?'ПР'+u.channel:u.kind==='shield'?(u.shield>0?'🛡'+u.shield+'/2':'Щ'+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)):u.raisedBy!=null?'☠'+Math.max(0,u.raisedUntil-g.round):u.buried?'↓'+Math.max(0,u.buriedUntil-g.round):u.stun>0||u.stunnedThisTurn?'СТАН':u.skip>0?'ОТД':u.kind==='airplane'&&u.flight>0?'✈'+u.flight:u.cd>0?'CD'+u.cd:'';
+     const status=waiting?'НОВ':remainingCooldown(u)>0?'CD'+remainingCooldown(u):u.restThisTurn>0?'ОТД'+u.restThisTurn:u.channel>0?'ПР'+u.channel:u.kind==='shield'?(u.shield>0?'🛡'+u.shield+'/2':'Щ'+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)):u.raisedBy!=null?'☠'+Math.max(0,u.raisedUntil-g.round):u.buried?'↓'+Math.max(0,u.buriedUntil-g.round):u.stun>0||u.stunnedThisTurn?'СТАН':u.skip>0?'ОТД':u.kind==='airplane'&&u.flight>0?'✈'+u.flight:u.cd>0?'CD'+u.cd:'';
      if(status&&!stackedBuried){ctx.fillStyle='#14202b';ctx.fillRect(u.x*P+1,u.y*P+P*.72,P-2,P*.27);ctx.fillStyle='#fff';ctx.font='bold '+Math.max(8,Math.floor(P*.25))+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(status,x,u.y*P+P*.855);}
      ctx.restore();
    }
@@ -2745,6 +2771,8 @@ function updateRecruitQueue(){
  function allBluePlaced(){ return Object.values(g.remaining.blue).every(v=>v===0); }
  function repairInputState(legacy=false){
  if(!g)return;
+ removeGroundedShips();
+ syncTentOwnership();
  reconcileWarTreaties();
  repairOccupiedTruces();
  // V11.4.7: sanitize the per-turn activation tracker restored from saves.
@@ -2766,6 +2794,8 @@ function updateRecruitQueue(){
   if(legacy&&u.restThisTurn===undefined)u.restThisTurn=/После диверсии отдых/.test(u.waitReason||'')?Math.max(1,u.skip+1):0;
   if(u.kind==='saboteur'&&(u.sabSteps>=4||u.moved||u.acted))u.sabSteps=0;
  }
+ const chosen=g.units.find(u=>u.id===selected);
+ if(isWaitingRecruit(chosen)){selected=null;mode='move';}
  const lock=sabLocked('blue');if(lock&&g.turn==='blue'&&!sabOptions(lock).length)finishSabSequence(lock);
 }
 function onCell(x,y){ if(!inb(x,y)) return;repairInputState();if(g.relocations?.length){if(!placeRelocation(x,y))toast('🏳️ Выбери свободную СВОЮ клетку для вывода войск.');return;} if(g.pendingUltimatum){updateClaimOverlay();toggleClaimCell(x,y);return;} if(g.pendingHire?.queue?.length && g.phase==='battle' && g.turn==='blue'){if(!placeQueuedHire(x,y))toast('Выбирай свободную безопасную клетку на своей территории; войска не ставятся ближе 2 клеток к чужой границе.');return;} if(g.phase==='setup'){ const u=occ(x,y); if(u&&u.side==='blue'){ selected=u.id; render(); return; } if(g.remaining.blue[setupKind]<=0){ toast('Юнитов этого типа больше нет.'); return;} if(!legalSetup('blue',x,y,setupKind)){ toast('Недопустимая клетка: наземные войска — только суша; корабли — только вода; у границы действует буфер 3 клетки.'); return; } if(!spawn('blue',setupKind,x,y)){toast('Ошибка размещения: выбери подходящую клетку.');return;} g.remaining.blue[setupKind]--; render(); return; }
@@ -2775,6 +2805,7 @@ function onCell(x,y){ if(!inb(x,y)) return;repairInputState();if(g.relocations?.
    if(active?.buried&&mode==='move'){const tunnel=walkOptions(active).find(o=>o.x===x&&o.y===y&&o.type==='tunnel');if(tunnel&&useAction(active,tunnel)){render();return;}}
    if(active&&mode==='special'){const aimed=abilities(active).find(o=>o.x===x&&o.y===y&&['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));if(aimed){if(useAction(active,aimed)){mode='move';if(active.moved&&active.acted)selected=null;render();}else toast('Атака недоступна: проверь договор, лимит и препятствия.');return;}}
    const unit=under&&(!surface||surface.side!=='blue'||selected===surface.id)?under:surface,lock=sabLocked('blue');if(lock){selected=lock.id;mode='move';if(unit?.side==='blue'&&unit.id!==lock.id){toast('🥷 Диверсант: осталось '+(4-lock.sabSteps)+' шага.');render();return;}}const u=activeBlueUnit();
+   if(unit?.side==='blue'&&isWaitingRecruit(unit)){selected=null;mode='move';render();return;}
    if(unit&&IS_SHIP(unit.kind)){
      const now=Date.now();
      if(lastShipTap.id===unit.id&&now-lastShipTap.time<1700){lastShipTap={id:null,time:0};showShipCrew(unit);return;}
@@ -2922,7 +2953,7 @@ function claimTilesFromTreaty(side,coords){
    const tent=g.tents.find(t=>t.region===c.id);if(tent&&!tent.broken)tent.owner=side;
    log('⭐ По договору передан город «'+c.name+'».');
  }
- displaceTreatyGarrisons(side,coords);recordHistory();checkWin();
+ syncTentOwnership();displaceTreatyGarrisons(side,coords);recordHistory();checkWin();
 }
 function diplomaticIntel(side){
  const ourCities=g.cities.filter(c=>c.owner==='blue'),theirCities=g.cities.filter(c=>c.owner===side),third=SIDES.find(s=>s!=='blue'&&s!==side);
@@ -3554,7 +3585,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.5.3',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.5.4',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
