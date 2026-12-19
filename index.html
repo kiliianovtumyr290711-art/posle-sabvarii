@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.5.2)</title>
+<title>После Сабварии — ИГРАТЬ (V11.5.3)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -94,7 +94,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 @media(max-width:740px){.main-menu-screen{align-items:flex-start}.main-menu-content{grid-template-columns:1fr;gap:10px;max-width:530px;margin:clamp(14px,5vh,50px) auto}.main-menu-story{min-height:auto;padding:17px}.main-menu-story .crest{font-size:38px;display:inline}.main-menu-story h1{font-size:32px;margin:4px 0}.main-menu-story p{font-size:12px;margin:5px 0}.main-menu-config{padding:14px}.main-menu-config h2{font-size:21px;margin-bottom:10px}.main-lobby-panel{min-height:170px;padding:12px}.lobby-option{min-height:68px}.lobby-cta{padding:12px}.lobby-bottom button{padding:9px}.main-tabs button{min-height:48px}}
 
 
-/* V11.5.2: more visible shop and unobstructed treaty, saves and injury overlays */
+/* V11.5.3: more visible shop and unobstructed treaty, saves and injury overlays */
 #hireBtn{background:linear-gradient(140deg,#ffe5a0,#f8be5e);color:#32230b;border:2px solid #fff3cd;box-shadow:0 4px 14px #110d0770;font-size:15px;min-height:44px}
 #territoryBtn{border:2px solid #dfb56e;color:#ffe8b6;min-height:44px}
 .save-indicator{position:fixed;z-index:24;top:calc(6px + env(safe-area-inset-top));right:8px;font-size:11px;background:#10293bdc;color:#bcead3;padding:6px 9px;border-radius:9px;pointer-events:none}
@@ -110,13 +110,13 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.5.2</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.5.3</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.5.2</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.5.3</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -737,6 +737,26 @@ function leaveAlliance(side){
  return true;
 }
 function truceActive(a,b){return a!==b&&relationship(a,b)!=='war'&&((g.diplomacy.truceUntil[pair(a,b)]||0)>=g.round);}
+function breakTruceOnViolation(attacker,victim,reason='вторжение'){
+ if(!truceActive(attacker,victim))return false;
+ const key=pair(attacker,victim);
+ noteTreatyBreach(attacker,victim);
+ delete g.diplomacy.truceUntil[key];
+ declareWar(attacker,victim,false);
+ postMessage('system','public','⚠️ '+nameSide(attacker)+' нарушили перемирие ('+reason+'). '+nameSide(victim)+' получили право немедленно защищаться.','betrayal');
+ log('⚠️ '+nameSide(attacker)+' нарушили перемирие: '+reason+'.');
+ return true;
+}
+function repairOccupiedTruces(){
+ const entries=Object.entries(g.diplomacy?.truceUntil||{});
+ for(const [key,until] of entries){
+  if(until<g.round)continue;
+  const [a,b]=key.split(':');if(!activeSides().includes(a)||!activeSides().includes(b)||relationship(a,b)==='war')continue;
+  const invaders=g.units.filter(u=>!u.boarded&&!u.buried&&(u.side===a||u.side===b)&&!u.pendingRetreat&&(()=>{const other=u.side===a?b:a,q=cell(u.x,u.y);return q&&q.owner===other&&(q.paint||q.owner)===u.side;})());
+  const invader=invaders.find(u=>u.side!=='blue'&&(u.side===a?b:a)==='blue')||invaders[0];
+  if(invader)breakTruceOnViolation(invader.side,invader.side===a?b:a,'войска продолжили оккупацию чужой территории');
+ }
+}
 function declaredAggressor(a,b){return g.diplomacy.aggressions[pair(a,b)]?.attacker||null;}
 function clearIncursionPair(a,b){
  delete g.diplomacy.aggressions[pair(a,b)];
@@ -1220,6 +1240,8 @@ function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; killerSi
      const q=cell(u.x+dx,u.y+dy);
      if(!q||q.terrain==='water'||q.terrain==='mountain'||q.terrain==='forest'||demilitarizedHere(u.side,q.x,q.y))continue;
       if(!abroad && q.owner!==u.side)continue;
+     const defender=q.paint||q.owner;
+     if(defender!==u.side&&truceActive(u.side,defender))breakTruceOnViolation(u.side,defender,'захват территории во время перемирия');
      if((q.paint||q.owner)!==u.side){
        q.paint=q.owner===u.side?null:u.side;changed=true;
      }
@@ -2724,6 +2746,7 @@ function updateRecruitQueue(){
  function repairInputState(legacy=false){
  if(!g)return;
  reconcileWarTreaties();
+ repairOccupiedTruces();
  // V11.4.7: sanitize the per-turn activation tracker restored from saves.
  // Old V4 saves could reopen with a stale 4/4 counter although untouched units
  // were still ready. Keep moved/acted flags, but release the stale quota once.
@@ -2815,7 +2838,11 @@ function withdrawFromPeace(a,b){
  for(const u of toMove){
    const sites=g.cells.filter(q=>q.owner===u.side && (q.paint||q.owner)===u.side && q.terrain==='plain'&&!occ(q.x,q.y)&&!cityAt(q.x,q.y)&&!tentAt(q.x,q.y));
    sites.sort((x,y)=>Math.abs(x.x-u.x)+Math.abs(x.y-u.y)-Math.abs(y.x-u.x)-Math.abs(y.y-u.y));
-   if(!sites.length)continue;
+   if(!sites.length){
+    u.pendingRetreat=true;u.moved=true;u.acted=true;
+    if(u.side==='blue'){g.relocations||=[];if(!g.relocations.some(r=>r.id===u.id))g.relocations.push({id:u.id,round:g.round,by:u.side===a?b:a});}
+    continue;
+   }
    u.x=sites[0].x;u.y=sites[0].y;count++;
  }
  if(count)log('🕊️ По мирному договору выведено войск: '+count+'.');
@@ -3059,7 +3086,11 @@ function trySecretIntrigue(side,raw,lower){
 
 function botAnswer(side,text,{publicMessage=false}={}){
  const raw=String(text).trim(), lower=raw.toLowerCase();
- const facts=diplomaticIntel(side),relation=relationship('blue',side),existingOffer=g.diplomacy.pendingOffers[side],receivedUltimatum=g.diplomacy.pendingUltimatums?.[side],receivedDMZ=g.diplomacy.pendingDMZ?.[side];
+ const facts=diplomaticIntel(side),relation=relationship('blue',side);
+ let existingOffer=g.diplomacy.pendingOffers[side],receivedUltimatum=g.diplomacy.pendingUltimatums?.[side],receivedDMZ=g.diplomacy.pendingDMZ?.[side];
+ if(existingOffer&&(g.round-(existingOffer.round||0)>2||(existingOffer.type==='peace'&&relation!=='war')||(existingOffer.type==='alliance'&&relation!=='neutral'))){delete g.diplomacy.pendingOffers[side];existingOffer=null;}
+ if(receivedUltimatum&&g.round-(receivedUltimatum.round||0)>2){delete g.diplomacy.pendingUltimatums[side];receivedUltimatum=null;}
+ if(receivedDMZ&&g.round-(receivedDMZ.round||0)>2){delete g.diplomacy.pendingDMZ[side];receivedDMZ=null;}
  const secret=/тайн|секрет|скрыт|непублич|между нами|не разглаш|никому не говор|конфиденц/.test(lower);
  const alliance=/союз|союзник|объедин|пакт|альянс|договор о взаим|военн.*сотруднич/.test(lower);
  const ceasefire=/перемир|прекрат.*огон|останов.*войн|мирный договор|заключ.*мир/.test(lower);
@@ -3069,6 +3100,7 @@ function botAnswer(side,text,{publicMessage=false}={}){
  const territory=/территор|област|город|земл|границ|передай|уступ|отдай/.test(lower);
  const help=/помог|поддерж|совмест|против красн|против зел[её]н|воевать с|раздел/.test(lower);
  const question=/\?|почему|зачем|как|что дума|какие услов|сколько|где/.test(lower);
+ const explicitCeasefire=ceasefire&&!question&&/(?:предлага|давай|заключ|подпис|хочу|прошу|готов|соглас|принима).*(?:перемир|прекрат.*огон|останов.*войн|мир)|(?:перемир|мир).*(?:соглас|принима|заключ|подпис)/.test(lower);
  const breakAlliance=/разор|расторг|прекрат.*союз|разрыв/.test(lower);
  const intrigue=/преда(?:й|ть|ст|л)|предател|подстав|поссор|обман(?:и|уть)|разруш.*союз|разорви.*союз|разорв.*союз|тайно.*(?:напад|удар|атак)|помоги.*(?:напасть|атаков)|выступ.*против.*союзник/.test(lower);
  const betrayalThird=intrigue&&!!intrigueDestination(side,lower);
@@ -3149,7 +3181,7 @@ function botAnswer(side,text,{publicMessage=false}={}){
  } else if(asksConditions){
    kind='question';
    ans=`Мне нужны проверяемые гарантии: не нападать на ${loc.includes('«')?(facts.contact?.name||'наши города'):'наши города'}, не размещать войска на спорной границе и назвать цель сотрудничества. ${relation==='war'?'Начать придётся с перемирия.':facts.thirdWar?'Нам также нужна помощь против '+nameSide(third)+'.':'Взамен можем дать гарантии взаимной обороны.'}`;
- } else if(ceasefire){
+ } else if(explicitCeasefire){
    kind='peace';
    if(relation==='war'){
      if(p>=-12||trust>=0){concludePeace('blue',side);changeTrust('blue',side,1,'Дипломатия');ans=`Принимаем перемирие. Война с синими прекращена с этого круга. ${loc}`;}
@@ -3522,7 +3554,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.5.2',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.5.3',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
