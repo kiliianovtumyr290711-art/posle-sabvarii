@@ -1547,7 +1547,7 @@ function resurrectionOptions(u){
  for(let i=(g.deaths||[]).length-1;i>=0;i--){
   const d=g.deaths[i],key=d.x+','+d.y;
   if(d.round<g.round-3)break;
-  if(d.round>g.round||d.raised||d.temporary||seen.has(key)||!TYPES[d.kind]||occ(d.x,d.y)||demilitarizedHere(u.side,d.x,d.y)||!spawnTerrainOK(d.kind,d.x,d.y,u.side))continue;
+  if(d.round>g.round||d.raised||d.temporary||seen.has(key)||!TYPES[d.kind]||!draftAllows(u.side,d.kind)||occ(d.x,d.y)||demilitarizedHere(u.side,d.x,d.y)||!spawnTerrainOK(d.kind,d.x,d.y,u.side))continue;
   seen.add(key);out.push({x:d.x,y:d.y,type:'resurrect',deathIndex:i});
  }
  return out;
@@ -1655,7 +1655,7 @@ function rawWalkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimi
   if(u.kind==='musketeer'&&u.cd===0){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]) for(let s=1;s<=4+shot;s++){ const x=u.x+dx*s,y=u.y+dy*s; if(inb(x,y)&&clearShot(u.x,u.y,x,y)) out.push({x,y,type:'musket'}); } }
   if(u.kind==='airplane'&&u.flight===0&&u.cd===0)out.push({x:u.x,y:u.y,type:'takeoff'});
   if(u.kind==='darkknight'&&u.cd===0) out.push({x:u.x,y:u.y,type:'stomp'});
-  if(u.kind==='standard'&&u.cd===0&&u.channel===0) out.push({x:u.x,y:u.y,type:'summon'});
+  if(u.kind==='standard'&&u.cd===0&&u.channel===0&&draftAllows(u.side,'knight')) out.push({x:u.x,y:u.y,type:'summon'});
    if(IS_SHIP(u.kind)){if(!u.cd)out.push(...marineTargets(u));}
   return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));
   }
@@ -1964,6 +1964,7 @@ function summonCount(u){
         while(opts.length&&spawned<count){
           const p=opts.splice(Math.floor(random()*opts.length),1)[0];
           const n=spawn(side,'knight',p.x,p.y);
+          if(!n)continue;
           n.readyRound=g.round+1;n.moved=true;n.acted=true;spawned++;
         }
         u.cd=4;u.moved=false;u.acted=false;u.waitReason=''; // after summoning, cooldown never prevents movement
