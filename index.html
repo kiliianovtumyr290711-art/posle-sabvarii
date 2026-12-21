@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="application-name" content="После Сабварии">
 <meta name="theme-color" content="#102033">
-<title>После Сабварии — ИГРАТЬ (V11.6.0)</title>
+<title>После Сабварии — ИГРАТЬ (V11.6.1)</title>
 <style>
 :root{color-scheme:dark;--bg:#102033;--panel:#24374d;--line:#5b7a99;--gold:#ffd784;--text:#eef5fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#21364e,#0c1622);color:var(--text);font:14px system-ui,sans-serif}
@@ -125,7 +125,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </head>
 <body><div class="save-indicator" id="saveIndicator">💾 Автосохранение включено</div><div class="main-menu-screen" id="mainMenuScreen" role="dialog" aria-modal="true" aria-label="Главное меню После Сабварии">
   <div class="main-menu-content">
-    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.6.0</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
+    <section class="main-menu-story"><div class="crest">⚔️ 👑</div><div class="edition">ПОСЛЕ ГРАЖДАНСКОЙ ВОЙНЫ · V11.6.1</div><h1>После<br>Сабварии</h1><p>Некогда единая Сабвария распалась на враждующие государства. Выбери противников и сложность, заключай союзы, используй флот и верни спорные земли.</p><p style="color:#ffe1a3;font-size:12px">🎯 Две территориальные цели на партию. Победа за одну захваченную область.</p></section>
     <section class="main-menu-config"><h2>Настройки партии</h2><nav class="main-tabs" aria-label="Разделы настроек"><button type="button" data-lobby-tab="countries">🗺️ Государства</button><button type="button" data-lobby-tab="difficulty">🧠 Сложность</button><button type="button" data-lobby-tab="modifiers">⚙️ Модификаторы</button></nav><div class="main-lobby-panel" id="mainLobbyPanel"></div><button type="button" id="menuPlay" class="lobby-cta">⚔️ Играть</button><div class="lobby-bottom"><button type="button" id="menuResume" style="display:none">↩ Продолжить партию</button><button type="button" id="menuArchive">📁 Сохранённые партии</button><button type="button" id="menuExit">🚪 Выйти</button></div><p class="lobby-subline">В бой — только после нажатия «Играть»</p></section>
   </div>
 </div>
@@ -139,7 +139,7 @@ body.menu-open .app{visibility:hidden;pointer-events:none}
 </div>
 <noscript><div style="padding:18px;background:#572b2b;color:white">Для запуска игры требуется JavaScript. Открой файл index.html в Chrome или другом современном браузере.</div></noscript>
 <div class="app">
- <div class="top"><div><div class="title">⚔️ После Сабварии V11.6.0</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
+ <div class="top"><div><div class="title">⚔️ После Сабварии V11.6.1</div><div class="sub" id="mapSub">Синий игрок · дуэль, три или четыре государства · морские карты</div></div><div><button class="btn sec" id="saveNowBtn">💾 Сохранить</button> <button class="btn pri" id="recoverMatchBtn" style="display:none">⚔️ Восстановить продолжение</button> <button class="btn sec" id="modeBtn">🏠 Главное меню</button> <button class="btn sec" id="rules">Правила</button> <button class="btn sec" id="loreBtn">📜 История мира</button> <button class="btn sec" id="restart">Новая партия</button></div></div>
  <div class="stats">
   <div class="card blue"><h3>🔵 Синие (игрок)</h3><div id="blueStat"></div></div>
   <div class="card red"><h3>🔴 Красные (бот)</h3><div id="redStat"></div></div>
@@ -235,7 +235,7 @@ const COLORS={blue:'#2f83d8',red:'#d3525a',green:'#57b06c',yellow:'#e3b537'};
 const LIGHT={blue:'#bbdefb',red:'#f7c2c2',green:'#c4efcf',yellow:'#fff2b4'};
 const DARK={blue:'#8fb6d8',red:'#e39b9b',green:'#9ed3aa',yellow:'#dfcc75'};
 const EM={blue:'🔵',red:'🔴',green:'🟢',yellow:'🟡'};
-const ICONS={archer:'🏹',knight:'🗡️',cavalry:'🐎',artillery:'💣',darkknight:'♞',saboteur:'🥷',spearman:'🔱',general:'🎖️',shield:'🛡️',standard:'🚩',airplane:'✈️',musketeer:'🔫',twohand:'🔨',berserk:'⚔️',catapult:'🪨',necromancer:'💀',mole:'⛏️',waterman:'🐟',ship1:'⛵',ship2:'🚢',ship3:'🛳️'};
+const ICONS={archer:'🏹',knight:'🗡️',cavalry:'🐎',artillery:'💣',darkknight:'♞',saboteur:'🥷',spearman:'🔱',general:'🎖️',shield:'🛡️',standard:'🚩',airplane:'✈️',musketeer:'🔫',twohand:'🔨',berserk:'⚔️',catapult:'🪨',necromancer:'💀',mole:'⛏️',waterman:'🐟',magicorb:'🔮',bigsword:'🗡️',ship1:'⛵',ship2:'🚢',ship3:'🛳️'};
 const CLASS_ORDER=['assassin','tank','attacker','defender','support','control'];
 const CLASS_META={
  assassin:{name:'Убийцы',icon:'🗡️',color:'#ff7b83'},tank:{name:'Танки',icon:'🛡️',color:'#8fc4ff'},attacker:{name:'Атакующие',icon:'⚔️',color:'#ffb45f'},
@@ -244,10 +244,13 @@ const CLASS_META={
 const TYPES={
  archer:{name:'Лучница',cost:450,classId:'control'}, knight:{name:'Рыцарь',cost:150,classId:'attacker'}, cavalry:{name:'Кавалерия',cost:620,classId:'attacker'}, artillery:{name:'Артиллерия',cost:780,classId:'control'},
  darkknight:{name:'Тёмный рыцарь',cost:550,hp:2,classId:'tank'}, saboteur:{name:'Диверсант',cost:620,classId:'assassin'}, spearman:{name:'Копьеносец',cost:400,classId:'assassin'}, general:{name:'Генерал',cost:600,classId:'support'},
- shield:{name:'Щитоносец',cost:560,shield:2,classId:'support'}, standard:{name:'Флагоносец',cost:360,classId:'attacker'}, airplane:{name:'Самолёт',cost:250,classId:'assassin'}, musketeer:{name:'Мушкетёр',cost:400,classId:'control'}, twohand:{name:'Двуручник',cost:170,classId:'defender'}, berserk:{name:'Берсерк (Фехтсерб)',cost:200,classId:'attacker'},catapult:{name:'Катапульта',cost:770,classId:'control'},necromancer:{name:'Некромант',cost:200,classId:'support'},mole:{name:'Крот',cost:640,classId:'assassin'}, waterman:{name:'Водяной',cost:250,classId:'attacker'},ship1:{name:'Малый корабль',cost:400,hp:1,classId:'attacker'},ship2:{name:'Двухместный корабль',cost:400,hp:2,classId:'attacker'},ship3:{name:'Большой корабль',cost:450,hp:3,classId:'tank'}
+ shield:{name:'Щитоносец',cost:560,shield:2,classId:'support'}, standard:{name:'Флагоносец',cost:360,classId:'attacker'}, airplane:{name:'Самолёт',cost:250,classId:'assassin'}, musketeer:{name:'Мушкетёр',cost:400,classId:'control'}, twohand:{name:'Двуручник',cost:170,classId:'defender'}, berserk:{name:'Берсерк (Фехтсерб)',cost:200,classId:'attacker'},catapult:{name:'Катапульта',cost:770,classId:'control'},necromancer:{name:'Некромант',cost:200,classId:'support'},mole:{name:'Крот',cost:640,classId:'assassin'}, waterman:{name:'Водяной',cost:250,classId:'attacker'},magicorb:{name:'Магический шар',cost:500,classId:'support'},bigsword:{name:'Большой мечник',cost:170,classId:'attacker'},ship1:{name:'Малый корабль',cost:400,hp:1,classId:'attacker'},ship2:{name:'Двухместный корабль',cost:400,hp:2,classId:'attacker'},ship3:{name:'Большой корабль',cost:450,hp:3,classId:'tank'}
 };
-const ORDER=['archer','knight','cavalry','artillery','darkknight','saboteur','spearman','general','shield','standard','airplane','musketeer','twohand','berserk','catapult','necromancer','mole','waterman','ship1','ship2','ship3'];
-const STOCK={archer:1,knight:5,cavalry:2,artillery:1,darkknight:1,saboteur:1,spearman:2,general:1,shield:1,standard:1,airplane:1,musketeer:1,twohand:3,berserk:1,catapult:1,necromancer:1,mole:1,waterman:3,ship1:2,ship2:2,ship3:1};
+const ORDER=['archer','knight','cavalry','artillery','darkknight','saboteur','spearman','general','shield','standard','airplane','musketeer','twohand','berserk','catapult','necromancer','mole','waterman','magicorb','bigsword','ship1','ship2','ship3'];
+const STOCK={archer:1,knight:5,cavalry:2,artillery:1,darkknight:1,saboteur:1,spearman:2,general:1,shield:1,standard:1,airplane:1,musketeer:1,twohand:3,berserk:1,catapult:1,necromancer:1,mole:1,waterman:3,magicorb:1,bigsword:3,ship1:2,ship2:2,ship3:1};
+const PURCHASE_PACK={knight:3,bigsword:2,berserk:2,twohand:2};
+function packageSize(kind){return PURCHASE_PACK[kind]||1;}
+function packageMark(kind){const n=packageSize(kind);return n>1?' ×'+n:'';}
 
 const UNIT_DESCRIPTIONS={
  archer:'Ходит по диагонали. Стреляет в квадрате 7 × 7 на расстояние до 3 клеток в любую сторону. Горы и лес перекрывают стрелу; после движения стрелять нельзя.',
@@ -268,6 +271,8 @@ const UNIT_DESCRIPTIONS={
  necromancer:'Возвращает одного недавно погибшего бойца на свободную клетку. Воскрешённый живёт 5 кругов и не занимает лимит активаций; перезарядка способности — 4 круга.',
  mole:'Ходит по диагонали. Может зарыться на 3 круга, двигаться под землёй на 1–4 клетки по прямой через горы и лес и выйти, уничтожив бойца над собой.',
  waterman:'По суше ходит на одну клетку, из воды прыгает на две клетки по горизонтали или вертикали, включая берег. На воде защищён от дальнего боя и может брать корабли на абордаж.',
+ magicorb:'Ходит на 1 клетку в любую сторону и не умеет атаковать. Союзники на соседних клетках получают максимум одно ускорение перезарядки на 1 круг за раунд; несколько шаров не суммируются.',
+ bigsword:'Ходит на 1 клетку по диагонали и не убивает ходьбой. Отдельной атакой мечом поражает одного врага по горизонтали или вертикали на расстоянии до 2 клеток.',
  ship1:'Малый корабль делает до 4 шагов. Залп идёт одной линией две клетки, затем расходится на три ветки и на четвёртой достигает ширины до пяти клеток. Преграды останавливают соответствующую ветку.',
  ship2:'Корпус занимает 2 клетки, вмещает 2 пассажиров. Делает до 3 диагональных шагов и стреляет по диагонали до 3 клеток.',
  ship3:'Корпус занимает 3 клетки, имеет 3 жизни и вмещает 3 пассажиров. Движется по прямой от средней клетки и стреляет бортовым залпом.'
@@ -282,7 +287,8 @@ function cleanDraft(list,fallbackAll=true){
  return clean.length?clean:(fallbackAll?[...ORDER]:[]);
 }
 function balancedBotDraft(){
- const picked=[];
+ // New stage-one figures are guaranteed in every bot deck.
+ const picked=['magicorb','bigsword'];
  for(const classId of CLASS_ORDER){
   const pool=ORDER.filter(k=>TYPES[k].classId===classId&&!picked.includes(k));
   if(pool.length)picked.push(pool[Math.floor(Math.random()*pool.length)]);
@@ -341,6 +347,9 @@ for(const kind of V114_ROWS){
   return [side,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)];
  }));
 }
+/* Stage 1: the creator's four-colour models cropped from the supplied sheet. */
+const CREATOR_STAGE1_SPRITES={"magicorb":{"blue":"data:image/webp;base64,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","red":"data:image/webp;base64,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","green":"data:image/webp;base64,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","yellow":"data:image/webp;base64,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"},"bigsword":{"blue":"data:image/webp;base64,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","red":"data:image/webp;base64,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","green":"data:image/webp;base64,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","yellow":"data:image/webp;base64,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"}};
+for(const [kind,bySide] of Object.entries(CREATOR_STAGE1_SPRITES))ART_SPRITES[kind]=bySide;
 const ART_IMAGES={};
 for(const [kind,bySide] of Object.entries(ART_SPRITES)){
  ART_IMAGES[kind]={};
@@ -1283,6 +1292,19 @@ function aura(u){
  const nearby=troops(u.side).filter(v=>v.kind==='general'&&v.id!==u.id&&!v.boarded&&range(u,v)<=2);
  return {move:nearby.length?1:0,shot:nearby.some(v=>range(u,v)<=1)?1:0,source:nearby[0]?.id??null};
 }
+function magicOrbNearby(u){
+ if(!u||u.kind==='magicorb'||u.boarded||u.buried)return false;
+ return troops(u.side).some(v=>v.kind==='magicorb'&&v.id!==u.id&&!v.boarded&&!v.buried&&range(u,v)<=1);
+}
+function accelerateByMagicOrb(u){
+ if(!magicOrbNearby(u)||u.magicOrbRound===g.round)return false;
+ let changed=false;
+ if((Number(u.cd)||0)>0){u.cd=Math.max(0,u.cd-1);changed=true;}
+ if((Number(u.recovery)||0)>0){u.recovery=Math.max(0,u.recovery-1);changed=true;}
+ if(changed)u.magicOrbRound=g.round;
+ return changed;
+}
+function applyMagicOrbAura(side){for(const u of troops(side))accelerateByMagicOrb(u);}
 const SHIELD_MAX=2;
 let shieldVolley=null;
 function shieldGuard(v){
@@ -1405,7 +1427,19 @@ function removeUnit(u,killerSide=null){ if(!g.units.includes(u))return; killerSi
   return result;
  }
  function pathFree(ax,ay,bx,by){ const dx=Math.sign(bx-ax),dy=Math.sign(by-ay),n=Math.max(Math.abs(bx-ax),Math.abs(by-ay)); for(let i=1;i<n;i++){ const x=ax+dx*i,y=ay+dy*i,q=cell(x,y); if(!q||q.terrain==='water'||q.terrain==='mountain'||q.terrain==='forest'||occ(x,y)) return false; } return true; }
-const NO_MELEE_KINDS=new Set(['archer','artillery','musketeer','catapult','general']);
+function bigSwordTargets(u){
+ const out=[];
+ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])for(let step=1;step<=2;step++){
+  const x=u.x+dx*step,y=u.y+dy*step,q=cell(x,y);
+  if(!q||q.terrain==='water'||q.terrain==='mountain'||q.terrain==='forest'||demilitarizedHere(u.side,x,y))break;
+  const v=occ(x,y);
+  if(!v)continue;
+  if(v.side!==u.side&&!isAlly(u.side,v.side))out.push({x,y,type:'swordstrike'});
+  break;
+ }
+ return out;
+}
+const NO_MELEE_KINDS=new Set(['archer','artillery','musketeer','catapult','general','magicorb','bigsword']);
 function mayAttackOnMove(u){
  return !NO_MELEE_KINDS.has(u.kind)&&(u.kind!=='saboteur'||Number(u.sabSteps)===3);
 }
@@ -1630,10 +1664,10 @@ function showTileExplanation(u,x,y){
 function walkOptions(u){if(!u||blockedReason(u))return [];return legalOptions(u,rawWalkOptions(u));}
 function rawWalkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimit(u)))||u.skip||u.stun||u.channel) return []; if(g.phase!=='battle' || u.side!==g.turn || !actorAvailable(u)) return []; const out=[]; const bon=aura(u).move; if(u.kind==='catapult'&&(u.recovery>0||u.cd>0))return [];if(u.buried)return moleWalk(u);if(u.boarded){aboardOptions(u,out);return out;} if(u.kind==='saboteur')return sabOptions(u); if(u.kind==='berserk')return berserkOptions(u,bon); if(IS_SHIP(u.kind)){shipMoveOptions(u,out);return out;} if(u.kind==='waterman'){marineMoveOptions(u,out);boardOptions(u,out);return dedupe(out).filter(o=>!dmzForbidden(u.side,o,u));} boardOptions(u,out);
   if(u.kind==='knight'||u.kind==='darkknight'){ const d=(u.kind==='knight'&&troops(u.side).some(v=>v.kind==='knight'&&v.id!==u.id&&range(v,u)<=3)?2:1)+bon; for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=1;step<=d;step++) maybe(out,u,u.x+dx*step,u.y+dy*step); }
-  if(['archer','necromancer','mole'].includes(u.kind)){ for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=1;step<=1+bon;step++)maybe(out,u,u.x+dx*step,u.y+dy*step); }
+  if(['archer','necromancer','mole','bigsword'].includes(u.kind)){ for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=1;step<=1+bon;step++)maybe(out,u,u.x+dx*step,u.y+dy*step); }
   if(u.kind==='standard'){ for(const [dx,dy] of [[1,1],[1,-1],[-1,1],[-1,-1]]) for(let step=2;step<=2+bon;step++) maybe(out,u,u.x+dx*step,u.y+dy*step); }
   if(u.kind==='cavalry'){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) for(let s=1;s<=5+bon;s++){ maybe(out,u,u.x+dx*s,u.y+dy*s); if(occ(u.x+dx*s,u.y+dy*s)||!validMoveCell(u.x+dx*s,u.y+dy*s)) break; } }
-  if(['artillery','general','catapult'].includes(u.kind)){for(const [dx,dy] of starOffsets(1+bon))maybe(out,u,u.x+dx,u.y+dy);}
+  if(['artillery','general','catapult','magicorb'].includes(u.kind)){for(const [dx,dy] of starOffsets(1+bon))maybe(out,u,u.x+dx,u.y+dy);}
   if(u.kind==='shield'){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) for(let s=1;s<=2+bon;s++) maybe(out,u,u.x+dx*s,u.y+dy*s); }
   if(u.kind==='spearman'){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])for(let step=1;step<=1+bon;step++) maybe(out,u,u.x+dx*step,u.y+dy*step,occ(u.x+dx*step,u.y+dy*step)?'melee':'move'); for(const [dx,dy] of spearJumpOffsets(bon)) maybe(out,u,u.x+dx,u.y+dy,'move',true); }
   if(u.kind==='twohand'){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])for(let step=1;step<=1+bon;step++) maybe(out,u,u.x+dx*step,u.y+dy*step,'cleave'); }
@@ -1650,6 +1684,7 @@ function rawWalkOptions(u){ if((u.moved&&!(IS_SHIP(u.kind)&&u.shipSteps<boatLimi
  if(!u.boarded&&u.kind==='catapult'&&u.cd===0&&u.recovery===0)out.push(...catapultTargets(u));
  if(!u.boarded&&u.kind==='necromancer'&&u.cd===0)out.push(...resurrectionOptions(u));
  if(!u.boarded&&u.kind==='mole'&&u.cd===0&&!g.units.some(v=>v.buried&&v.x===u.x&&v.y===u.y))out.push({x:u.x,y:u.y,type:'burrow'});
+ if(!u.boarded&&u.kind==='bigsword')out.push(...bigSwordTargets(u));
   if(u.kind==='archer'&&u.cd===0){ for(let dx=-3-shot;dx<=3+shot;dx++) for(let dy=-3-shot;dy<=3+shot;dy++){ if(dx||dy){ const x=u.x+dx,y=u.y+dy; if(inb(x,y)&&clearShot(u.x,u.y,x,y)) out.push({x,y,type:'shot'}); } } }
   if(u.kind==='artillery'&&u.cd===0){ for(let dx=-3-shot;dx<=3+shot;dx++) for(let dy=-3-shot;dy<=3+shot;dy++){ const x=u.x+dx,y=u.y+dy; if(inb(x,y)&&Math.max(Math.abs(dx),Math.abs(dy))<=3+shot&&clearShot(u.x,u.y,x,y)) out.push({x,y,type:'bomb'}); } }
   if(u.kind==='musketeer'&&u.cd===0){ for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]) for(let s=1;s<=4+shot;s++){ const x=u.x+dx*s,y=u.y+dy*s; if(inb(x,y)&&clearShot(u.x,u.y,x,y)) out.push({x,y,type:'musket'}); } }
@@ -1709,6 +1744,7 @@ function useAction(u,o){
      g.movements||=[];g.movements.push({round:g.round,side:u.side,kind:u.kind,id:u.id,fromX:from.x,fromY:from.y,toX:u.x,toY:u.y,offensive:destinationOwner!=null&&destinationOwner!==u.side&&!isAlly(u.side,destinationOwner)});
      if(g.movements.length>4000)g.movements.splice(0,g.movements.length-4000);
    }
+   if(done&&u&&g.units.includes(u))applyMagicOrbAura(u.side);
    return done;
  }finally{shieldVolley=prior;damageSourceSide=priorDamageSide;}
 }
@@ -1725,6 +1761,12 @@ function useActionImpl(u,o){
    aiTrace={from,to:{x:o.x,y:o.y},type:'catapultshot',side:u.side};saveGameNow();return true;
   }
   if(o.type==='resurrect')return resurrectUnit(u,o);
+  if(o.type==='swordstrike'){
+   const v=occ(o.x,o.y);if(!v||!canAttackAt(u,v))return false;
+   damage(v,{});u.acted=true;u.moved=true;
+   aiTrace={from,to:{x:o.x,y:o.y},type:'swordstrike',side:u.side};
+   log('🗡️ Большой мечник нанёс удар мечом.');return true;
+  }
   if(o.type==='burrow'){u.buried=true;u.buriedUntil=g.round+3;u.acted=false;log('⛏️ Крот ушёл под землю на 3 круга.');return true;}
   if(o.type==='tunnel'){u.x=o.x;u.y=o.y;u.moved=true;u.acted=true;return true;}
   if(o.type==='emerge')return moleSurface(u);
@@ -1784,7 +1826,7 @@ if(o.type==='cleave'){
     else {u.moved=true;
       // Moving does not consume a separate ranged attack. Shooting, however,
       // ends that unit's round and artillery needs two FULL future rounds to recover.
-      if(!['archer','artillery','catapult','necromancer','musketeer'].includes(u.kind))u.acted=!['darkknight','mole'].includes(u.kind);
+      if(!['archer','artillery','catapult','necromancer','musketeer','bigsword'].includes(u.kind))u.acted=!['darkknight','mole'].includes(u.kind);
     }
     aiTrace={from,to:{x:u.x,y:u.y},type:o.type,side:u.side}; claimLand(u); refreshPaint(); return true;
   }
@@ -1940,6 +1982,7 @@ function summonCount(u){
     u.moved=false;u.acted=false;u.berserkChain=false;u.shipSteps=0;u.stunnedThisTurn=false;u.waitReason='';u.recoveryThisTurn=0;u.restThisTurn=0;u.sabSteps=0;
     // Landing on the fourth round; the launch round counts as the first flight round.
     u.cd=Math.max(0,(Number(u.cd)||0)-1);
+    accelerateByMagicOrb(u);
     tickShield(u);
     if(u.kind==='mole'&&u.buried&&g.round>=u.buriedUntil){moleSurface(u);if(!g.units.includes(u))continue;}
     if(u.kind==='airplane'&&u.flight>0){
@@ -2219,7 +2262,7 @@ function botScoreAction(u,o,ctx,profile){
    const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y);
    for(let i=1;i<=4+aura(u).shot&&impact.length<2;i++){const x=u.x+dx*i,y=u.y+dy*i;if(!inb(x,y)||!clearShot(u.x,u.y,x,y))break;hit(occ(x,y));}
  }else if(o.type==='stomp'){foes.filter(e=>range(e,u)<=2).forEach(hit);}
- else if(['shot','melee','cleave','pierce','airstrike','sabstep','deckfight','deckraid'].includes(o.type)){
+ else if(['shot','melee','cleave','pierce','swordstrike','airstrike','sabstep','deckfight','deckraid'].includes(o.type)){
    hit(occ(o.x,o.y));
    if(o.type==='cleave'){const dx=Math.sign(o.x-u.x),dy=Math.sign(o.y-u.y);hit(occ(o.x+dx,o.y+dy));}
  }
@@ -2259,7 +2302,7 @@ function botScoreAction(u,o,ctx,profile){
  if(profile.look&&!u.buried)score+=botFuturePositionValue(u,o,ctx,profile)-botFuturePositionValue(u,u,ctx,profile);
   if(o.type==='teleport')score+=4;
  }else if(o.type==='rotate')score-=100;
- if(['shot','bomb','catapultshot','musket','stomp','airstrike','melee','pierce'].includes(o.type)&&!impact.length)score-=80;
+ if(['shot','bomb','catapultshot','musket','stomp','airstrike','melee','pierce','swordstrike'].includes(o.type)&&!impact.length)score-=80;
  if(o.type==='shipshot'&&!impact.length)score-=35;
  if(profile.look>=2&&impact.length&&['cavalry','standard','knight','twohand','spearman','saboteur','darkknight','berserk'].includes(u.kind))score+=8;
  if(profile.look>=3&&['artillery','musketeer','archer'].includes(u.kind)&&!BOT_MOVE_TYPES.has(o.type)&&impact.length){
@@ -2399,18 +2442,29 @@ async function doBotAction(u,opt){ const from={x:u.x,y:u.y}; aiTrace=null; const
    const c=g.cities.find(v=>v.id===cityId&&v.owner===side);if(!c||!TYPES[kind]||!draftAllows(side,kind)||g.gold[side]<TYPES[kind].cost)return false;
    if(g.usedHire[side].length>=HIRE_LIMIT||g.usedHire[side].includes(cityId))return false;
    const opts=g.cells.filter(q=>legalRecruit(side,q.x,q.y,cityId,kind));
-   if(!opts.length)return false;
+   const count=packageSize(kind);if(opts.length<count)return false;
    let p=placement?opts.find(q=>q.x===placement.x&&q.y===placement.y):opts[Math.floor(random()*opts.length)];
    if(!p)return false;
-   const unit=spawn(side,kind,p.x,p.y);if(!unit)return false;unit.readyRound=g.round+1;unit.hiredCityId=cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;
+   const places=[p],rest=opts.filter(q=>q.x!==p.x||q.y!==p.y);
+   while(places.length<count){const index=Math.floor(random()*rest.length);places.push(rest.splice(index,1)[0]);}
+   for(const place of places){
+    const unit=spawn(side,kind,place.x,place.y);if(!unit)return false;
+    unit.readyRound=g.round+1;unit.hiredCityId=cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец готов со следующего круга — '+unit.readyRound;
+   }
    g.gold[side]-=TYPES[kind].cost;g.usedHire[side].push(cityId);
-   log(EM[side]+' наняли '+TYPES[kind].name+' — '+String.fromCharCode(65+p.x)+(p.y+1));
+   log(EM[side]+' наняли '+TYPES[kind].name+packageMark(kind)+' — '+String.fromCharCode(65+p.x)+(p.y+1));
    return true;
  }
 
  
 let shopCart=[];
-function shopUsed(){return (g.usedHire.blue||[]).length+(g.pendingHire?.queue?.length||0);}
+function pendingPackageCount(h=g.pendingHire){
+ if(!h?.queue?.length)return 0;
+ const counted=new Set(h.countedPurchases||[]),ids=new Set();
+ h.queue.forEach((item,index)=>{const id=item.purchaseId??('legacy-'+index);if(!counted.has(id))ids.add(id);});
+ return ids.size;
+}
+function shopUsed(){return (g.usedHire.blue||[]).length+pendingPackageCount();}
 function shopRemaining(){return Math.max(0,HIRE_LIMIT-shopUsed());}
 function shopBudget(){return g.gold.blue-shopCart.reduce((n,k)=>n+TYPES[k].cost,0);}
 function showRecruitShop(){
@@ -2428,8 +2482,8 @@ function renderRecruitShop(){
    return `<button type="button" class="class-filter ${shopClassFilter===classId?'active':''}" data-shop-class="${classId}">${meta.icon} ${meta.name}</button>`;
   }).join('');
   const shown=deck.filter(k=>shopClassFilter==='all'||TYPES[k].classId===shopClassFilter);
-  const lines=shown.map(k=>`<div class="recruit-shop-line"><span>${ICONS[k]} <b>${TYPES[k].name}</b><br>${classBadge(k)}</span><small>${TYPES[k].cost} 🪙 · в корзине: ${shopCart.filter(x=>x===k).length}</small><button data-shop-add="${k}" ${balance<TYPES[k].cost||shopCart.length>=remaining?'disabled':''}>＋ В корзину</button></div>`).join('');
-  const cart=shopCart.length?shopCart.map((k,i)=>`<span class="badge">${ICONS[k]} ${TYPES[k].name} <button type="button" data-shop-remove="${i}" style="background:transparent;color:#ffe4ad;border:0">×</button></span>`).join(''):'Корзина пуста';
+  const lines=shown.map(k=>`<div class="recruit-shop-line"><span>${ICONS[k]} <b>${TYPES[k].name}${packageMark(k)}</b><br>${classBadge(k)}</span><small>${TYPES[k].cost} 🪙 за пакет${packageSize(k)>1?' из '+packageSize(k):''} · в корзине: ${shopCart.filter(x=>x===k).length}</small><button data-shop-add="${k}" ${balance<TYPES[k].cost||shopCart.length>=remaining?'disabled':''}>＋ В корзину</button></div>`).join('');
+  const cart=shopCart.length?shopCart.map((k,i)=>`<span class="badge">${ICONS[k]} ${TYPES[k].name}${packageMark(k)} <button type="button" data-shop-remove="${i}" style="background:transparent;color:#ffe4ad;border:0">×</button></span>`).join(''):'Корзина пуста';
   $('modalInner').innerHTML=`<h2>🪙 Магазин армии</h2><p>Казна: <strong>${g.gold.blue} 🪙</strong> · После покупки останется: <strong>${balance} 🪙</strong>. Куплено в этот круг: ${HIRE_LIMIT-remaining}/${HIRE_LIMIT}.</p><p class="tiny">Показаны только персонажи из твоей колоды. Фильтр не меняет цены и лимит покупок.</p><div class="shop-class-filters">${filters}</div><div class="recruit-grid">${lines||'<p>В этом классе нет доступных персонажей.</p>'}</div><h3>🛒 Корзина (${shopCart.length}/${remaining})</h3><div>${cart}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="shopCheckout" ${!shopCart.length?'disabled':''}>Купить всех · ${shopCart.reduce((n,k)=>n+TYPES[k].cost,0)} 🪙</button><button class="btn sec" id="shopClose">Вернуться</button></div>`;
   $('modal').classList.add('show');
 }
@@ -2438,17 +2492,25 @@ function checkoutShop(){
  if(sabLocked('blue')||g.turn!=='blue'||g.phase!=='battle'||g.winner||aiRunning||!shopCart.length||shopCart.some(k=>!draftAllows('blue',k))||shopCart.length>shopRemaining()||cost>g.gold.blue){toast('Проверь корзину, колоду и казну.');return;}
  const kinds=[...shopCart];const own=g.cities.find(c=>c.owner==='blue');
  if(!own){toast('Нет своих городов для найма.');return;}
- for(const kind of kinds)if(!g.cells.some(q=>legalRecruit('blue',q.x,q.y,own.id,kind))){toast('Сейчас нет подходящего места для '+TYPES[kind].name+'.');return;}
- g.gold.blue-=cost;g.pendingHire={queue:kinds.map(kind=>({kind,cityId:own.id})),spent:cost,kind:kinds[0],cityId:own.id};
+ for(const kind of kinds)if(g.cells.filter(q=>legalRecruit('blue',q.x,q.y,own.id,kind)).length<packageSize(kind)){toast('Сейчас не хватает мест для пакета «'+TYPES[kind].name+packageMark(kind)+'».');return;}
+ const queue=[];g.nextHirePurchaseId=Number(g.nextHirePurchaseId)||0;
+ for(const kind of kinds){
+  const purchaseId='hire-'+g.round+'-'+(++g.nextHirePurchaseId),count=packageSize(kind);
+  for(let packageIndex=0;packageIndex<count;packageIndex++)queue.push({kind,cityId:own.id,purchaseId,packageIndex,packageSize:count});
+ }
+ g.gold.blue-=cost;g.pendingHire={queue,spent:cost,countedPurchases:[],kind:queue[0].kind,cityId:own.id};
  shopCart=[];$('modal').classList.remove('show');selected=null;mode='move';render();updateRecruitQueue();saveGameNow();
- toast('🛒 Теперь размести '+kinds.length+' купленных бойцов по очереди.');
+ toast('🛒 Куплено пакетов: '+kinds.length+'. Размести '+queue.length+' бойцов по очереди.');
 }
 function placeQueuedHire(x,y){
- const h=g.pendingHire;if(!h?.queue?.length||g.usedHire.blue.length>=3)return false;
- const item=h.queue[0];if(!legalRecruit('blue',x,y,item.cityId,item.kind))return false;
+ const h=g.pendingHire;if(!h?.queue?.length)return false;
+ h.countedPurchases||=[];const item=h.queue[0],purchaseId=item.purchaseId??('legacy-'+item.kind+'-'+h.queue.length),counted=h.countedPurchases.includes(purchaseId);
+ if(!counted&&g.usedHire.blue.length>=HIRE_LIMIT)return false;
+ if(!legalRecruit('blue',x,y,item.cityId,item.kind))return false;
  const unit=spawn('blue',item.kind,x,y);if(!unit)return false;
  unit.readyRound=g.round+1;unit.hiredCityId=item.cityId;unit.hiredRound=g.round;unit.moved=true;unit.acted=true;unit.waitReason='Новобранец готов со следующего круга — '+unit.readyRound;
- g.usedHire.blue.push(item.cityId);h.spent-=TYPES[item.kind].cost;h.queue.shift();
+ if(!counted){g.usedHire.blue.push(item.cityId);h.countedPurchases.push(purchaseId);h.spent-=TYPES[item.kind].cost;}
+ h.queue.shift();
  log('🪙 Нанят '+TYPES[item.kind].name+' на '+String.fromCharCode(65+x)+(y+1));
  if(h.queue.length){h.kind=h.queue[0].kind;h.cityId=h.queue[0].cityId;}else g.pendingHire=null;
  render();updateRecruitQueue();saveGameNow();return true;
@@ -2462,7 +2524,7 @@ function updateRecruitQueue(){
  let panel=$('recruitQueue');if(!panel){panel=document.createElement('div');panel.id='recruitQueue';panel.className='recruit-queue';document.body.appendChild(panel);}
  const h=g?.pendingHire;if(!h?.queue?.length){panel.style.display='none';return;}
  panel.style.display='block';const next=h.queue[0];
- panel.innerHTML=`<strong>🛒 Расстановка: ${ICONS[next.kind]} ${TYPES[next.kind].name}</strong><p style="margin:6px 0">Осталось бойцов: <b>${h.queue.length}</b>. Выбери подсвеченную клетку на карте. Нанятые бойцы начнут действовать со следующего круга.</p><button class="btn sec" id="recruitCancel">Отменить оставшийся найм и вернуть монеты</button>`;
+ panel.innerHTML=`<strong>🛒 Расстановка: ${ICONS[next.kind]} ${TYPES[next.kind].name}${packageMark(next.kind)}</strong><p style="margin:6px 0">Осталось фигур: <b>${h.queue.length}</b>. Выбери подсвеченную клетку на карте. Весь пакет считается одной покупкой; бойцы начнут действовать со следующего круга.</p><button class="btn sec" id="recruitCancel">Отменить оставшийся найм и вернуть монеты</button>`;
  $('recruitCancel').onclick=cancelRecruitQueue;
 }
  function isWaitingRecruit(u){return !!(u&&g?.phase==='battle'&&g.round<(Number(u.readyRound)||0));}
@@ -2481,7 +2543,9 @@ function updateRecruitQueue(){
   el.classList.add('show');const t=TYPES[u.kind],b=aura(u),ab=abilities(u),moves=walkOptions(u);
   const actionDesc={shield:'Щит защищает бойца и соседей от двух отдельных дальних атак. После второй атаки два полных круга без защиты, затем 2/2. Щитоносец может двигаться. Авиация и ближний бой обходят щит.',catapult:'Катапульта: отметь центр X-зоны до 6 клеток. Красная зона взрывается в начале следующего круга, перед ходом синих. До 5 целей, крайние точки до 7. Три круга неподвижна. При движении не атакует.',necromancer:'Некромант: выбери свободную клетку с погибшим не более 3 кругов назад. Возвращает одного бойца на 5 кругов, бесплатно по лимиту активаций. Перезарядка 4 круга; ходить можно.',mole:u.buried?'Крот под землёй: 1–4 клетки по прямой, через горы и лес, но не воду. До выхода '+Math.max(0,u.buriedUntil-g.round)+' кр. Выход уничтожает бойца сверху, даже своего.':'Крот: диагональный ход. Можно зарыться на 3 круга, затем выйти и двигаться. Перезарядка входа 3 круга.',berserk:'Берсерк: движение по прямой на 1 клетку (с генералом 2). Перепрыгивает через врага на свободную клетку и уничтожает его; первый прыжок только по прямой, следующие — в любом из восьми направлений. Можно продолжать цепочку, пока есть прыжки. Выбор другого бойца или конец хода завершает цепочку.',spearman:'Копьеносец: шаг по прямой или прыжок на 4 клетки и 1 в сторону. Под аурой генерала длинный прыжок — на 5 клеток и 1 в сторону.',saboteur:'Первые три шага — по диагонали только на свободные клетки. Четвёртый — в любом направлении, только им можно атаковать. Все четыре шага подряд. После убийства отдыхает два круга.',waterman:'По суше ходит на 1 клетку, из воды прыгает на 2 клетки также на берег по горизонтали и вертикали; на воде защищён от дальнего боя. Может брать корабль на абордаж.',ship1:'Малый корабль: первые 2 клетки залп летит одной линией. После второй клетки он расходится на 3 ветки, а на четвёртой достигает ширины до 5 клеток. Попадание на общей второй клетке останавливает весь залп; преграда в отдельной ветке останавливает только её. Один залп снимает с одного корабля не больше 1 жизни. Перезарядка 4 круга.',ship2:'Двухместный корабль: 3 диагональных шага за круг, 2 клетки корпуса, 2 пассажира, диагональный выстрел до 3 клеток, перезарядка 3 круга.',ship3:'Большой корабль: 3 клетки корпуса, 3 пассажира, ход до 3 клеток от средней клетки по прямой; стреляет только с борта, перезарядка 4 круга.',archer:'Прицеливание в квадрате 7 × 7 (до 3 клеток в любую сторону). Горы перекрывают стрелы. При движении не атакует.',artillery:'Выбери центр залпа на расстоянии до 3 клеток. Удар плюсом из 5 клеток. При движении не атакует.',musketeer:'Залп по линии до 4 клеток, поражает до 2 врагов. При движении не атакует.',general:'Поддерживает соседние войска. Не может атаковать противников.',darkknight:'Оглушает врагов в радиусе двух клеток. Можно сперва пойти, потом топнуть.',standard:'Начинает подготовку к призыву рыцарей.',airplane:u.flight>0?'Самолёт в воздухе: лети на зелёную клетку (до 10 клеток за действие), оставшееся время полёта указано над ним.':'После взлёта управляй самолётом сразу. Он летает 3 круга, на 4-м садится и перезаряжается 3 круга.'};
   let state=u.kind==='shield'?(u.shield>0?'🛡️ Щит '+u.shield+'/2':'🛡️ Восстановление: '+Math.max(0,(u.shieldReadyRound||g.round)-g.round-1)+' полных кр. до готовности') :u.kind==='berserk'&&u.berserkChain?'⚔️ Цепочка прыжков продолжается':u.kind==='saboteur'&&u.sabSteps>0?'🥷 Шаг '+u.sabSteps+'/4 — осталось '+(4-u.sabSteps):blockedReason(u)?'⏸ '+blockedReason(u):remainingCooldown(u)>0?'⏳ Перезарядка: '+remainingCooldown(u)+' кр.':!actorAvailable(u)?'🎯 Лимит активных бойцов исчерпан':u.stun>0?'⚡ Оглушение: '+u.stun:u.skip>0?'⏸ Пропуск хода: '+u.skip:(ab.length?'Способность готова':'Способность недоступна');
-  let power=selfPower(u),shotOpts=ab.filter(o=>['shot','bomb','musket','shipshot','catapultshot','resurrect'].includes(o.type));
+  actionDesc.magicorb='Магический шар не атакует. Союзники на соседних клетках получают максимум −1 круг перезарядки за раунд; несколько шаров не суммируются.';
+  actionDesc.bigsword='Большой мечник ходит по диагонали. После движения может отдельно ударить одного врага по прямой на расстоянии до 2 клеток.';
+  let power=selfPower(u),shotOpts=ab.filter(o=>['shot','bomb','musket','shipshot','catapultshot','resurrect','swordstrike'].includes(o.type));
   el.innerHTML='<div class="ab-title">'+ICONS[u.kind]+' '+t.name+'</div>'+(b.move?'<div style="color:#8fdbff;font-weight:700;padding:5px 0">🎖️ Генерал рядом: +1 клетка движения'+(b.shot?' и +1 дальности выстрела':'')+'</div>':'')+'<div class="ab-info">'+(actionDesc[u.kind]||'Выбери подсвеченную зелёную клетку для перемещения.')+'</div>'+
     '<div class="ab-cd">'+state+' · Движение: '+moves.length+' клеток · Прицел: '+shotOpts.length+' клеток'+(b.move||b.shot?' · 🎖️ Бонус генерала: +'+b.move+' к ходу, +'+b.shot+' к дальности':'')+(u.kind==='airplane'&&u.flight>0?' · ✈️ в воздухе: '+u.flight+' ход.':'')+'</div>'+
     '<div class="tiny" style="margin:6px 0">'+activeSides().filter(side=>side!==u.side).map(side=>nameSide(side)+': '+combatRelationLabel(u.side,side)).join(' · ')+' · Красный контур — доступная цель.</div><div id="tileDiagnostic" style="display:none;color:#ffd9a8;font-size:13px;margin:6px 0"></div><div class="ab-actions"><button id="abMove" class="btn sec '+(mode==='move'?'active':'')+'">🟩 Ходить</button>'+
@@ -3747,7 +3811,7 @@ $('menuExit').onclick=()=>{
    $('mapSub').textContent='После гражданской войны Сабвария раскололась на '+(gameMode==='duel'?'два':gameMode==='quad'?'четыре':'три')+' государства. Побережье и флот.';
    render();fitZoom();center(Math.round(W/2),Math.round(H*.72));
  }
- window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.6.0',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,drafts:g?.drafts,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
+ window.kingdomsStatus=window.posleSabvariiStatus=()=>({title:'После Сабварии V11.6.1',deaths:g?.deaths?.length||0,mortalityVisible,phase:g?.phase,mode:gameMode,turn:g?.turn,round:g?.round,drafts:g?.drafts,aiMode:aiModeName(),unread:g?.diplomacy?.unread,dmz:g?.diplomacy?.demilitarized,trust:g?.diplomacy?.pairTrust,reputation:g?.diplomacy?.reputation,covertUntil:g?.diplomacy?.covertUntil,goals:g?.goals,objectiveProgress:g?.objectiveProgress,botAnimating:aiRunning,arrowVisible:!!(aiRunning&&aiTrace&&aiTrace.side!=='blue'),trace:aiTrace,images:Object.fromEntries(Object.entries(ART_IMAGES).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([side,img])=>[side,!!img.naturalWidth]))]))});
  try{if(!restoreSavedGame())init();setTimeout(showMainMenu,150);}catch(error){ console.error('GAME INIT',error); $('hint').textContent='Ошибка загрузки: '+error.message; }
 })();
 </script>
